@@ -1,0 +1,76 @@
+export type SetId = 'alchemy' | 'gods';
+
+export type ElementId =
+  | 'air'
+  | 'fire'
+  | 'water'
+  | 'earth'
+  | 'mystic'
+  | 'peaceful'
+  | 'violent'
+  | 'neutral';
+
+export interface CardRecord {
+  id: string;
+  slug: string;
+  collectorNumber: number;
+  set: SetId;
+  setName: string;
+  setCode: string;
+  name: string;
+  element: ElementId;
+  category: string;
+  subtype: string | null;
+  type: string;
+  cost: string;
+  costValue: number;
+  combat: string | null;
+  attack: number | null;
+  defense: number | null;
+  rulesText: string[];
+  flavorText: string | null;
+  prompt: string[];
+  notes: string[];
+  hasImage: boolean;
+  thumbUrl: string | null;
+  largeUrl: string | null;
+  rawImageUrl: string | null;
+  githubYamlUrl: string | null;
+  githubImageUrl: string | null;
+  rawYaml: string | null;
+}
+
+export interface SetMetadata {
+  id: SetId;
+  code: string;
+  name: string;
+  tagline: string;
+  description: string;
+  repoUrl: string;
+  cardCount: number;
+  imageCount: number;
+  elements: {
+    id: ElementId;
+    name: string;
+    symbol: string;
+    color: string;
+    count: number;
+    amazonUrl?: string;
+    status?: 'available' | 'coming-soon' | 'prototype';
+  }[];
+}
+
+export interface CatalogData {
+  generatedAt: string;
+  sets: SetMetadata[];
+  cards: CardRecord[];
+}
+
+export interface DocsData {
+  generatedAt: string;
+  orgReadme: string;
+  jrucsRules: string;
+  alchemyRules: string;
+  godsRules: string;
+  alchemyContrib: string;
+}

@@ -1,0 +1,108 @@
+import rawCatalog from './generated/catalog.json';
+import rawDocs from './generated/docs.json';
+import type { CardRecord, CatalogData, DocsData, ElementId, SetId, SetMetadata } from './types';
+
+export const catalog = rawCatalog as CatalogData;
+export const docs = rawDocs as DocsData;
+
+export const ELEMENT_INFO: Record<
+  ElementId,
+  { name: string; symbol: string; color: string }
+> = {
+  air: { name: 'Air', symbol: '🜁', color: '#c99700' },
+  fire: { name: 'Fire', symbol: '🜂', color: '#c93b2b' },
+  water: { name: 'Water', symbol: '🜄', color: '#1f6aa5' },
+  earth: { name: 'Earth', symbol: '🜃', color: '#2b7a4b' },
+  mystic: { name: 'Mystic', symbol: '✦', color: '#7c4dff' },
+  peaceful: { name: 'Peaceful', symbol: '☽', color: '#2a9d8f' },
+  violent: { name: 'Violent', symbol: '⚔', color: '#b83227' },
+  neutral: { name: 'Neutral', symbol: '◇', color: '#6b7280' },
+};
+
+export function getSetById(setId: string): SetMetadata | undefined {
+  return catalog.sets.find((s) => s.id === setId);
+}
+
+export function getCardsBySet(setId: SetId | 'all'): CardRecord[] {
+  if (setId === 'all') return catalog.cards;
+  return catalog.cards.filter((c) => c.set === setId);
+}
+
+export function getCard(setId: string, slug: string): CardRecord | undefined {
+  return catalog.cards.find((c) => c.set === setId && c.slug === slug);
+}
+
+export function getRandomCard(setId?: SetId): CardRecord {
+  const pool = setId ? getCardsBySet(setId) : catalog.cards;
+  const withImg = pool.filter((c) => c.hasImage);
+  const list = withImg.length > 0 ? withImg : pool;
+  return list[Math.floor(Math.random() * list.length)];
+}
+
+/**
+ * Supports plain text search plus Scryfall-style tokens:
+ * e:air, element:fire, t:creature, type:artifact, set:gods, c:2
+ */
+export function matchesSearch(card: CardRecord, query: string): boolean {
+  const q = query.trim().toLowerCase();
+  if (!q) return true;
+
+  const tokens = q.match(/(?:[^\s"]+|"[^"]*")+/g) || [];
+  const haystack = [
+    card.name,
+    card.type,
+    card.subtype || '',
+    card.element,
+    card.category,
+    card.cost,
+    card.combat || '',
+    ...card.rulesText,
+    card.flavorText || '',
+  ]
+    .join(' ')
+    .toLowerCase();
+
+  for (const raw of tokens) {
+    const token = raw.replace(/^"|"$/g, '');
+    const colonIdx = token.indexOf(':');
+    if (colonIdx > 0) {
+      const key = token.slice(0, colonIdx);
+      const val = token.slice(colonIdx + 1);
+      if (!val) continue;
+      if (key === 'e' || key === 'el' || key === 'element' || key === 'c') {
+        if (!card.element.toLowerCase().includes(val)) return false;
+        continue;
+      }
+      if (key === 't' || key === 'type') {
+        const typeStr = `${card.type} ${card.subtype || ''} ${card.category}`.toLowerCase();
+        if (!typeStr.includes(val)) return false;
+        continue;
+      }
+      if (key === 's' || key === 'set') {
+        if (card.set !== val && card.setCode.toLowerCase() !== val) return false;
+        continue;
+      }
+      if (key === 'mv' || key === 'cost') {
+        if (String(card.costValue) !== val && !card.cost.toLowerCase().includes(val)) {
+          return false;
+        }
+        continue;
+      }
+    }
+    if (!haystack.includes(token)) return false;
+  }
+  return true;
+}
+
+export function getFeaturedCards(): CardRecord[] {
+  const picks: CardRecord[] = [];
+  for (const el of ['air', 'fire', 'water'] as ElementId[]) {
+    const candidates = catalog.cards.filter(
+      (c) => c.set === 'alchemy' && c.element === el && c.hasImage && c.rulesText.length > 0
+    );
+    if (candidates.length > 0) {
+      picks.push(candidates[Math.min(12, candidates.length - 1)]);
+    }
+  }
+  return picks;
+}

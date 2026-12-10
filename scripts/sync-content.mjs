@@ -1,0 +1,613 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import { execFileSync } from 'node:child_process';
+import yaml from 'js-yaml';
+import sharp from 'sharp';
+
+const ROOT = path.resolve(import.meta.dirname, '..');
+const CACHE_REPOS = path.join(ROOT, '.cache', 'repos');
+const PUBLIC_CARDS_DIR = path.join(ROOT, 'public', 'generated', 'cards');
+const SRC_GENERATED_DIR = path.join(ROOT, 'src', 'generated');
+
+const args = new Set(process.argv.slice(2));
+const SHOULD_PULL = args.has('--pull');
+const FORCE_IMAGES = args.has('--force');
+
+const REPOS = [
+  { key: 'alchemy', url: 'https://github.com/jrucs/alchemy.git' },
+  { key: 'gods', url: 'https://github.com/jrucs/gods.git' },
+  { key: 'jrucs-rules', url: 'https://github.com/jrucs/jrucs-rules.git' },
+  { key: 'alchemy-contrib', url: 'https://github.com/jrucs/alchemy-contrib.git' },
+  { key: 'dot-github', url: 'https://github.com/jrucs/.github.git' },
+];
+
+const ELEMENT_ORDER = {
+  alchemy: ['air', 'fire', 'water', 'earth', 'neutral'],
+  gods: ['mystic', 'peaceful', 'violent', 'neutral'],
+};
+
+const ELEMENT_META = {
+  air: {
+    name: 'Air',
+    symbol: '🜁',
+    color: '#d4a017',
+    amazonUrl: 'https://www.amazon.com/dp/B0H9TLC6RP',
+    status: 'available',
+  },
+  fire: {
+    name: 'Fire',
+    symbol: '🜂',
+    color: '#c93b2b',
+    amazonUrl: 'https://www.amazon.com/dp/B0H9VDF7QD',
+    status: 'available',
+  },
+  water: {
+    name: 'Water',
+    symbol: '🜄',
+    color: '#2368a2',
+    amazonUrl: 'https://www.amazon.com/dp/B0H9VN7R6S',
+    status: 'available',
+  },
+  earth: {
+    name: 'Earth',
+    symbol: '🜃',
+    color: '#2e7d4f',
+    status: 'coming-soon',
+  },
+  mystic: {
+    name: 'Mystic',
+    symbol: '✦',
+    color: '#7c4dff',
+    status: 'prototype',
+  },
+  peaceful: {
+    name: 'Peaceful',
+    symbol: '☽',
+    color: '#2a9d8f',
+    status: 'prototype',
+  },
+  violent: {
+    name: 'Violent',
+    symbol: '⚔',
+    color: '#b83227',
+    status: 'prototype',
+  },
+  neutral: {
+    name: 'Neutral',
+    symbol: '◇',
+    color: '#6b7280',
+    status: 'available',
+  },
+};
+
+function ensureRepos() {
+  fs.mkdirSync(CACHE_REPOS, { recursive: true });
+  for (const repo of REPOS) {
+    const dest = path.join(CACHE_REPOS, repo.key);
+    if (!fs.existsSync(dest)) {
+      console.log(`Cloning ${repo.url} -> ${dest}`);
+      execFileSync('git', ['clone', '--depth', '1', repo.url, dest], {
+        stdio: 'inherit',
+      });
+    } else if (SHOULD_PULL) {
+      console.log(`Pulling ${repo.key}...`);
+      execFileSync('git', ['-C', dest, 'pull', '--ff-only'], {
+        stdio: 'inherit',
+      });
+    }
+  }
+}
+
+function walkFiles(dir, results = []) {
+  if (!fs.existsSync(dir)) return results;
+  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+    if (entry.name.startsWith('.')) continue;
+    const full = path.join(dir, entry.name);
+    if (entry.isDirectory()) {
+      walkFiles(full, results);
+    } else {
+      results.push(full);
+    }
+  }
+  return results;
+}
+
+function slugify(str) {
+  return str
+    .toLowerCase()
+    .normalize('NFKD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '');
+}
+
+function encodeGithubPath(relPath) {
+  return relPath
+    .split('/')
+    .map((seg) => encodeURIComponent(seg))
+    .join('/');
+}
+
+function parseCardYaml(rawText, fallbackName) {
+  try {
+    const doc = yaml.load(rawText);
+    if (doc && typeof doc === 'object') {
+      const card = doc.card && typeof doc.card === 'object' ? doc.card : doc;
+      return normalizeCardObj(card, fallbackName);
+    }
+  } catch {
+    // Fallback below for minor YAML indentation/quoting issues
+  }
+
+  const card = { name: fallbackName, text: [], prompt: [], notes: [] };
+  let currentList = null;
+  for (const line of rawText.split(/\r?\n/)) {
+    const kv = line.match(/^\s{1,6}(name|type|cost|combat):\s*(.*)$/);
+    if (kv) {
+      currentList = null;
+      const val = kv[2].trim().replace(/^["']|["']$/g, '');
+      if (val) card[kv[1]] = val;
+      continue;
+    }
+    const listHeader = line.match(/^\s{1,6}(text|prompt|notes):\s*$/);
+    if (listHeader) {
+      currentList = listHeader[1];
+      continue;
+    }
+    const listItem = line.match(/^\s*-\s+(.*)$/);
+    if (listItem && currentList) {
+      card[currentList].push(listItem[1].trim().replace(/^["']|["']$/g, ''));
+    }
+  }
+  return normalizeCardObj(card, fallbackName);
+}
+
+function normalizeCardObj(card, fallbackName) {
+  const toArray = (v) => {
+    if (!v) return [];
+    if (Array.isArray(v)) {
+      return v
+        .map((item) => {
+          if (typeof item === 'string') return item.trim();
+          if (item && typeof item === 'object') {
+            return Object.entries(item)
+              .map(([k, val]) => `${k}: ${val ?? ''}`.trim())
+              .join(' ');
+          }
+          return String(item ?? '').trim();
+        })
+        .filter(Boolean);
+    }
+    return [String(v).trim()].filter(Boolean);
+  };
+
+  const rawTextLines = toArray(card.text);
+  // Strip any accidentally nested prompt items that leaked into text
+  const cleanTextLines = [];
+  const leakedPrompt = [];
+  for (const line of rawTextLines) {
+    if (/^prompt:/i.test(line) || /^Use a \d+:\d+ aspect ratio/i.test(line)) {
+      leakedPrompt.push(line);
+    } else {
+      cleanTextLines.push(line);
+    }
+  }
+
+  let flavorText = null;
+  let rulesText = cleanTextLines;
+
+  if (cleanTextLines.length >= 1) {
+    const last = cleanTextLines[cleanTextLines.length - 1];
+    const looksLikeFlavor =
+      /\s[-–—―]\s*[A-Z0-9"']/.test(last) ||
+      /―/.test(last) ||
+      (/^["'“]/.test(last) && /["'”]\s*[-–—―]/.test(last));
+    if (looksLikeFlavor) {
+      flavorText = last;
+      rulesText = cleanTextLines.slice(0, -1);
+    }
+  }
+
+  const cost =
+    card.cost !== undefined && card.cost !== null ? String(card.cost).trim() : '';
+  const combat =
+    card.combat !== undefined && card.combat !== null
+      ? String(card.combat).trim()
+      : null;
+
+  return {
+    name: card.name ? String(card.name).trim() : fallbackName,
+    type: card.type ? String(card.type).trim() : '',
+    cost,
+    combat,
+    rulesText,
+    flavorText,
+    prompt: [...toArray(card.prompt), ...leakedPrompt],
+    notes: toArray(card.notes),
+  };
+}
+
+function computeCostValue(cost) {
+  if (!cost) return 0;
+  let total = 0;
+  const nums = cost.match(/\d+/g);
+  if (nums) {
+    for (const n of nums) total += parseInt(n, 10);
+  }
+  // Count elemental symbols (alchemical unicode + M/P/V in Gods)
+  const symbols = cost.replace(/[\d\s,+/xX-]/g, '');
+  total += Array.from(symbols).length;
+  return total;
+}
+
+function parseCombat(combat) {
+  if (!combat) return { attack: null, defense: null };
+  const m = combat.match(/^(-?\d+|X|\*)\s*\/\s*(-?\d+|X|\*)$/i);
+  if (!m) return { attack: null, defense: null };
+  const a = /^-?\d+$/.test(m[1]) ? parseInt(m[1], 10) : 0;
+  const d = /^-?\d+$/.test(m[2]) ? parseInt(m[2], 10) : 0;
+  return { attack: a, defense: d };
+}
+
+function inferTypeFromCategory(category) {
+  const lower = category.toLowerCase();
+  if (lower.includes('creature')) return 'Creature';
+  if (lower.includes('resource')) return 'Resource';
+  if (lower.includes('win condition')) return 'Win Condition';
+  if (lower.includes('disciple')) return 'Disciple';
+  if (lower.includes('miracle')) return 'Miracle';
+  if (lower.includes('relic')) return 'Relic';
+  if (lower.includes('belief')) return 'Belief';
+  if (lower.includes('spell') || lower.includes('artifact')) return 'Spell / Artifact';
+  if (lower.includes('copy')) return 'Spell';
+  return 'Card';
+}
+
+function extractSubtype(category) {
+  const parts = category.split('/').filter(Boolean);
+  if (parts.length <= 1) return null;
+  const leaf = parts[parts.length - 1];
+  if (leaf.toLowerCase() === 'misc') return null;
+  return leaf
+    .split(/\s+/)
+    .map((w) => w.charAt(0).toUpperCase() + w.slice(1))
+    .join(' ');
+}
+
+function scanSet(setId, repoKey, setName, setCode) {
+  const repoDir = path.join(CACHE_REPOS, repoKey);
+  const files = walkFiles(repoDir);
+  const entries = new Map();
+
+  for (const absPath of files) {
+    const ext = path.extname(absPath).toLowerCase();
+    if (ext !== '.yaml' && ext !== '.yml' && ext !== '.png') continue;
+
+    const relPath = path.relative(repoDir, absPath).split(path.sep).join('/');
+    const parts = relPath.split('/');
+    if (parts.length < 2) continue;
+
+    const element = parts[0].toLowerCase();
+    const dirRel = parts.slice(0, -1).join('/');
+    const stem = path.basename(absPath, ext);
+    const key = `${dirRel.toLowerCase()}::${stem.toLowerCase()}`;
+
+    if (!entries.has(key)) {
+      entries.set(key, {
+        element,
+        category: parts.slice(1, -1).join('/') || 'general',
+        stem,
+        yamlPath: null,
+        yamlRel: null,
+        pngPath: null,
+        pngRel: null,
+      });
+    }
+    const item = entries.get(key);
+    if (ext === '.yaml' || ext === '.yml') {
+      item.yamlPath = absPath;
+      item.yamlRel = relPath;
+    } else if (ext === '.png') {
+      item.pngPath = absPath;
+      item.pngRel = relPath;
+    }
+  }
+
+  // Second pass: if a PNG and YAML share the same stem in different subfolders of the same element (e.g. gods Karma.png in disciple vs Karma.yaml in miracle), keep them paired if one is orphan
+  const rawCards = [];
+  for (const item of entries.values()) {
+    const rawYaml = item.yamlPath ? fs.readFileSync(item.yamlPath, 'utf8') : null;
+    const parsed = rawYaml
+      ? parseCardYaml(rawYaml, item.stem)
+      : {
+          name: item.stem,
+          type: inferTypeFromCategory(item.category),
+          cost: '',
+          combat: null,
+          rulesText: [],
+          flavorText: null,
+          prompt: [],
+          notes: [],
+        };
+
+    const type = parsed.type || inferTypeFromCategory(item.category);
+    const { attack, defense } = parseCombat(parsed.combat);
+
+    rawCards.push({
+      set: setId,
+      setName,
+      setCode,
+      repoKey,
+      name: parsed.name,
+      element: item.element,
+      category: item.category,
+      subtype: extractSubtype(item.category),
+      type,
+      cost: parsed.cost,
+      costValue: computeCostValue(parsed.cost),
+      combat: parsed.combat,
+      attack,
+      defense,
+      rulesText: parsed.rulesText,
+      flavorText: parsed.flavorText,
+      prompt: parsed.prompt,
+      notes: parsed.notes,
+      pngPath: item.pngPath,
+      pngRel: item.pngRel,
+      yamlRel: item.yamlRel,
+      rawYaml,
+    });
+  }
+
+  // Sort by element order, then card name
+  const order = ELEMENT_ORDER[setId] || [];
+  rawCards.sort((a, b) => {
+    const ea = order.indexOf(a.element);
+    const eb = order.indexOf(b.element);
+    const oa = ea === -1 ? 99 : ea;
+    const ob = eb === -1 ? 99 : eb;
+    if (oa !== ob) return oa - ob;
+    return a.name.localeCompare(b.name);
+  });
+
+  // Assign collector numbers & unique slugs
+  const usedSlugs = new Set();
+  const cards = rawCards.map((c, idx) => {
+    let baseSlug = slugify(c.name) || `card-${idx + 1}`;
+    let slug = baseSlug;
+    if (usedSlugs.has(slug)) {
+      slug = `${c.element}-${baseSlug}`;
+    }
+    let counter = 2;
+    while (usedSlugs.has(slug)) {
+      slug = `${baseSlug}-${counter++}`;
+    }
+    usedSlugs.add(slug);
+
+    return {
+      ...c,
+      id: `${setId}/${slug}`,
+      slug,
+      collectorNumber: idx + 1,
+    };
+  });
+
+  return cards;
+}
+
+async function runPool(items, concurrency, worker) {
+  let index = 0;
+  const workers = Array.from({ length: concurrency }, async () => {
+    while (index < items.length) {
+      const current = items[index++];
+      await worker(current);
+    }
+  });
+  await Promise.all(workers);
+}
+
+async function generateImages(cards) {
+  let generated = 0;
+  let skipped = 0;
+
+  const jobs = cards.filter((c) => c.pngPath);
+  console.log(`Processing ${jobs.length} card images (thumb + large WebP)...`);
+
+  await runPool(jobs, 8, async (card) => {
+    const outDir = path.join(PUBLIC_CARDS_DIR, card.set);
+    fs.mkdirSync(outDir, { recursive: true });
+
+    const thumbFile = path.join(outDir, `${card.slug}-thumb.webp`);
+    const largeFile = path.join(outDir, `${card.slug}-large.webp`);
+
+    const srcStat = fs.statSync(card.pngPath);
+    const thumbFresh =
+      !FORCE_IMAGES &&
+      fs.existsSync(thumbFile) &&
+      fs.statSync(thumbFile).mtimeMs >= srcStat.mtimeMs;
+    const largeFresh =
+      !FORCE_IMAGES &&
+      fs.existsSync(largeFile) &&
+      fs.statSync(largeFile).mtimeMs >= srcStat.mtimeMs;
+
+    if (thumbFresh && largeFresh) {
+      skipped++;
+      return;
+    }
+
+    const input = sharp(card.pngPath);
+    if (!thumbFresh) {
+      await input
+        .clone()
+        .resize({ width: 380, withoutEnlargement: true })
+        .webp({ quality: 82 })
+        .toFile(thumbFile);
+    }
+    if (!largeFresh) {
+      await input
+        .clone()
+        .resize({ width: 760, withoutEnlargement: true })
+        .webp({ quality: 86 })
+        .toFile(largeFile);
+    }
+    generated++;
+  });
+
+  console.log(`Images ready: ${generated} processed, ${skipped} cached.`);
+}
+
+function buildSetMeta(setId, code, name, tagline, description, repoUrl, cards) {
+  const order = ELEMENT_ORDER[setId] || [];
+  const counts = new Map();
+  for (const c of cards) {
+    counts.set(c.element, (counts.get(c.element) || 0) + 1);
+  }
+
+  const elements = order
+    .filter((el) => counts.has(el) || (setId === 'alchemy' && el === 'earth'))
+    .map((el) => {
+      const meta = ELEMENT_META[el] || {
+        name: el,
+        symbol: '◇',
+        color: '#6b7280',
+      };
+      return {
+        id: el,
+        name: meta.name,
+        symbol: meta.symbol,
+        color: meta.color,
+        count: counts.get(el) || 0,
+        ...(meta.amazonUrl ? { amazonUrl: meta.amazonUrl } : {}),
+        ...(meta.status ? { status: meta.status } : {}),
+      };
+    });
+
+  return {
+    id: setId,
+    code,
+    name,
+    tagline,
+    description,
+    repoUrl,
+    cardCount: cards.length,
+    imageCount: cards.filter((c) => Boolean(c.pngPath)).length,
+    elements,
+  };
+}
+
+function readDoc(repoKey, relPath) {
+  const full = path.join(CACHE_REPOS, repoKey, relPath);
+  return fs.existsSync(full) ? fs.readFileSync(full, 'utf8') : '';
+}
+
+async function main() {
+  ensureRepos();
+  fs.mkdirSync(SRC_GENERATED_DIR, { recursive: true });
+  fs.mkdirSync(PUBLIC_CARDS_DIR, { recursive: true });
+
+  // Copy logo
+  const logoSrc = path.join(CACHE_REPOS, 'dot-github', 'logo.png');
+  if (fs.existsSync(logoSrc)) {
+    fs.copyFileSync(logoSrc, path.join(ROOT, 'public', 'logo.png'));
+  }
+
+  const alchemyCards = scanSet('alchemy', 'alchemy', 'Alchemy', 'ALC');
+  const godsCards = scanSet('gods', 'gods', 'Gods', 'GOD');
+  const allRaw = [...alchemyCards, ...godsCards];
+
+  await generateImages(allRaw);
+
+  const cards = allRaw.map((c) => {
+    const hasImage = Boolean(c.pngPath);
+    return {
+      id: c.id,
+      slug: c.slug,
+      collectorNumber: c.collectorNumber,
+      set: c.set,
+      setName: c.setName,
+      setCode: c.setCode,
+      name: c.name,
+      element: c.element,
+      category: c.category,
+      subtype: c.subtype,
+      type: c.type,
+      cost: c.cost,
+      costValue: c.costValue,
+      combat: c.combat,
+      attack: c.attack,
+      defense: c.defense,
+      rulesText: c.rulesText,
+      flavorText: c.flavorText,
+      prompt: c.prompt,
+      notes: c.notes,
+      hasImage,
+      thumbUrl: hasImage ? `/generated/cards/${c.set}/${c.slug}-thumb.webp` : null,
+      largeUrl: hasImage ? `/generated/cards/${c.set}/${c.slug}-large.webp` : null,
+      rawImageUrl: c.pngRel
+        ? `https://raw.githubusercontent.com/jrucs/${c.repoKey}/main/${encodeGithubPath(c.pngRel)}`
+        : null,
+      githubYamlUrl: c.yamlRel
+        ? `https://github.com/jrucs/${c.repoKey}/blob/main/${encodeGithubPath(c.yamlRel)}`
+        : null,
+      githubImageUrl: c.pngRel
+        ? `https://github.com/jrucs/${c.repoKey}/blob/main/${encodeGithubPath(c.pngRel)}`
+        : null,
+      rawYaml: c.rawYaml,
+    };
+  });
+
+  const sets = [
+    buildSetMeta(
+      'alchemy',
+      'ALC',
+      'Alchemy',
+      '2104 · Cyberpunk Meets Classical Magic',
+      'The year is 2104. Magic is seeping into our universe. Alchemists roam the Earth battling one another with Air, Fire, Water, and Earth.',
+      'https://github.com/jrucs/alchemy',
+      alchemyCards
+    ),
+    buildSetMeta(
+      'gods',
+      'GOD',
+      'Gods',
+      'Prototype · Competing Deities & Disciples',
+      'As a minor deity, build a religion that subsumes all others across Peaceful, Violent, and Mystic traditions.',
+      'https://github.com/jrucs/gods',
+      godsCards
+    ),
+  ];
+
+  const catalog = {
+    generatedAt: new Date().toISOString(),
+    sets,
+    cards,
+  };
+
+  fs.writeFileSync(
+    path.join(SRC_GENERATED_DIR, 'catalog.json'),
+    JSON.stringify(catalog, null, 2)
+  );
+
+  const docs = {
+    generatedAt: new Date().toISOString(),
+    orgReadme: readDoc('dot-github', 'profile/README.md'),
+    jrucsRules: readDoc('jrucs-rules', 'README.md'),
+    alchemyRules: readDoc('alchemy', 'README.md'),
+    godsRules: readDoc('gods', 'README.md'),
+    alchemyContrib: readDoc('alchemy-contrib', 'README.md'),
+  };
+
+  fs.writeFileSync(
+    path.join(SRC_GENERATED_DIR, 'docs.json'),
+    JSON.stringify(docs, null, 2)
+  );
+
+  console.log(
+    `Synced ${cards.length} cards (${alchemyCards.length} Alchemy, ${godsCards.length} Gods) and docs.`
+  );
+}
+
+main().catch((err) => {
+  console.error(err);
+  process.exit(1);
+});
