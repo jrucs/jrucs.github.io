@@ -1,6 +1,6 @@
 # jrucs.com
 
-The official website and Scryfall-style card gallery for **JRUCS (Reconfigurable Universal Card System)**, hosted on GitHub Pages under the `jrucs` GitHub organization.
+The official website for **JRUCS (Reconfigurable Universal Card System)**, hosted on GitHub Pages under the `jrucs` GitHub organization.
 
 ## Features
 
