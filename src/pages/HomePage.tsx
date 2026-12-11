@@ -79,8 +79,8 @@ export function HomePage() {
               <h3>Fluid, Negotiable Rules</h3>
               <p>
                 Built around a 50-card deck with 10 cards hands. Basic types are
-                objects and events. Rules are a mix of formality and negotiable role
-                play.
+                objects and events. Rules are a mix of formality, customization and
+                negotiable role play.
               </p>
             </div>
             <div className="pillar-card">
