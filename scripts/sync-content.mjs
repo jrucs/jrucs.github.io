@@ -571,7 +571,7 @@ async function main() {
       'alchemy',
       'ALC',
       'Alchemy',
-      '2104 · Cyberpunk Meets Classical Magic',
+      'Magical Cyberpunk in the Near Future',
       'The year is 2104. Magic is seeping into our universe. Alchemists roam the Earth battling one another with Air, Fire, Water, and Earth.',
       'https://github.com/jrucs/alchemy',
       alchemyCards
