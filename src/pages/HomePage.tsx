@@ -202,7 +202,7 @@ export function HomePage() {
           </div>
           <div className="pillars-grid">
             <div className="pillar-card">
-              <h3>🜁 Air Deck</h3>
+              <h3>🜁 Alchemy Air</h3>
               <p style={{ marginBottom: 14 }}>
                 Technology, time manipulation, card draw, and copy/steal tactics. 100
                 Tarot-sized cards.
@@ -218,7 +218,7 @@ export function HomePage() {
               </a>
             </div>
             <div className="pillar-card">
-              <h3>🜂 Fire Deck</h3>
+              <h3>🜂 Alchemy Fire</h3>
               <p style={{ marginBottom: 14 }}>
                 Entropy, dragons, direct damage, discard, and board destruction. 100
                 Tarot-sized cards.
@@ -234,7 +234,7 @@ export function HomePage() {
               </a>
             </div>
             <div className="pillar-card">
-              <h3>🜄 Water Deck</h3>
+              <h3>🜄 Alchemy Water</h3>
               <p style={{ marginBottom: 14 }}>
                 Defense, counterspells, damage prevention, and unstoppable leviathans.
                 100 Tarot-sized cards.

@@ -47,7 +47,7 @@ export function Footer() {
                   target="_blank"
                   rel="noreferrer"
                 >
-                  🜁 Air Deck (Amazon)
+                  🜁 Alchemy Air (Amazon)
                 </a>
               </li>
               <li>
@@ -56,7 +56,7 @@ export function Footer() {
                   target="_blank"
                   rel="noreferrer"
                 >
-                  🜂 Fire Deck (Amazon)
+                  🜂 Alchemy Fire (Amazon)
                 </a>
               </li>
               <li>
@@ -65,7 +65,7 @@ export function Footer() {
                   target="_blank"
                   rel="noreferrer"
                 >
-                  🜄 Water Deck (Amazon)
+                  🜄 Alchemy Water (Amazon)
                 </a>
               </li>
             </ul>
