@@ -110,12 +110,7 @@ export function HomePage() {
               <div key={set.id} className="set-card">
                 <div className="set-card-header">
                   <div>
-                    <h3 className="set-card-title">
-                      {set.name}{' '}
-                      <span style={{ color: 'var(--text-muted)', fontWeight: 400 }}>
-                        ({set.code})
-                      </span>
-                    </h3>
+                    <h3 className="set-card-title">{set.name}</h3>
                     <div style={{ fontSize: '0.82rem', color: 'var(--text-muted)' }}>
                       {set.tagline}
                     </div>
