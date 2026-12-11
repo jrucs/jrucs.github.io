@@ -236,7 +236,7 @@ export function HomePage() {
             <div className="pillar-card">
               <h3>🜄 Alchemy Water</h3>
               <p style={{ marginBottom: 14 }}>
-                Defense, counterspells, damage prevention, and unstoppable leviathans.
+                Defense, counterspells, damage prevention, and unstoppable cetaceans.
                 100 Tarot-sized cards.
               </p>
               <a
