@@ -95,14 +95,26 @@ export function matchesSearch(card: CardRecord, query: string): boolean {
 }
 
 export function getFeaturedCards(): CardRecord[] {
+  const preferredSlugs = [
+    'julius-mechanicus-optimus',
+    'tahoman-dragon',
+    'blue-whale',
+  ];
   const picks: CardRecord[] = [];
-  for (const el of ['air', 'fire', 'water'] as ElementId[]) {
-    const candidates = catalog.cards.filter(
-      (c) => c.set === 'alchemy' && c.element === el && c.hasImage && c.rulesText.length > 0
+  for (const slug of preferredSlugs) {
+    const match = catalog.cards.find(
+      (c) => c.set === 'alchemy' && c.slug === slug && c.hasImage
     );
-    if (candidates.length > 0) {
-      picks.push(candidates[Math.min(12, candidates.length - 1)]);
-    }
+    if (match) picks.push(match);
+  }
+  if (picks.length === 3) return picks;
+
+  for (const el of ['air', 'fire', 'water'] as ElementId[]) {
+    if (picks.some((c) => c.element === el)) continue;
+    const candidate = catalog.cards.find(
+      (c) => c.set === 'alchemy' && c.element === el && c.hasImage
+    );
+    if (candidate) picks.push(candidate);
   }
   return picks;
 }
