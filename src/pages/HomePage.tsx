@@ -68,10 +68,11 @@ export function HomePage() {
             <div className="pillar-card">
               <Layers size={22} color="var(--accent)" />
               <h3>Open Source</h3>
-              <p>
+              <p style={{ marginBottom: 8 }}>
                 MIT licensed cards and system. Fully open to customize, iterate and
                 make your own.
               </p>
+              <p>JRUCS is free as in speech. It's also free as in beer.</p>
             </div>
             <div className="pillar-card">
               <BookOpen size={22} color="var(--accent)" />
