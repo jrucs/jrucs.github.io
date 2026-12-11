@@ -112,6 +112,7 @@ img {
   min-height: 100vh;
   display: flex;
   flex-direction: column;
+  overflow-x: clip;
 }
 
 .app-main {
@@ -171,6 +172,7 @@ img {
 
 .nav-search-form {
   flex: 1;
+  min-width: 0;
   max-width: 440px;
   position: relative;
   display: flex;
@@ -1008,6 +1010,7 @@ img {
   color: #fff;
   padding: 64px 0 56px;
   border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  overflow-x: clip;
 }
 
 .hero-grid {
@@ -1460,7 +1463,66 @@ img {
   }
 }
 
+@media (max-width: 720px) {
+  .navbar-inner {
+    height: auto;
+    padding: 10px 16px;
+    flex-wrap: wrap;
+    row-gap: 10px;
+    column-gap: 8px;
+  }
+  .nav-divider {
+    display: none;
+  }
+  .nav-search-form {
+    order: 3;
+    flex: 1 0 100%;
+    max-width: none;
+  }
+  .nav-links {
+    margin-left: auto;
+    gap: 2px;
+  }
+  .nav-link {
+    padding: 6px 8px;
+  }
+}
+
 @media (max-width: 600px) {
+  .container {
+    padding: 0 16px;
+  }
+  .hero {
+    padding: 36px 0 34px;
+  }
+  .hero-grid {
+    gap: 28px;
+  }
+  .hero-title {
+    font-size: clamp(1.7rem, 7vw, 2.3rem);
+  }
+  .hero-lead {
+    font-size: 0.98rem;
+    margin-bottom: 20px;
+  }
+  .hero-fan {
+    min-height: 225px;
+    padding: 8px 0 6px;
+  }
+  .hero-fan-card {
+    width: clamp(104px, 30vw, 132px);
+    flex-shrink: 0;
+    margin: 0 -14px;
+  }
+  .hero-fan-card:nth-child(1) {
+    transform: rotate(-10deg) translateX(6px) translateY(8px);
+  }
+  .hero-fan-card:nth-child(2) {
+    transform: translateY(-4px) scale(1.05);
+  }
+  .hero-fan-card:nth-child(3) {
+    transform: rotate(10deg) translateX(-6px) translateY(8px);
+  }
   .card-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 10px;
