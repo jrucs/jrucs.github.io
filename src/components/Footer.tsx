@@ -9,7 +9,7 @@ export function Footer() {
             <h4>JRUCS</h4>
             <ul>
               <li>
-                <Link to="/rules">Universal &amp; Game Rules</Link>
+                <Link to="/rules">JRUCS Rules</Link>
               </li>
               <li>
                 <Link to="/contribute">Create &amp; Print Cards</Link>
