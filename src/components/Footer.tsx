@@ -1,11 +1,10 @@
 import { Link } from 'react-router-dom';
-import { catalog } from '../data';
 
 export function Footer() {
   return (
     <footer className="footer">
       <div className="container">
-        <div className="footer-grid">
+        <div className="footer-grid" style={{ marginBottom: 0 }}>
           <div>
             <h4>JRUCS</h4>
             <p style={{ margin: 0, maxWidth: 300 }}>
@@ -103,14 +102,6 @@ export function Footer() {
               </li>
             </ul>
           </div>
-        </div>
-
-        <div className="footer-bottom">
-          <span>
-            JRUCS · MIT License · {catalog.cards.length} indexed cards across{' '}
-            {catalog.sets.length} sets
-          </span>
-          <span>Synced {new Date(catalog.generatedAt).toLocaleDateString()}</span>
         </div>
       </div>
     </footer>
