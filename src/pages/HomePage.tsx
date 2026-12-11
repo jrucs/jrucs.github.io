@@ -87,9 +87,9 @@ export function HomePage() {
               <GitFork size={22} color="var(--accent)" />
               <h3>Print, Fork &amp; Contribute</h3>
               <p>
-                Every card starts as a YAML spec and renders to 300+ DPI print-ready
-                PNGs. Download and print at home, order decks on Amazon, or fork on
-                GitHub to make your own.
+                Every card starts as a YAML spec and renders to 300+ DPI PNGs.
+                Download and print at home, order decks on Amazon, or fork on GitHub
+                to make your own.
               </p>
             </div>
           </div>
