@@ -5,7 +5,6 @@ import {
   ExternalLink,
   GitFork,
   Layers,
-  Sparkles,
   ShoppingBag,
 } from 'lucide-react';
 import { catalog, getFeaturedCards } from '../data';
@@ -24,15 +23,10 @@ export function HomePage() {
       <section className="hero">
         <div className="container hero-grid">
           <div>
-            <div className="hero-eyebrow">
-              <Sparkles size={13} /> Open-Source Trading Card System · MIT License
-            </div>
-            <h1 className="hero-title">Reconfigurable Universal Card System</h1>
+            <h1 className="hero-title">JRUCS Reconfigurable Universal Card System</h1>
             <p className="hero-lead">
-              An open, Tarot-sized (2.75" × 4.75") trading card game framework where
-              anyone can print, play, remix, and invent new worlds. Explore{' '}
-              <strong>{catalog.cards.length}</strong> open-source cards across{' '}
-              <strong>Alchemy</strong> and <strong>Gods</strong>.
+              An open, trading card game framework where anyone can print, play, remix,
+              and invent new worlds.
             </p>
             <div className="hero-actions">
               <Link to="/sets/alchemy" className="btn btn-primary">

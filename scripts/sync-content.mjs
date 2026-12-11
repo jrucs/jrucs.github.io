@@ -26,6 +26,8 @@ const ELEMENT_ORDER = {
   gods: ['mystic', 'peaceful', 'violent', 'neutral'],
 };
 
+const EXCLUDED_CARD_NAMES = new Set(['bind']);
+
 const ELEMENT_META = {
   air: {
     name: 'Air',
@@ -58,19 +60,19 @@ const ELEMENT_META = {
     name: 'Mystic',
     symbol: '✦',
     color: '#7c4dff',
-    status: 'prototype',
+    status: 'available',
   },
   peaceful: {
     name: 'Peaceful',
     symbol: '☽',
     color: '#2a9d8f',
-    status: 'prototype',
+    status: 'available',
   },
   violent: {
     name: 'Violent',
     symbol: '⚔',
     color: '#b83227',
-    status: 'prototype',
+    status: 'available',
   },
   neutral: {
     name: 'Neutral',
@@ -313,9 +315,10 @@ function scanSet(setId, repoKey, setName, setCode) {
     }
   }
 
-  // Second pass: if a PNG and YAML share the same stem in different subfolders of the same element (e.g. gods Karma.png in disciple vs Karma.yaml in miracle), keep them paired if one is orphan
+  // Second pass: only include cards with images and exclude blocked card names
   const rawCards = [];
   for (const item of entries.values()) {
+    if (!item.pngPath) continue;
     const rawYaml = item.yamlPath ? fs.readFileSync(item.yamlPath, 'utf8') : null;
     const parsed = rawYaml
       ? parseCardYaml(rawYaml, item.stem)
@@ -329,6 +332,13 @@ function scanSet(setId, repoKey, setName, setCode) {
           prompt: [],
           notes: [],
         };
+
+    if (
+      EXCLUDED_CARD_NAMES.has(parsed.name.toLowerCase()) ||
+      EXCLUDED_CARD_NAMES.has(item.stem.toLowerCase())
+    ) {
+      continue;
+    }
 
     const type = parsed.type || inferTypeFromCategory(item.category);
     const { attack, defense } = parseCombat(parsed.combat);
@@ -570,7 +580,7 @@ async function main() {
       'gods',
       'GOD',
       'Gods',
-      'Prototype · Competing Deities & Disciples',
+      'Competing Deities & Disciples',
       'As a minor deity, build a religion that subsumes all others across Peaceful, Violent, and Mystic traditions.',
       'https://github.com/jrucs/gods',
       godsCards

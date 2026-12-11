@@ -20,7 +20,7 @@ const DOC_TABS: { id: DocTab; label: string; repoUrl: string; markdown: string }
   },
   {
     id: 'gods',
-    label: 'Gods Rules (Prototype)',
+    label: 'Gods Rules',
     repoUrl: 'https://github.com/jrucs/gods',
     markdown: docs.godsRules,
   },

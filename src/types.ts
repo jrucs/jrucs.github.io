@@ -56,7 +56,7 @@ export interface SetMetadata {
     color: string;
     count: number;
     amazonUrl?: string;
-    status?: 'available' | 'coming-soon' | 'prototype';
+    status?: 'available' | 'coming-soon';
   }[];
 }
 

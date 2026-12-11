@@ -38,7 +38,7 @@ function CardPlaceholderTile({ card }: { card: CardRecord }) {
       </div>
       <div className="card-placeholder-footer">
         <span>
-          {el.symbol} {el.name} · Prototype
+          {el.symbol} {el.name}
         </span>
         {card.combat && <strong>{card.combat}</strong>}
       </div>
@@ -212,8 +212,7 @@ export function SetGalleryPage() {
                 <span className="set-title-code">({setMeta.code})</span>
               </h1>
               <p className="set-meta">
-                {setMeta.cardCount} cards · {setMeta.imageCount} with art · Tarot 2.75"
-                × 4.75" ·{' '}
+                {setMeta.cardCount} cards · Tarot 2.75" × 4.75" ·{' '}
                 <a
                   href={setMeta.repoUrl}
                   target="_blank"
