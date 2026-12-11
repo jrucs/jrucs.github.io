@@ -19,6 +19,12 @@ export const ELEMENT_INFO: Record<
   neutral: { name: 'Neutral', symbol: '◇', color: '#6b7280' },
 };
 
+export function formatCardNumber(
+  card: Pick<CardRecord, 'setCode' | 'cardNumber'>
+): string {
+  return `${card.setCode}${String(card.cardNumber).padStart(3, '0')}`;
+}
+
 export function getSetById(setId: string): SetMetadata | undefined {
   return catalog.sets.find((s) => s.id === setId);
 }
@@ -49,6 +55,7 @@ export function matchesSearch(card: CardRecord, query: string): boolean {
 
   const tokens = q.match(/(?:[^\s"]+|"[^"]*")+/g) || [];
   const haystack = [
+    formatCardNumber(card),
     card.name,
     card.type,
     card.subtype || '',

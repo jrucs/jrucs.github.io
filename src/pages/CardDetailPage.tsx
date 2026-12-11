@@ -12,7 +12,13 @@ import {
   Image as ImageIcon,
   ShoppingBag,
 } from 'lucide-react';
-import { ELEMENT_INFO, getCard, getCardsBySet, getSetById } from '../data';
+import {
+  ELEMENT_INFO,
+  formatCardNumber,
+  getCard,
+  getCardsBySet,
+  getSetById,
+} from '../data';
 import { CostPips } from '../components/CostPips';
 import type { SetId } from '../types';
 
@@ -83,7 +89,7 @@ export function CardDetailPage() {
                 className="btn btn-outline"
                 style={{ padding: '5px 10px', fontSize: '0.82rem' }}
               >
-                <ChevronLeft size={14} /> #{prevCard.cardNumber} {prevCard.name}
+                <ChevronLeft size={14} /> {formatCardNumber(prevCard)} {prevCard.name}
               </Link>
             )}
             {nextCard && (
@@ -92,7 +98,7 @@ export function CardDetailPage() {
                 className="btn btn-outline"
                 style={{ padding: '5px 10px', fontSize: '0.82rem' }}
               >
-                #{nextCard.cardNumber} {nextCard.name} <ChevronRight size={14} />
+                {formatCardNumber(nextCard)} {nextCard.name} <ChevronRight size={14} />
               </Link>
             )}
           </div>
@@ -179,9 +185,7 @@ export function CardDetailPage() {
                 </div>
                 <div>
                   <div className="meta-kv-label">Card #</div>
-                  <div className="meta-kv-val">
-                    {card.setCode} #{card.cardNumber}
-                  </div>
+                  <div className="meta-kv-val">{formatCardNumber(card)}</div>
                 </div>
                 <div>
                   <div className="meta-kv-label">Category</div>
@@ -225,7 +229,7 @@ export function CardDetailPage() {
                   {card.setName} ({card.setCode})
                 </div>
                 <div className="sidebar-set-sub">
-                  #{card.cardNumber} · {elInfo.symbol} {elInfo.name} · MIT License
+                  {formatCardNumber(card)} · {elInfo.symbol} {elInfo.name} · MIT License
                 </div>
               </div>
 

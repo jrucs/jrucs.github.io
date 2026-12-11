@@ -4,6 +4,7 @@ import { ArrowUp, ExternalLink } from 'lucide-react';
 import {
   catalog,
   ELEMENT_INFO,
+  formatCardNumber,
   getCardsBySet,
   getSetById,
   matchesSearch,
@@ -336,7 +337,7 @@ export function SetGalleryPage() {
                       key={card.id}
                       to={`/card/${card.set}/${card.slug}`}
                       className="card-tile"
-                      title={`${card.name} (${card.setCode} #${card.cardNumber})`}
+                      title={`${card.name} (${formatCardNumber(card)})`}
                     >
                       {card.thumbUrl ? (
                         <img
@@ -373,8 +374,15 @@ export function SetGalleryPage() {
                   const el = ELEMENT_INFO[card.element];
                   return (
                     <tr key={card.id} className={`checklist-row-${card.element}`}>
-                      <td style={{ color: 'var(--text-muted)', width: 54 }}>
-                        {card.cardNumber}
+                      <td
+                        style={{
+                          color: 'var(--text-muted)',
+                          width: 82,
+                          fontFamily: 'JetBrains Mono, monospace',
+                          fontSize: '0.8rem',
+                        }}
+                      >
+                        {formatCardNumber(card)}
                       </td>
                       <td>
                         <Link
@@ -438,7 +446,7 @@ export function SetGalleryPage() {
                   </div>
                   <div className="text-card-footer">
                     <span>
-                      {el.symbol} {el.name} · #{card.cardNumber}
+                      {el.symbol} {el.name} · {formatCardNumber(card)}
                     </span>
                     {card.combat && <strong>{card.combat}</strong>}
                   </div>
