@@ -207,8 +207,7 @@ export function HomePage() {
             <div className="pillar-card">
               <h3>🜁 Alchemy Air</h3>
               <p style={{ marginBottom: 14 }}>
-                Technology, time manipulation, card draw, and copy/steal tactics. 100
-                Tarot-sized cards.
+                Technology, time manipulation, card draw, and copy/steal tactics.
               </p>
               <a
                 href="https://www.amazon.com/dp/B0H9TLC6RP"
@@ -223,8 +222,7 @@ export function HomePage() {
             <div className="pillar-card">
               <h3>🜂 Alchemy Fire</h3>
               <p style={{ marginBottom: 14 }}>
-                Entropy, dragons, direct damage, discard, and board destruction. 100
-                Tarot-sized cards.
+                Entropy, dragons, direct damage, discard, and board destruction.
               </p>
               <a
                 href="https://www.amazon.com/dp/B0H9VDF7QD"
@@ -240,7 +238,6 @@ export function HomePage() {
               <h3>🜄 Alchemy Water</h3>
               <p style={{ marginBottom: 14 }}>
                 Defense, counterspells, damage prevention, and unstoppable cetaceans.
-                100 Tarot-sized cards.
               </p>
               <a
                 href="https://www.amazon.com/dp/B0H9VN7R6S"
@@ -256,7 +253,7 @@ export function HomePage() {
               <h3>🜃 Alchemy Earth</h3>
               <p style={{ marginBottom: 14 }}>
                 Nature, resources, regrowth, and megafauna that keep coming back from
-                the dead. 100 Tarot-sized cards.
+                the dead.
               </p>
               <span
                 className="btn btn-outline"
