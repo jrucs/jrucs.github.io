@@ -78,8 +78,8 @@ export function HomePage() {
               <h3>Fluid, Negotiable Rules</h3>
               <p>
                 Built around a 50-card deck with 10 cards hands. Basic types are
-                objects and events. Those can be extended to spells, creatures and so
-                on.
+                objects and events. Those can be extended to spells, creatures,
+                disciples, beliefs and so on.
               </p>
             </div>
             <div className="pillar-card">
