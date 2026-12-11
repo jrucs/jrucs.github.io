@@ -68,6 +68,9 @@ export function Footer() {
                   🜄 Alchemy Water (Amazon)
                 </a>
               </li>
+              <li>
+                <span style={{ opacity: 0.65 }}>🜃 Alchemy Earth (Coming soon)</span>
+              </li>
             </ul>
           </div>
 

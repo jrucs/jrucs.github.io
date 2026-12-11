@@ -200,7 +200,10 @@ export function HomePage() {
               Or print your own <ArrowRight size={14} style={{ display: 'inline' }} />
             </Link>
           </div>
-          <div className="pillars-grid">
+          <div
+            className="pillars-grid"
+            style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))' }}
+          >
             <div className="pillar-card">
               <h3>🜁 Alchemy Air</h3>
               <p style={{ marginBottom: 14 }}>
@@ -248,6 +251,24 @@ export function HomePage() {
               >
                 <ShoppingBag size={14} /> View on Amazon
               </a>
+            </div>
+            <div className="pillar-card">
+              <h3>🜃 Alchemy Earth</h3>
+              <p style={{ marginBottom: 14 }}>
+                Nature, resources, regrowth, and megafauna that keep coming back from
+                the dead. 100 Tarot-sized cards.
+              </p>
+              <span
+                className="btn btn-outline"
+                style={{
+                  fontSize: '0.84rem',
+                  padding: '7px 12px',
+                  opacity: 0.65,
+                  cursor: 'default',
+                }}
+              >
+                Coming Soon
+              </span>
             </div>
           </div>
         </div>
