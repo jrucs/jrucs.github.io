@@ -299,7 +299,7 @@ export function CardDetailPage() {
                     rel="noreferrer"
                     className="action-btn"
                   >
-                    <span>Buy {elInfo.name} Deck on Amazon</span>
+                    <span>Buy {elInfo.name} on Amazon</span>
                     <ShoppingBag size={14} />
                   </a>
                 )}
