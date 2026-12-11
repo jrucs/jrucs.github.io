@@ -26,7 +26,7 @@ const ELEMENT_ORDER = {
   gods: ['mystic', 'peaceful', 'violent', 'neutral'],
 };
 
-const EXCLUDED_CARD_NAMES = new Set(['bind']);
+const EXCLUDED_CARD_NAMES = new Set([]);
 
 const ELEMENT_META = {
   air: {
