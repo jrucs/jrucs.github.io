@@ -67,29 +67,28 @@ export function HomePage() {
           <div className="pillars-grid">
             <div className="pillar-card">
               <Layers size={22} color="var(--accent)" />
-              <h3>Tarot-Sized Art Canvas</h3>
+              <h3>Open Source</h3>
               <p>
-                Standard 2.75" × 4.75" Tarot dimensions give every card generous room
-                for bold artwork, while mixed sizes, backs, and formats are explicitly
-                encouraged.
+                MIT licensed cards and system. Fully open to customize, iterate and
+                make your own.
               </p>
             </div>
             <div className="pillar-card">
               <BookOpen size={22} color="var(--accent)" />
               <h3>Fluid, Negotiable Rules</h3>
               <p>
-                Built around a 50-card deck, 100-point online balance budget (including
-                negative-point cards), and configurable Simultaneous, LIFO, or FIFO
-                resolution.
+                Built around a 50-card deck with 10 cards hands. Basic types are
+                objects and events. Those can be extended to spells, creatures and so
+                on.
               </p>
             </div>
             <div className="pillar-card">
               <GitFork size={22} color="var(--accent)" />
               <h3>Print, Fork &amp; Contribute</h3>
               <p>
-                Every card starts as a YAML spec and renders to 500+ DPI print-ready
+                Every card starts as a YAML spec and renders to 300+ DPI print-ready
                 PNGs. Download and print at home, order decks on Amazon, or fork on
-                GitHub.
+                GitHub to make your own.
               </p>
             </div>
           </div>
