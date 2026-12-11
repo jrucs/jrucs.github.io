@@ -7,27 +7,33 @@ export function Footer() {
         <div className="footer-grid" style={{ marginBottom: 0 }}>
           <div>
             <h4>JRUCS</h4>
-            <p style={{ margin: 0, maxWidth: 300 }}>
-              Reconfigurable Universal Card System — an open, MIT-licensed Tarot-sized
-              trading card framework built for creativity, print-and-play, and custom
-              rulesets.
-            </p>
+            <ul>
+              <li>
+                <Link to="/rules">Universal &amp; Game Rules</Link>
+              </li>
+              <li>
+                <Link to="/contribute">Create &amp; Print Cards</Link>
+              </li>
+              <li>
+                <a
+                  href="https://www.amazon.com/dp/B07VHC5Z64"
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  Glass Bead Tokens
+                </a>
+              </li>
+            </ul>
           </div>
 
           <div>
             <h4>Card Galleries</h4>
             <ul>
               <li>
-                <Link to="/sets/alchemy">Alchemy (ALC)</Link>
+                <Link to="/sets/alchemy">Alchemy</Link>
               </li>
               <li>
-                <Link to="/sets/gods">Gods (GOD)</Link>
-              </li>
-              <li>
-                <Link to="/rules">Universal &amp; Game Rules</Link>
-              </li>
-              <li>
-                <Link to="/contribute">Create &amp; Print Cards</Link>
+                <Link to="/sets/gods">Gods</Link>
               </li>
             </ul>
           </div>
@@ -60,15 +66,6 @@ export function Footer() {
                   rel="noreferrer"
                 >
                   🜄 Water Deck (Amazon)
-                </a>
-              </li>
-              <li>
-                <a
-                  href="https://www.amazon.com/dp/B07VHC5Z64"
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  Glass Bead Tokens
                 </a>
               </li>
             </ul>
