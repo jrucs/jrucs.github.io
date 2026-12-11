@@ -188,8 +188,8 @@ export function CardDetailPage() {
                   <div className="meta-kv-val">{formatCardNumber(card)}</div>
                 </div>
                 <div>
-                  <div className="meta-kv-label">Category</div>
-                  <div className="meta-kv-val">{card.category}</div>
+                  <div className="meta-kv-label">Type</div>
+                  <div className="meta-kv-val">{card.type}</div>
                 </div>
                 <div>
                   <div className="meta-kv-label">Format</div>
