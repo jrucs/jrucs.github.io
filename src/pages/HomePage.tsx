@@ -195,7 +195,7 @@ export function HomePage() {
       <section className="home-section home-section-alt">
         <div className="container">
           <div className="section-heading">
-            <h2>Printed Decks &amp; Tabletop</h2>
+            <h2>Printed Decks</h2>
             <Link to="/contribute">
               Or print your own <ArrowRight size={14} style={{ display: 'inline' }} />
             </Link>
