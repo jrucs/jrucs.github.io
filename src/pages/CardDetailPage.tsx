@@ -83,7 +83,7 @@ export function CardDetailPage() {
                 className="btn btn-outline"
                 style={{ padding: '5px 10px', fontSize: '0.82rem' }}
               >
-                <ChevronLeft size={14} /> #{prevCard.collectorNumber} {prevCard.name}
+                <ChevronLeft size={14} /> #{prevCard.cardNumber} {prevCard.name}
               </Link>
             )}
             {nextCard && (
@@ -92,7 +92,7 @@ export function CardDetailPage() {
                 className="btn btn-outline"
                 style={{ padding: '5px 10px', fontSize: '0.82rem' }}
               >
-                #{nextCard.collectorNumber} {nextCard.name} <ChevronRight size={14} />
+                #{nextCard.cardNumber} {nextCard.name} <ChevronRight size={14} />
               </Link>
             )}
           </div>
@@ -178,9 +178,9 @@ export function CardDetailPage() {
                   </div>
                 </div>
                 <div>
-                  <div className="meta-kv-label">Collector #</div>
+                  <div className="meta-kv-label">Card #</div>
                   <div className="meta-kv-val">
-                    {card.setCode} #{card.collectorNumber}
+                    {card.setCode} #{card.cardNumber}
                   </div>
                 </div>
                 <div>
@@ -225,7 +225,7 @@ export function CardDetailPage() {
                   {card.setName} ({card.setCode})
                 </div>
                 <div className="sidebar-set-sub">
-                  #{card.collectorNumber} · {elInfo.symbol} {elInfo.name} · MIT License
+                  #{card.cardNumber} · {elInfo.symbol} {elInfo.name} · MIT License
                 </div>
               </div>
 

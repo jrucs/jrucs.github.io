@@ -380,7 +380,7 @@ function scanSet(setId, repoKey, setName, setCode) {
     return a.name.localeCompare(b.name);
   });
 
-  // Assign collector numbers & unique slugs
+  // Assign card numbers & unique slugs
   const usedSlugs = new Set();
   const cards = rawCards.map((c, idx) => {
     let baseSlug = slugify(c.name) || `card-${idx + 1}`;
@@ -398,7 +398,7 @@ function scanSet(setId, repoKey, setName, setCode) {
       ...c,
       id: `${setId}/${slug}`,
       slug,
-      collectorNumber: idx + 1,
+      cardNumber: idx + 1,
     };
   });
 
@@ -532,7 +532,7 @@ async function main() {
     return {
       id: c.id,
       slug: c.slug,
-      collectorNumber: c.collectorNumber,
+      cardNumber: c.cardNumber,
       set: c.set,
       setName: c.setName,
       setCode: c.setCode,

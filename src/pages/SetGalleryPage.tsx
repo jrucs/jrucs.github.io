@@ -111,7 +111,7 @@ export function SetGalleryPage() {
           break;
         case 'number':
         default:
-          cmp = a.collectorNumber - b.collectorNumber;
+          cmp = a.cardNumber - b.cardNumber;
           break;
       }
       return cmp * mult;
@@ -179,7 +179,7 @@ export function SetGalleryPage() {
         value={sortBy}
         onChange={(e) => updateParam('sort', e.target.value, 'number')}
       >
-        <option value="number">Set / Number</option>
+        <option value="number">Card Number</option>
         <option value="name">Name</option>
         <option value="cost">Cost</option>
         <option value="element">Element</option>
@@ -336,7 +336,7 @@ export function SetGalleryPage() {
                       key={card.id}
                       to={`/card/${card.set}/${card.slug}`}
                       className="card-tile"
-                      title={`${card.name} (${card.setCode} #${card.collectorNumber})`}
+                      title={`${card.name} (${card.setCode} #${card.cardNumber})`}
                     >
                       {card.thumbUrl ? (
                         <img
@@ -374,7 +374,7 @@ export function SetGalleryPage() {
                   return (
                     <tr key={card.id} className={`checklist-row-${card.element}`}>
                       <td style={{ color: 'var(--text-muted)', width: 54 }}>
-                        {card.collectorNumber}
+                        {card.cardNumber}
                       </td>
                       <td>
                         <Link
@@ -438,7 +438,7 @@ export function SetGalleryPage() {
                   </div>
                   <div className="text-card-footer">
                     <span>
-                      {el.symbol} {el.name} · #{card.collectorNumber}
+                      {el.symbol} {el.name} · #{card.cardNumber}
                     </span>
                     {card.combat && <strong>{card.combat}</strong>}
                   </div>

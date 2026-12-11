@@ -13,7 +13,7 @@ export type ElementId =
 export interface CardRecord {
   id: string;
   slug: string;
-  collectorNumber: number;
+  cardNumber: number;
   set: SetId;
   setName: string;
   setCode: string;
