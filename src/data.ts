@@ -103,9 +103,9 @@ export function matchesSearch(card: CardRecord, query: string): boolean {
 
 export function getFeaturedCards(): CardRecord[] {
   const preferredSlugs = [
-    'marcus-aurelius-technicus-maximus',
+    'arrowless-time',
     'river-dolphin',
-    'portland-pygmy-dragon',
+    'singularity-grey-goo',
   ];
   const picks: CardRecord[] = [];
   for (const slug of preferredSlugs) {
