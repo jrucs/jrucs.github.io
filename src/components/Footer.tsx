@@ -69,7 +69,13 @@ export function Footer() {
                 </a>
               </li>
               <li>
-                <span style={{ opacity: 0.65 }}>🜃 Alchemy Earth (Coming soon)</span>
+                <a
+                  href="https://www.amazon.com/dp/B0HVW8QG86"
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  🜃 Alchemy Earth (Amazon)
+                </a>
               </li>
               <li>
                 <span style={{ opacity: 0.65 }}>✦ Gods Mystic (Coming soon)</span>

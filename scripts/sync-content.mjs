@@ -54,7 +54,8 @@ const ELEMENT_META = {
     name: 'Earth',
     symbol: '🜃',
     color: '#2e7d4f',
-    status: 'coming-soon',
+    amazonUrl: 'https://www.amazon.com/dp/B0HVW8QG86',
+    status: 'available',
   },
   mystic: {
     name: 'Mystic',

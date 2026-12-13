@@ -252,17 +252,15 @@ export function HomePage() {
                 Nature, resources, regrowth, and megafauna that keep coming back from
                 the dead.
               </p>
-              <span
+              <a
+                href="https://www.amazon.com/dp/B0HVW8QG86"
+                target="_blank"
+                rel="noreferrer"
                 className="btn btn-outline"
-                style={{
-                  fontSize: '0.84rem',
-                  padding: '7px 12px',
-                  opacity: 0.65,
-                  cursor: 'default',
-                }}
+                style={{ fontSize: '0.84rem', padding: '7px 12px' }}
               >
-                Coming Soon
-              </span>
+                <ShoppingBag size={14} /> View on Amazon
+              </a>
             </div>
             <div className="pillar-card">
               <h3>✦ Gods Mystic</h3>
