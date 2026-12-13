@@ -43,6 +43,15 @@ export function Footer() {
             <ul>
               <li>
                 <a
+                  href="https://www.amazon.com/stores/page/3FC7314D-F4A8-46C5-ACB7-C807A2DBAB93"
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  Amazon Brand Store
+                </a>
+              </li>
+              <li>
+                <a
                   href="https://www.amazon.com/dp/B0H9TLC6RP"
                   target="_blank"
                   rel="noreferrer"

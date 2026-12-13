@@ -196,9 +196,19 @@ export function HomePage() {
         <div className="container">
           <div className="section-heading">
             <h2>Printed Decks</h2>
-            <Link to="/contribute">
-              Or print your own <ArrowRight size={14} style={{ display: 'inline' }} />
-            </Link>
+            <div style={{ display: 'flex', alignItems: 'center', gap: 18, flexWrap: 'wrap' }}>
+              <a
+                href="https://www.amazon.com/stores/page/3FC7314D-F4A8-46C5-ACB7-C807A2DBAB93"
+                target="_blank"
+                rel="noreferrer"
+              >
+                Visit Amazon Store{' '}
+                <ExternalLink size={13} style={{ display: 'inline' }} />
+              </a>
+              <Link to="/contribute">
+                Or print your own <ArrowRight size={14} style={{ display: 'inline' }} />
+              </Link>
+            </div>
           </div>
           <div className="decks-grid">
             <div className="pillar-card">
