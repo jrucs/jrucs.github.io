@@ -71,6 +71,15 @@ export function Footer() {
               <li>
                 <span style={{ opacity: 0.65 }}>🜃 Alchemy Earth (Coming soon)</span>
               </li>
+              <li>
+                <span style={{ opacity: 0.65 }}>✦ Gods Mystic (Coming soon)</span>
+              </li>
+              <li>
+                <span style={{ opacity: 0.65 }}>☽ Gods Peaceful (Coming soon)</span>
+              </li>
+              <li>
+                <span style={{ opacity: 0.65 }}>⚔ Gods Violent (Coming soon)</span>
+              </li>
             </ul>
           </div>
 

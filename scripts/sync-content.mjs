@@ -66,13 +66,13 @@ const ELEMENT_META = {
     name: 'Peaceful',
     symbol: '☽',
     color: '#2a9d8f',
-    status: 'available',
+    status: 'coming-soon',
   },
   violent: {
     name: 'Violent',
     symbol: '⚔',
     color: '#b83227',
-    status: 'available',
+    status: 'coming-soon',
   },
   neutral: {
     name: 'Neutral',
@@ -474,7 +474,12 @@ function buildSetMeta(setId, code, name, tagline, description, repoUrl, cards) {
   }
 
   const elements = order
-    .filter((el) => counts.has(el) || (setId === 'alchemy' && el === 'earth'))
+    .filter(
+      (el) =>
+        counts.has(el) ||
+        (setId === 'alchemy' && el === 'earth') ||
+        (setId === 'gods' && (el === 'peaceful' || el === 'violent'))
+    )
     .map((el) => {
       const meta = ELEMENT_META[el] || {
         name: el,

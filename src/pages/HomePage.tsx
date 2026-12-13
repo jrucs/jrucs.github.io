@@ -200,10 +200,7 @@ export function HomePage() {
               Or print your own <ArrowRight size={14} style={{ display: 'inline' }} />
             </Link>
           </div>
-          <div
-            className="pillars-grid"
-            style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))' }}
-          >
+          <div className="decks-grid">
             <div className="pillar-card">
               <h3>🜁 Alchemy Air</h3>
               <p style={{ marginBottom: 14 }}>
@@ -254,6 +251,59 @@ export function HomePage() {
               <p style={{ marginBottom: 14 }}>
                 Nature, resources, regrowth, and megafauna that keep coming back from
                 the dead.
+              </p>
+              <span
+                className="btn btn-outline"
+                style={{
+                  fontSize: '0.84rem',
+                  padding: '7px 12px',
+                  opacity: 0.65,
+                  cursor: 'default',
+                }}
+              >
+                Coming Soon
+              </span>
+            </div>
+            <div className="pillar-card">
+              <h3>✦ Gods Mystic</h3>
+              <p style={{ marginBottom: 14 }}>
+                Card draw and anti-fundamentalist subversion—opponents' disciples
+                remain, but lose their devotion.
+              </p>
+              <span
+                className="btn btn-outline"
+                style={{
+                  fontSize: '0.84rem',
+                  padding: '7px 12px',
+                  opacity: 0.65,
+                  cursor: 'default',
+                }}
+              >
+                Coming Soon
+              </span>
+            </div>
+            <div className="pillar-card">
+              <h3>☽ Gods Peaceful</h3>
+              <p style={{ marginBottom: 14 }}>
+                Defense, making and converting disciples, and indirect elimination.
+              </p>
+              <span
+                className="btn btn-outline"
+                style={{
+                  fontSize: '0.84rem',
+                  padding: '7px 12px',
+                  opacity: 0.65,
+                  cursor: 'default',
+                }}
+              >
+                Coming Soon
+              </span>
+            </div>
+            <div className="pillar-card">
+              <h3>⚔ Gods Violent</h3>
+              <p style={{ marginBottom: 14 }}>
+                Direct offense and destruction—strike down rival disciples to claim
+                the true religion.
               </p>
               <span
                 className="btn btn-outline"
