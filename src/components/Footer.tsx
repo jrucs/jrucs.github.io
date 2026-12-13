@@ -18,7 +18,7 @@ export function Footer() {
           </div>
 
           <div>
-            <h4>Purchase Online</h4>
+            <h4>Purchase</h4>
             <ul>
               <li>
                 <a
