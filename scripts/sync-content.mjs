@@ -578,7 +578,7 @@ async function main() {
       'ALC',
       'Alchemy',
       'Magical Cyberpunk in the Near Future',
-      'The year is 2104. Magic is seeping into our universe. Alchemists roam the Earth battling one another with Air, Fire, Water, and Earth.',
+      'The year is 2104. Magic is seeping into our universe. Alchemists roam the Earth battling one another.',
       'https://github.com/jrucs/alchemy',
       alchemyCards
     ),
@@ -587,7 +587,7 @@ async function main() {
       'GOD',
       'Gods',
       'Competing Deities & Disciples',
-      'As a minor deity, build a religion that subsumes all others across Peaceful, Violent, and Mystic traditions.',
+      'The more disciples a god has, the more powerful they are. As a minor deity, your goal is to create a religion that subsumes all others, either by killing the nonbelievers or converting them to yours, the true religion.',
       'https://github.com/jrucs/gods',
       godsCards
     ),
