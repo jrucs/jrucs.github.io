@@ -88,8 +88,15 @@ export function HomePage() {
               <h3>Print, Fork &amp; Contribute</h3>
               <p>
                 Every card starts as a YAML spec and renders to 300+ DPI PNGs.
-                Download and print at home, order decks on Amazon, or fork on GitHub
-                to make your own.
+                Download and print at home, order decks on{' '}
+                <a
+                  href="https://www.amazon.com/stores/page/3FC7314D-F4A8-46C5-ACB7-C807A2DBAB93"
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  Amazon
+                </a>
+                , or fork on GitHub to make your own.
               </p>
             </div>
           </div>
