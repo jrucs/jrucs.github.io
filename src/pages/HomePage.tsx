@@ -195,20 +195,24 @@ export function HomePage() {
       <section className="home-section home-section-alt">
         <div className="container">
           <div className="section-heading">
-            <h2>Printed Decks</h2>
-            <div style={{ display: 'flex', alignItems: 'center', gap: 18, flexWrap: 'wrap' }}>
-              <a
-                href="https://www.amazon.com/stores/page/3FC7314D-F4A8-46C5-ACB7-C807A2DBAB93"
-                target="_blank"
-                rel="noreferrer"
-              >
-                Visit Amazon Store{' '}
-                <ExternalLink size={13} style={{ display: 'inline' }} />
-              </a>
-              <Link to="/contribute">
-                Or print your own <ArrowRight size={14} style={{ display: 'inline' }} />
-              </Link>
+            <div>
+              <h2>Printed Decks</h2>
+              <p style={{ margin: '6px 0 0', color: 'var(--text-secondary)', fontSize: '0.94rem' }}>
+                Order professionally printed decks from the{' '}
+                <a
+                  href="https://www.amazon.com/stores/page/3FC7314D-F4A8-46C5-ACB7-C807A2DBAB93"
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  JRUCS Amazon Brand Store{' '}
+                  <ExternalLink size={13} style={{ display: 'inline' }} />
+                </a>
+                .
+              </p>
             </div>
+            <Link to="/contribute">
+              Or print your own <ArrowRight size={14} style={{ display: 'inline' }} />
+            </Link>
           </div>
           <div className="decks-grid">
             <div className="pillar-card">

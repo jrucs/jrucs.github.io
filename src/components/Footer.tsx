@@ -47,53 +47,8 @@ export function Footer() {
                   target="_blank"
                   rel="noreferrer"
                 >
-                  Amazon Brand Store
+                  JRUCS Amazon Brand Store
                 </a>
-              </li>
-              <li>
-                <a
-                  href="https://www.amazon.com/dp/B0H9TLC6RP"
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  🜁 Alchemy Air (Amazon)
-                </a>
-              </li>
-              <li>
-                <a
-                  href="https://www.amazon.com/dp/B0H9VDF7QD"
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  🜂 Alchemy Fire (Amazon)
-                </a>
-              </li>
-              <li>
-                <a
-                  href="https://www.amazon.com/dp/B0H9VN7R6S"
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  🜄 Alchemy Water (Amazon)
-                </a>
-              </li>
-              <li>
-                <a
-                  href="https://www.amazon.com/dp/B0HVW8QG86"
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  🜃 Alchemy Earth (Amazon)
-                </a>
-              </li>
-              <li>
-                <span style={{ opacity: 0.65 }}>✦ Gods Mystic (Coming soon)</span>
-              </li>
-              <li>
-                <span style={{ opacity: 0.65 }}>☽ Gods Peaceful (Coming soon)</span>
-              </li>
-              <li>
-                <span style={{ opacity: 0.65 }}>⚔ Gods Violent (Coming soon)</span>
               </li>
             </ul>
           </div>
