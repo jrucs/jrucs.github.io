@@ -209,9 +209,6 @@ export function HomePage() {
                 .
               </p>
             </div>
-            <Link to="/contribute">
-              Or print your own <ArrowRight size={14} style={{ display: 'inline' }} />
-            </Link>
           </div>
           <div className="decks-grid">
             <div className="pillar-card">
@@ -276,7 +273,7 @@ export function HomePage() {
               </a>
             </div>
             <div className="pillar-card">
-              <h3>✦ Gods Mystic</h3>
+              <h3>✦ Mystic Gods</h3>
               <p style={{ marginBottom: 14 }}>
                 Card draw and anti-fundamentalist subversion—opponents' disciples
                 remain, but lose their devotion.
@@ -294,7 +291,7 @@ export function HomePage() {
               </span>
             </div>
             <div className="pillar-card">
-              <h3>☽ Gods Peaceful</h3>
+              <h3>☽ Peaceful Gods</h3>
               <p style={{ marginBottom: 14 }}>
                 Defense, making and converting disciples, and indirect elimination.
               </p>
@@ -311,7 +308,7 @@ export function HomePage() {
               </span>
             </div>
             <div className="pillar-card">
-              <h3>⚔ Gods Violent</h3>
+              <h3>⚔ Violent Gods</h3>
               <p style={{ marginBottom: 14 }}>
                 Direct offense and destruction—strike down rival disciples to claim
                 the true religion.

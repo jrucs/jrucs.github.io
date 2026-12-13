@@ -9,31 +9,10 @@ export function Footer() {
             <h4>JRUCS</h4>
             <ul>
               <li>
-                <Link to="/rules">JRUCS Rules</Link>
+                <Link to="/rules">Rules</Link>
               </li>
               <li>
-                <Link to="/contribute">Create &amp; Print Cards</Link>
-              </li>
-              <li>
-                <a
-                  href="https://www.amazon.com/dp/B07VHC5Z64"
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  Glass Bead Tokens
-                </a>
-              </li>
-            </ul>
-          </div>
-
-          <div>
-            <h4>Card Galleries</h4>
-            <ul>
-              <li>
-                <Link to="/sets/alchemy">Alchemy</Link>
-              </li>
-              <li>
-                <Link to="/sets/gods">Gods</Link>
+                <Link to="/contribute">Create Cards</Link>
               </li>
             </ul>
           </div>
