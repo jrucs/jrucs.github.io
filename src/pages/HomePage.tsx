@@ -96,7 +96,15 @@ export function HomePage() {
                 >
                   Amazon
                 </a>
-                , or fork on GitHub to make your own.
+                , or fork on{' '}
+                <a
+                  href="https://github.com/jrucs"
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  GitHub
+                </a>{' '}
+                to make your own.
               </p>
             </div>
           </div>
