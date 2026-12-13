@@ -18,7 +18,7 @@ export function Footer() {
           </div>
 
           <div>
-            <h4>Printed Decks</h4>
+            <h4>Purchase Online</h4>
             <ul>
               <li>
                 <a
@@ -27,6 +27,15 @@ export function Footer() {
                   rel="noreferrer"
                 >
                   Amazon
+                </a>
+              </li>
+              <li>
+                <a
+                  href="https://www.amazon.com/dp/B07VHC5Z64"
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  Glass Beads
                 </a>
               </li>
             </ul>
