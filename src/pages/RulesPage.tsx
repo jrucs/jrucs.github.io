@@ -8,19 +8,19 @@ type DocTab = 'jrucs' | 'alchemy' | 'gods';
 const DOC_TABS: { id: DocTab; label: string; repoUrl: string; markdown: string }[] = [
   {
     id: 'jrucs',
-    label: 'Universal JRUCS Rules',
+    label: 'Universal',
     repoUrl: 'https://github.com/jrucs/jrucs-rules',
     markdown: docs.jrucsRules,
   },
   {
     id: 'alchemy',
-    label: 'Alchemy Rules',
+    label: 'Alchemy',
     repoUrl: 'https://github.com/jrucs/alchemy',
     markdown: docs.alchemyRules,
   },
   {
     id: 'gods',
-    label: 'Gods Rules',
+    label: 'Gods',
     repoUrl: 'https://github.com/jrucs/gods',
     markdown: docs.godsRules,
   },
