@@ -47,7 +47,7 @@ export function Footer() {
                   target="_blank"
                   rel="noreferrer"
                 >
-                  JRUCS Amazon Brand Store
+                  Amazon
                 </a>
               </li>
             </ul>
@@ -58,7 +58,7 @@ export function Footer() {
             <ul>
               <li>
                 <a href="https://github.com/jrucs" target="_blank" rel="noreferrer">
-                  GitHub Organization
+                  GitHub
                 </a>
               </li>
               <li>
@@ -67,7 +67,7 @@ export function Footer() {
                   target="_blank"
                   rel="noreferrer"
                 >
-                  Reddit (r/jrucs)
+                  Reddit
                 </a>
               </li>
               <li>
@@ -76,7 +76,7 @@ export function Footer() {
                   target="_blank"
                   rel="noreferrer"
                 >
-                  Facebook Group
+                  Facebook
                 </a>
               </li>
             </ul>

@@ -198,14 +198,13 @@ export function HomePage() {
             <div>
               <h2>Printed Decks</h2>
               <p style={{ margin: '6px 0 0', color: 'var(--text-secondary)', fontSize: '0.94rem' }}>
-                Order professionally printed decks from the{' '}
+                Order professionally printed decks on{' '}
                 <a
                   href="https://www.amazon.com/stores/page/3FC7314D-F4A8-46C5-ACB7-C807A2DBAB93"
                   target="_blank"
                   rel="noreferrer"
                 >
-                  JRUCS Amazon Brand Store{' '}
-                  <ExternalLink size={13} style={{ display: 'inline' }} />
+                  Amazon <ExternalLink size={13} style={{ display: 'inline' }} />
                 </a>
                 .
               </p>
