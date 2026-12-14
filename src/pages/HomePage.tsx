@@ -237,32 +237,21 @@ export function HomePage() {
           </div>
           <div className="decks-grid">
             <div className="deck-card">
-              <a
-                href="https://www.amazon.com/dp/B0H9TLC6RP"
-                target="_blank"
-                rel="noreferrer"
-                className="deck-cover-wrap"
-                title="View Alchemy Air on Amazon"
-              >
+              <div className="deck-cover-wrap">
                 <img
                   src="/generated/decks/alchemy-air.webp"
                   alt="Alchemy Air deck front"
                   loading="lazy"
                   decoding="async"
                 />
-              </a>
+              </div>
               <div className="deck-card-body">
                 <p>
                   Technology, time manipulation, card draw, and copy/steal tactics.
                 </p>
-                <a
-                  href="https://www.amazon.com/dp/B0H9TLC6RP"
-                  target="_blank"
-                  rel="noreferrer"
-                  className="btn btn-outline deck-card-cta"
-                >
-                  <ShoppingBag size={14} /> View on Amazon
-                </a>
+                <span className="btn btn-outline deck-card-cta deck-card-soon">
+                  Coming Soon
+                </span>
               </div>
             </div>
 
@@ -327,33 +316,22 @@ export function HomePage() {
             </div>
 
             <div className="deck-card">
-              <a
-                href="https://www.amazon.com/dp/B0HVW8QG86"
-                target="_blank"
-                rel="noreferrer"
-                className="deck-cover-wrap"
-                title="View Alchemy Earth on Amazon"
-              >
+              <div className="deck-cover-wrap">
                 <img
                   src="/generated/decks/alchemy-earth.webp"
                   alt="Alchemy Earth deck front"
                   loading="lazy"
                   decoding="async"
                 />
-              </a>
+              </div>
               <div className="deck-card-body">
                 <p>
                   Nature, resources, regrowth, and megafauna that keep coming back from
                   the dead.
                 </p>
-                <a
-                  href="https://www.amazon.com/dp/B0HVW8QG86"
-                  target="_blank"
-                  rel="noreferrer"
-                  className="btn btn-outline deck-card-cta"
-                >
-                  <ShoppingBag size={14} /> View on Amazon
-                </a>
+                <span className="btn btn-outline deck-card-cta deck-card-soon">
+                  Coming Soon
+                </span>
               </div>
             </div>
 
