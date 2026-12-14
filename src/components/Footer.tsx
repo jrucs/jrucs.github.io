@@ -35,7 +35,7 @@ export function Footer() {
                   target="_blank"
                   rel="noreferrer"
                 >
-                  Glass Beads
+                  Glass Tokens
                 </a>
               </li>
             </ul>
