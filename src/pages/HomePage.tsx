@@ -324,9 +324,13 @@ export function HomePage() {
             </div>
 
             <div className="deck-card">
-              <div className="deck-cover-wrap deck-cover-placeholder deck-cover-megafauna">
-                <span className="deck-cover-symbol">🌎</span>
-                <span className="deck-cover-label">Megafauna</span>
+              <div className="deck-cover-wrap">
+                <img
+                  src="/decks/megafauna.webp"
+                  alt="JRUCS Megafauna deck front"
+                  loading="lazy"
+                  decoding="async"
+                />
               </div>
               <div className="deck-card-body">
                 <p>
