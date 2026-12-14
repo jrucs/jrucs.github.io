@@ -16,6 +16,7 @@ const FORCE_IMAGES = args.has('--force');
 
 const REPOS = [
   { key: 'alchemy', url: 'https://github.com/jrucs/alchemy.git' },
+  { key: 'megafauna', url: 'https://github.com/jrucs/megafauna.git' },
   { key: 'gods', url: 'https://github.com/jrucs/gods.git' },
   { key: 'jrucs-rules', url: 'https://github.com/jrucs/jrucs-rules.git' },
   { key: 'alchemy-contrib', url: 'https://github.com/jrucs/alchemy-contrib.git' },
@@ -25,6 +26,7 @@ const REPOS = [
 
 const ELEMENT_ORDER = {
   alchemy: ['air', 'fire', 'water', 'earth', 'neutral'],
+  megafauna: ['life', 'neutral'],
   gods: ['mystic', 'peaceful', 'violent', 'neutral'],
 };
 
@@ -58,6 +60,12 @@ const ELEMENT_META = {
     color: '#2e7d4f',
     amazonUrl: 'https://www.amazon.com/dp/B0HVW8QG86',
     status: 'available',
+  },
+  life: {
+    name: 'Life',
+    symbol: '🌎',
+    color: '#2b7a4b',
+    status: 'coming-soon',
   },
   mystic: {
     name: 'Mystic',
@@ -491,6 +499,7 @@ function buildSetMeta(setId, code, name, tagline, description, repoUrl, cards) {
       (el) =>
         counts.has(el) ||
         (setId === 'alchemy' && el === 'earth') ||
+        (setId === 'megafauna' && el === 'life') ||
         (setId === 'gods' && (el === 'peaceful' || el === 'violent'))
     )
     .map((el) => {
@@ -564,8 +573,9 @@ async function main() {
   }
 
   const alchemyCards = scanSet('alchemy', 'alchemy', 'Alchemy', 'ALC');
+  const megafaunaCards = scanSet('megafauna', 'megafauna', 'Megafauna', 'MEG');
   const godsCards = scanSet('gods', 'gods', 'Gods', 'GOD');
-  const allRaw = [...alchemyCards, ...godsCards];
+  const allRaw = [...alchemyCards, ...megafaunaCards, ...godsCards];
 
   await generateImages(allRaw);
 
@@ -619,6 +629,15 @@ async function main() {
       alchemyCards
     ),
     buildSetMeta(
+      'megafauna',
+      'MEG',
+      'Megafauna',
+      'Shared-Deck Giant Animals',
+      'Players share a single deck, creating giant animals and using events that modify deck, hand and discard.',
+      'https://github.com/jrucs/megafauna',
+      megafaunaCards
+    ),
+    buildSetMeta(
       'gods',
       'GOD',
       'Gods',
@@ -645,6 +664,7 @@ async function main() {
     orgReadme: readDoc('dot-github', 'profile/README.md'),
     jrucsRules: readDoc('jrucs-rules', 'README.md'),
     alchemyRules: readDoc('alchemy', 'README.md'),
+    megafaunaRules: readDoc('megafauna', 'README.md'),
     godsRules: readDoc('gods', 'README.md'),
     alchemyContrib: readDoc('alchemy-contrib', 'README.md'),
   };
@@ -655,7 +675,7 @@ async function main() {
   );
 
   console.log(
-    `Synced ${cards.length} cards (${alchemyCards.length} Alchemy, ${godsCards.length} Gods) and docs.`
+    `Synced ${cards.length} cards (${alchemyCards.length} Alchemy, ${megafaunaCards.length} Megafauna, ${godsCards.length} Gods) and docs.`
   );
 }
 

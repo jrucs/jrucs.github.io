@@ -52,7 +52,12 @@ export function SetGalleryPage() {
   const navigate = useNavigate();
   const [searchParams, setSearchParams] = useSearchParams();
 
-  const setId: SetId = rawSetId === 'gods' ? 'gods' : 'alchemy';
+  const setId: SetId =
+    rawSetId === 'gods'
+      ? 'gods'
+      : rawSetId === 'megafauna'
+        ? 'megafauna'
+        : 'alchemy';
   const setMeta = getSetById(setId) || catalog.sets[0];
 
   const query = searchParams.get('q') || '';
@@ -228,7 +233,9 @@ export function SetGalleryPage() {
 
           <div style={{ display: 'flex', alignItems: 'center', gap: 12, flexWrap: 'wrap' }}>
             <div className="set-switcher" role="tablist" aria-label="Switch card set">
-              {catalog.sets.map((s) => (
+              {catalog.sets
+                .filter((s) => s.cardCount > 0 || s.id === setId)
+                .map((s) => (
                 <button
                   key={s.id}
                   type="button"

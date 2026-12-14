@@ -1225,6 +1225,10 @@ a.deck-cover-wrap:hover img {
   padding: 20px;
 }
 
+.deck-cover-megafauna {
+  background: radial-gradient(circle at 30% 25%, #2f8a52 0%, #164428 70%, #0b2214 100%);
+}
+
 .deck-cover-mystic {
   background: radial-gradient(circle at 30% 25%, #5b37c9 0%, #24164d 70%, #140c2b 100%);
 }
@@ -1303,7 +1307,7 @@ a.deck-cover-wrap:hover img {
 
 .sets-grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 20px;
 }
 

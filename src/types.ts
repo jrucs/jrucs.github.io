@@ -1,10 +1,11 @@
-export type SetId = 'alchemy' | 'gods';
+export type SetId = 'alchemy' | 'megafauna' | 'gods';
 
 export type ElementId =
   | 'air'
   | 'fire'
   | 'water'
   | 'earth'
+  | 'life'
   | 'mystic'
   | 'peaceful'
   | 'violent'
@@ -71,6 +72,7 @@ export interface DocsData {
   orgReadme: string;
   jrucsRules: string;
   alchemyRules: string;
+  megafaunaRules: string;
   godsRules: string;
   alchemyContrib: string;
 }

@@ -7,6 +7,7 @@ const SYMBOL_CLASS: Record<string, string> = {
   '🜂': 'pip-fire',
   '🜄': 'pip-water',
   '🜃': 'pip-earth',
+  '🌎': 'pip-earth',
   M: 'pip-mystic',
 };
 

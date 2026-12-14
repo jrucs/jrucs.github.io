@@ -141,13 +141,27 @@ export function HomePage() {
                       {set.tagline}
                     </div>
                   </div>
-                  <Link
-                    to={`/sets/${set.id}`}
-                    className="btn btn-outline"
-                    style={{ padding: '7px 12px', fontSize: '0.84rem' }}
-                  >
-                    Explore {set.cardCount} cards
-                  </Link>
+                  {set.cardCount > 0 ? (
+                    <Link
+                      to={`/sets/${set.id}`}
+                      className="btn btn-outline"
+                      style={{ padding: '7px 12px', fontSize: '0.84rem' }}
+                    >
+                      Explore {set.cardCount} cards
+                    </Link>
+                  ) : (
+                    <span
+                      className="btn btn-outline"
+                      style={{
+                        padding: '7px 12px',
+                        fontSize: '0.84rem',
+                        opacity: 0.65,
+                        cursor: 'default',
+                      }}
+                    >
+                      Coming Soon
+                    </span>
+                  )}
                 </div>
 
                 <p className="set-card-desc">{set.description}</p>
@@ -328,6 +342,22 @@ export function HomePage() {
                 <p>
                   Nature, resources, regrowth, and creatures that keep coming back from
                   the dead.
+                </p>
+                <span className="btn btn-outline deck-card-cta deck-card-soon">
+                  Coming Soon
+                </span>
+              </div>
+            </div>
+
+            <div className="deck-card">
+              <div className="deck-cover-wrap deck-cover-placeholder deck-cover-megafauna">
+                <span className="deck-cover-symbol">🌎</span>
+                <span className="deck-cover-label">Megafauna</span>
+              </div>
+              <div className="deck-card-body">
+                <p>
+                  Players share a single deck, creating giant animals and using events
+                  that modify deck, hand and discard.
                 </p>
                 <span className="btn btn-outline deck-card-cta deck-card-soon">
                   Coming Soon
