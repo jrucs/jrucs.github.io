@@ -51,7 +51,7 @@ export function HomePage() {
                 rel="noreferrer"
                 className="btn btn-ghost"
               >
-                <ShoppingBag size={16} /> Amazon <ExternalLink size={14} />
+                <ShoppingBag size={16} /> Buy on Amazon <ExternalLink size={14} />
               </a>
             </div>
           </div>
