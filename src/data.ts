@@ -106,7 +106,6 @@ export function getFeaturedCards(): CardRecord[] {
     'combat-altair',
     'fish-stroller',
     'singularity-grey-goo',
-    'theravada-druid',
   ];
   const picks: CardRecord[] = [];
   for (const slug of preferredSlugs) {
@@ -115,9 +114,9 @@ export function getFeaturedCards(): CardRecord[] {
     );
     if (match) picks.push(match);
   }
-  if (picks.length === 4) return picks;
+  if (picks.length === 3) return picks;
 
-  for (const el of ['air', 'water', 'fire', 'earth'] as ElementId[]) {
+  for (const el of ['air', 'water', 'fire'] as ElementId[]) {
     if (picks.some((c) => c.element === el)) continue;
     const candidate = catalog.cards.find(
       (c) => c.set === 'alchemy' && c.element === el && c.hasImage
