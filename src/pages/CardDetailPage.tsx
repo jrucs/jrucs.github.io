@@ -1,14 +1,10 @@
-import { useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import {
   ArrowLeft,
   ChevronLeft,
   ChevronRight,
-  Copy,
-  Check,
   Download,
   ExternalLink,
-  FileCode2,
   Image as ImageIcon,
   ShoppingBag,
 } from 'lucide-react';
@@ -24,7 +20,6 @@ import type { SetId } from '../types';
 
 export function CardDetailPage() {
   const { setId = 'alchemy', slug = '' } = useParams();
-  const [copiedKey, setCopiedKey] = useState<'text' | 'yaml' | null>(null);
 
   const card = getCard(setId, slug);
 
@@ -50,26 +45,6 @@ export function CardDetailPage() {
     currentIdx >= 0 && currentIdx < setCards.length - 1
       ? setCards[currentIdx + 1]
       : null;
-
-  const copyToClipboard = async (value: string, key: 'text' | 'yaml') => {
-    try {
-      await navigator.clipboard.writeText(value);
-      setCopiedKey(key);
-      setTimeout(() => setCopiedKey(null), 1800);
-    } catch {
-      // Clipboard blocked
-    }
-  };
-
-  const formattedText = [
-    `${card.name}${card.cost ? ` (${card.cost})` : ''}`,
-    `${card.type}${card.subtype ? ` — ${card.subtype}` : ''}`,
-    ...card.rulesText,
-    card.flavorText ? `"${card.flavorText}"` : '',
-    card.combat ? `Combat: ${card.combat}` : '',
-  ]
-    .filter(Boolean)
-    .join('\n');
 
   return (
     <div className="detail-hero">
@@ -218,7 +193,7 @@ export function CardDetailPage() {
                   {card.setName} ({card.setCode})
                 </div>
                 <div className="sidebar-set-sub">
-                  {formatCardNumber(card)} · {elInfo.symbol} {elInfo.name} · MIT License
+                  {formatCardNumber(card)} · {elInfo.symbol} {elInfo.name}
                 </div>
               </div>
 
@@ -233,28 +208,6 @@ export function CardDetailPage() {
                     <span>Download Print PNG</span>
                     <Download size={15} />
                   </a>
-                )}
-
-                <button
-                  type="button"
-                  className="action-btn"
-                  onClick={() => copyToClipboard(formattedText, 'text')}
-                >
-                  <span>
-                    {copiedKey === 'text' ? 'Copied Card Text!' : 'Copy Card Text'}
-                  </span>
-                  {copiedKey === 'text' ? <Check size={15} /> : <Copy size={15} />}
-                </button>
-
-                {card.rawYaml && (
-                  <button
-                    type="button"
-                    className="action-btn"
-                    onClick={() => copyToClipboard(card.rawYaml!, 'yaml')}
-                  >
-                    <span>{copiedKey === 'yaml' ? 'Copied YAML!' : 'Copy YAML'}</span>
-                    {copiedKey === 'yaml' ? <Check size={15} /> : <FileCode2 size={15} />}
-                  </button>
                 )}
 
                 {card.githubYamlUrl && (
