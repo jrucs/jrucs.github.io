@@ -226,119 +226,179 @@ export function HomePage() {
             </div>
           </div>
           <div className="decks-grid">
-            <div className="pillar-card">
-              <h3>🜁 Alchemy Air</h3>
-              <p style={{ marginBottom: 14 }}>
-                Technology, time manipulation, card draw, and copy/steal tactics.
-              </p>
+            <div className="deck-card">
               <a
                 href="https://www.amazon.com/dp/B0H9TLC6RP"
                 target="_blank"
                 rel="noreferrer"
-                className="btn btn-outline"
-                style={{ fontSize: '0.84rem', padding: '7px 12px' }}
+                className="deck-cover-wrap"
+                title="View Alchemy Air on Amazon"
               >
-                <ShoppingBag size={14} /> View on Amazon
+                <img
+                  src="/generated/decks/alchemy-air.webp"
+                  alt="Alchemy Air deck front"
+                  loading="lazy"
+                  decoding="async"
+                />
               </a>
+              <div className="deck-card-body">
+                <h3>🜁 Alchemy Air</h3>
+                <p>
+                  Technology, time manipulation, card draw, and copy/steal tactics.
+                </p>
+                <a
+                  href="https://www.amazon.com/dp/B0H9TLC6RP"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="btn btn-outline deck-card-cta"
+                >
+                  <ShoppingBag size={14} /> View on Amazon
+                </a>
+              </div>
             </div>
-            <div className="pillar-card">
-              <h3>🜂 Alchemy Fire</h3>
-              <p style={{ marginBottom: 14 }}>
-                Entropy, dragons, direct damage, discard, and board destruction.
-              </p>
+
+            <div className="deck-card">
               <a
                 href="https://www.amazon.com/dp/B0H9VDF7QD"
                 target="_blank"
                 rel="noreferrer"
-                className="btn btn-outline"
-                style={{ fontSize: '0.84rem', padding: '7px 12px' }}
+                className="deck-cover-wrap"
+                title="View Alchemy Fire on Amazon"
               >
-                <ShoppingBag size={14} /> View on Amazon
+                <img
+                  src="/generated/decks/alchemy-fire.webp"
+                  alt="Alchemy Fire deck front"
+                  loading="lazy"
+                  decoding="async"
+                />
               </a>
+              <div className="deck-card-body">
+                <h3>🜂 Alchemy Fire</h3>
+                <p>
+                  Entropy, dragons, direct damage, discard, and board destruction.
+                </p>
+                <a
+                  href="https://www.amazon.com/dp/B0H9VDF7QD"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="btn btn-outline deck-card-cta"
+                >
+                  <ShoppingBag size={14} /> View on Amazon
+                </a>
+              </div>
             </div>
-            <div className="pillar-card">
-              <h3>🜄 Alchemy Water</h3>
-              <p style={{ marginBottom: 14 }}>
-                Defense, counterspells, damage prevention, and unstoppable cetaceans.
-              </p>
+
+            <div className="deck-card">
               <a
                 href="https://www.amazon.com/dp/B0H9VN7R6S"
                 target="_blank"
                 rel="noreferrer"
-                className="btn btn-outline"
-                style={{ fontSize: '0.84rem', padding: '7px 12px' }}
+                className="deck-cover-wrap"
+                title="View Alchemy Water on Amazon"
               >
-                <ShoppingBag size={14} /> View on Amazon
+                <img
+                  src="/generated/decks/alchemy-water.webp"
+                  alt="Alchemy Water deck front"
+                  loading="lazy"
+                  decoding="async"
+                />
               </a>
+              <div className="deck-card-body">
+                <h3>🜄 Alchemy Water</h3>
+                <p>
+                  Defense, counterspells, damage prevention, and unstoppable cetaceans.
+                </p>
+                <a
+                  href="https://www.amazon.com/dp/B0H9VN7R6S"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="btn btn-outline deck-card-cta"
+                >
+                  <ShoppingBag size={14} /> View on Amazon
+                </a>
+              </div>
             </div>
-            <div className="pillar-card">
-              <h3>🜃 Alchemy Earth</h3>
-              <p style={{ marginBottom: 14 }}>
-                Nature, resources, regrowth, and megafauna that keep coming back from
-                the dead.
-              </p>
+
+            <div className="deck-card">
               <a
                 href="https://www.amazon.com/dp/B0HVW8QG86"
                 target="_blank"
                 rel="noreferrer"
-                className="btn btn-outline"
-                style={{ fontSize: '0.84rem', padding: '7px 12px' }}
+                className="deck-cover-wrap"
+                title="View Alchemy Earth on Amazon"
               >
-                <ShoppingBag size={14} /> View on Amazon
+                <img
+                  src="/generated/decks/alchemy-earth.webp"
+                  alt="Alchemy Earth deck front"
+                  loading="lazy"
+                  decoding="async"
+                />
               </a>
+              <div className="deck-card-body">
+                <h3>🜃 Alchemy Earth</h3>
+                <p>
+                  Nature, resources, regrowth, and megafauna that keep coming back from
+                  the dead.
+                </p>
+                <a
+                  href="https://www.amazon.com/dp/B0HVW8QG86"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="btn btn-outline deck-card-cta"
+                >
+                  <ShoppingBag size={14} /> View on Amazon
+                </a>
+              </div>
             </div>
-            <div className="pillar-card">
-              <h3>✦ Mystic Gods</h3>
-              <p style={{ marginBottom: 14 }}>
-                Card draw and anti-fundamentalist subversion—opponents' disciples
-                remain, but lose their devotion.
-              </p>
-              <span
-                className="btn btn-outline"
-                style={{
-                  fontSize: '0.84rem',
-                  padding: '7px 12px',
-                  opacity: 0.65,
-                  cursor: 'default',
-                }}
-              >
-                Coming Soon
-              </span>
+
+            <div className="deck-card">
+              <div className="deck-cover-wrap deck-cover-placeholder deck-cover-mystic">
+                <span className="deck-cover-symbol">✦</span>
+                <span className="deck-cover-label">Mystic Gods</span>
+              </div>
+              <div className="deck-card-body">
+                <h3>✦ Mystic Gods</h3>
+                <p>
+                  Card draw and anti-fundamentalist subversion—opponents' disciples
+                  remain, but lose their devotion.
+                </p>
+                <span className="btn btn-outline deck-card-cta deck-card-soon">
+                  Coming Soon
+                </span>
+              </div>
             </div>
-            <div className="pillar-card">
-              <h3>☽ Peaceful Gods</h3>
-              <p style={{ marginBottom: 14 }}>
-                Defense, making and converting disciples, and indirect elimination.
-              </p>
-              <span
-                className="btn btn-outline"
-                style={{
-                  fontSize: '0.84rem',
-                  padding: '7px 12px',
-                  opacity: 0.65,
-                  cursor: 'default',
-                }}
-              >
-                Coming Soon
-              </span>
+
+            <div className="deck-card">
+              <div className="deck-cover-wrap deck-cover-placeholder deck-cover-peaceful">
+                <span className="deck-cover-symbol">☽</span>
+                <span className="deck-cover-label">Peaceful Gods</span>
+              </div>
+              <div className="deck-card-body">
+                <h3>☽ Peaceful Gods</h3>
+                <p>
+                  Defense, making and converting disciples, and indirect elimination.
+                </p>
+                <span className="btn btn-outline deck-card-cta deck-card-soon">
+                  Coming Soon
+                </span>
+              </div>
             </div>
-            <div className="pillar-card">
-              <h3>⚔ Violent Gods</h3>
-              <p style={{ marginBottom: 14 }}>
-                Direct offense and destruction—strike down rival disciples to claim
-                the true religion.
-              </p>
-              <span
-                className="btn btn-outline"
-                style={{
-                  fontSize: '0.84rem',
-                  padding: '7px 12px',
-                  opacity: 0.65,
-                  cursor: 'default',
-                }}
-              >
-                Coming Soon
-              </span>
+
+            <div className="deck-card">
+              <div className="deck-cover-wrap deck-cover-placeholder deck-cover-violent">
+                <span className="deck-cover-symbol">⚔</span>
+                <span className="deck-cover-label">Violent Gods</span>
+              </div>
+              <div className="deck-card-body">
+                <h3>⚔ Violent Gods</h3>
+                <p>
+                  Direct offense and destruction—strike down rival disciples to claim
+                  the true religion.
+                </p>
+                <span className="btn btn-outline deck-card-cta deck-card-soon">
+                  Coming Soon
+                </span>
+              </div>
             </div>
           </div>
         </div>

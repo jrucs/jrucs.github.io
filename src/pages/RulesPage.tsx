@@ -62,7 +62,7 @@ export function RulesPage() {
 
       <div className="container doc-layout">
         <aside className="doc-sidebar">
-          <h2 className="doc-sidebar-title">Rulebooks</h2>
+          <h2 className="doc-sidebar-title">Rules</h2>
           {DOC_TABS.map((tab) => (
             <button
               key={tab.id}

@@ -7,6 +7,7 @@ import sharp from 'sharp';
 const ROOT = path.resolve(import.meta.dirname, '..');
 const CACHE_REPOS = path.join(ROOT, '.cache', 'repos');
 const PUBLIC_CARDS_DIR = path.join(ROOT, 'public', 'generated', 'cards');
+const PUBLIC_DECKS_DIR = path.join(ROOT, 'public', 'generated', 'decks');
 const SRC_GENERATED_DIR = path.join(ROOT, 'src', 'generated');
 
 const args = new Set(process.argv.slice(2));
@@ -18,6 +19,7 @@ const REPOS = [
   { key: 'gods', url: 'https://github.com/jrucs/gods.git' },
   { key: 'jrucs-rules', url: 'https://github.com/jrucs/jrucs-rules.git' },
   { key: 'alchemy-contrib', url: 'https://github.com/jrucs/alchemy-contrib.git' },
+  { key: 'alchemy-packaging', url: 'https://github.com/jrucs/alchemy-packaging.git' },
   { key: 'dot-github', url: 'https://github.com/jrucs/.github.git' },
 ];
 
@@ -516,10 +518,33 @@ function readDoc(repoKey, relPath) {
   return fs.existsSync(full) ? fs.readFileSync(full, 'utf8') : '';
 }
 
+async function generateDeckCovers() {
+  fs.mkdirSync(PUBLIC_DECKS_DIR, { recursive: true });
+  const packagingDir = path.join(CACHE_REPOS, 'alchemy-packaging', 'box');
+  for (const el of ['air', 'fire', 'water', 'earth']) {
+    const src = path.join(packagingDir, el, 'front.png');
+    if (!fs.existsSync(src)) continue;
+    const out = path.join(PUBLIC_DECKS_DIR, `alchemy-${el}.webp`);
+    const srcStat = fs.statSync(src);
+    if (
+      !FORCE_IMAGES &&
+      fs.existsSync(out) &&
+      fs.statSync(out).mtimeMs >= srcStat.mtimeMs
+    ) {
+      continue;
+    }
+    await sharp(src)
+      .resize({ width: 480, withoutEnlargement: true })
+      .webp({ quality: 86 })
+      .toFile(out);
+  }
+}
+
 async function main() {
   ensureRepos();
   fs.mkdirSync(SRC_GENERATED_DIR, { recursive: true });
   fs.mkdirSync(PUBLIC_CARDS_DIR, { recursive: true });
+  await generateDeckCovers();
 
   // Copy logo
   const logoSrc = path.join(CACHE_REPOS, 'dot-github', 'logo.png');
