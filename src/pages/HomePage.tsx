@@ -23,7 +23,17 @@ export function HomePage() {
       <section className="hero">
         <div className="container hero-grid">
           <div>
-            <h1 className="hero-title">JRUCS Reconfigurable Universal Card System</h1>
+            <h1 className="hero-title">
+              JRUCS
+              <br />
+              Reconfigurable
+              <br />
+              Universal
+              <br />
+              Card
+              <br />
+              System
+            </h1>
             <p className="hero-lead">
               An open, trading card game framework where anyone can print, play, remix,
               and invent new worlds.
@@ -242,7 +252,6 @@ export function HomePage() {
                 />
               </a>
               <div className="deck-card-body">
-                <h3>🜁 Alchemy Air</h3>
                 <p>
                   Technology, time manipulation, card draw, and copy/steal tactics.
                 </p>
@@ -273,7 +282,6 @@ export function HomePage() {
                 />
               </a>
               <div className="deck-card-body">
-                <h3>🜂 Alchemy Fire</h3>
                 <p>
                   Entropy, dragons, direct damage, discard, and board destruction.
                 </p>
@@ -304,7 +312,6 @@ export function HomePage() {
                 />
               </a>
               <div className="deck-card-body">
-                <h3>🜄 Alchemy Water</h3>
                 <p>
                   Defense, counterspells, damage prevention, and unstoppable cetaceans.
                 </p>
@@ -335,7 +342,6 @@ export function HomePage() {
                 />
               </a>
               <div className="deck-card-body">
-                <h3>🜃 Alchemy Earth</h3>
                 <p>
                   Nature, resources, regrowth, and megafauna that keep coming back from
                   the dead.
@@ -357,7 +363,6 @@ export function HomePage() {
                 <span className="deck-cover-label">Mystic Gods</span>
               </div>
               <div className="deck-card-body">
-                <h3>✦ Mystic Gods</h3>
                 <p>
                   Card draw and anti-fundamentalist subversion—opponents' disciples
                   remain, but lose their devotion.
@@ -374,7 +379,6 @@ export function HomePage() {
                 <span className="deck-cover-label">Peaceful Gods</span>
               </div>
               <div className="deck-card-body">
-                <h3>☽ Peaceful Gods</h3>
                 <p>
                   Defense, making and converting disciples, and indirect elimination.
                 </p>
@@ -390,7 +394,6 @@ export function HomePage() {
                 <span className="deck-cover-label">Violent Gods</span>
               </div>
               <div className="deck-card-body">
-                <h3>⚔ Violent Gods</h3>
                 <p>
                   Direct offense and destruction—strike down rival disciples to claim
                   the true religion.

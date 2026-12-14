@@ -286,7 +286,9 @@ function scanSet(setId, repoKey, setName, setCode) {
 
   for (const absPath of files) {
     const ext = path.extname(absPath).toLowerCase();
-    if (ext !== '.yaml' && ext !== '.yml' && ext !== '.png') continue;
+    const isYaml = ext === '.yaml' || ext === '.yml';
+    const isImage = ext === '.png' || ext === '.jpg' || ext === '.jpeg';
+    if (!isYaml && !isImage) continue;
 
     const relPath = path.relative(repoDir, absPath).split(path.sep).join('/');
     const parts = relPath.split('/');
@@ -295,7 +297,7 @@ function scanSet(setId, repoKey, setName, setCode) {
     const element = parts[0].toLowerCase();
     const dirRel = parts.slice(0, -1).join('/');
     const stem = path.basename(absPath, ext);
-    const key = `${dirRel.toLowerCase()}::${stem.toLowerCase()}`;
+    const key = `${dirRel.normalize('NFC').toLowerCase()}::${stem.normalize('NFC').toLowerCase()}`;
 
     if (!entries.has(key)) {
       entries.set(key, {
@@ -309,10 +311,10 @@ function scanSet(setId, repoKey, setName, setCode) {
       });
     }
     const item = entries.get(key);
-    if (ext === '.yaml' || ext === '.yml') {
+    if (isYaml) {
       item.yamlPath = absPath;
       item.yamlRel = relPath;
-    } else if (ext === '.png') {
+    } else if (isImage) {
       item.pngPath = absPath;
       item.pngRel = relPath;
     }
