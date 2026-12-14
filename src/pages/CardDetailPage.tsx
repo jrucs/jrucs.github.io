@@ -208,17 +208,6 @@ export function CardDetailPage() {
                 </ul>
               </details>
             )}
-
-            {card.prompt.length > 0 && (
-              <details className="prompt-disclosure">
-                <summary>AI Art Prompt ({card.prompt.length} lines)</summary>
-                <ul>
-                  {card.prompt.map((p, i) => (
-                    <li key={i}>{p}</li>
-                  ))}
-                </ul>
-              </details>
-            )}
           </div>
 
           {/* Right Column: Set Info & Toolbox Actions */}
