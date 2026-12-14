@@ -306,8 +306,8 @@ export function HomePage() {
             <div className="deck-card">
               <div className="deck-cover-wrap">
                 <img
-                  src="/generated/decks/alchemy-earth.webp"
-                  alt="Alchemy Earth deck front"
+                  src="/generated/cards/alchemy/theravada-druid-large.webp"
+                  alt="Alchemy Earth — Theravāda Druid"
                   loading="lazy"
                   decoding="async"
                 />
