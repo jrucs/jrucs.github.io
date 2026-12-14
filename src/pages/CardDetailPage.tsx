@@ -241,7 +241,7 @@ export function CardDetailPage() {
                     rel="noreferrer"
                     className="action-btn action-btn-primary"
                   >
-                    <span>Download Print PNG (500+ DPI)</span>
+                    <span>Download Print PNG</span>
                     <Download size={15} />
                   </a>
                 )}
