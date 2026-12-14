@@ -326,7 +326,7 @@ export function HomePage() {
               </div>
               <div className="deck-card-body">
                 <p>
-                  Nature, resources, regrowth, and megafauna that keep coming back from
+                  Nature, resources, regrowth, and creatures that keep coming back from
                   the dead.
                 </p>
                 <span className="btn btn-outline deck-card-cta deck-card-soon">
