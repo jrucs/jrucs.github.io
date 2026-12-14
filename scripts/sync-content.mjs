@@ -254,6 +254,14 @@ function parseCombat(combat) {
   return { attack: a, defense: d };
 }
 
+function normalizeType(str) {
+  return str
+    .trim()
+    .split(/\s+/)
+    .map((w) => (w ? w.charAt(0).toUpperCase() + w.slice(1) : ''))
+    .join(' ');
+}
+
 function inferTypeFromCategory(category) {
   const lower = category.toLowerCase();
   if (lower.includes('creature')) return 'Creature';
@@ -345,7 +353,7 @@ function scanSet(setId, repoKey, setName, setCode) {
       continue;
     }
 
-    const type = parsed.type || inferTypeFromCategory(item.category);
+    const type = normalizeType(parsed.type || inferTypeFromCategory(item.category));
     const { attack, defense } = parseCombat(parsed.combat);
 
     rawCards.push({
