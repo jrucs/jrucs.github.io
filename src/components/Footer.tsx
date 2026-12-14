@@ -45,6 +45,15 @@ export function Footer() {
             <h4>Community</h4>
             <ul>
               <li>
+                <a
+                  href="https://www.facebook.com/groups/jrucs"
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  Facebook
+                </a>
+              </li>
+              <li>
                 <a href="https://github.com/jrucs" target="_blank" rel="noreferrer">
                   GitHub
                 </a>
@@ -56,15 +65,6 @@ export function Footer() {
                   rel="noreferrer"
                 >
                   Reddit
-                </a>
-              </li>
-              <li>
-                <a
-                  href="https://www.facebook.com/groups/jrucs"
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  Facebook
                 </a>
               </li>
             </ul>
