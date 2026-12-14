@@ -202,7 +202,7 @@ export function SetGalleryPage() {
 
   return (
     <div>
-      {/* Scryfall Tier 2 Set Banner */}
+      {/* Set Banner */}
       <section className="set-banner">
         <div className="set-banner-inner">
           <div className="set-identity">
@@ -457,7 +457,7 @@ export function SetGalleryPage() {
         )}
       </div>
 
-      {/* Bottom Repeat Banner (Scryfall style) */}
+      {/* Bottom Repeat Banner */}
       {filteredCards.length > 12 && (
         <section className="set-banner" style={{ marginTop: 20 }}>
           <div className="set-banner-inner">

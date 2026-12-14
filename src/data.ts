@@ -46,7 +46,7 @@ export function getRandomCard(setId?: SetId): CardRecord {
 }
 
 /**
- * Supports plain text search plus Scryfall-style tokens:
+ * Supports plain text search plus filter tokens:
  * e:air, element:fire, t:creature, type:artifact, set:gods, c:2
  */
 export function matchesSearch(card: CardRecord, query: string): boolean {

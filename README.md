@@ -5,11 +5,11 @@ The official website for **JRUCS (Reconfigurable Universal Card System)**, hoste
 ## Features
 
 - **Landing Page (`/`):** Overview of JRUCS, featured Alchemy Tarot cards, card sets, and printed Amazon deck links.
-- **Scryfall-Style Card Gallery (`/sets/alchemy`, `/sets/gods`):**
+- **Card Gallery (`/sets/alchemy`, `/sets/gods`):**
   - `Images` (4/3/2-col Tarot `11:19` grid grouped by element), `Checklist` (dense sortable table), and `Text Only` views
-  - Live search supporting plain text and Scryfall-style tokens (`e:air`, `t:creature`, `set:gods`, `cost:2`)
-  - Element quick-filter pills, card type filter, and sorting (`Set/Number`, `Name`, `Cost`, `Element`, `Type`, `Attack`)
-- **Card Detail View (`/card/:set/:slug`):** 3-column Scryfall-inspired layout with large Tarot artwork, structured rules/flavor box, collapsible AI art prompt, Print PNG download (500+ DPI), and one-click Copy Text / Copy YAML.
+  - Live search supporting plain text and filter tokens (`e:air`, `t:creature`, `set:gods`, `cost:2`)
+  - Element quick-filter pills, card type filter, and sorting (`Card Number`, `Name`, `Cost`, `Element`, `Type`, `Attack`)
+- **Card Detail View (`/card/:set/:slug`):** 3-column layout with large Tarot artwork, structured rules/flavor box, collapsible AI art prompt, Print PNG download (500+ DPI), and one-click Copy Text / Copy YAML.
 - **Rules (`/rules`) & Create (`/contribute`):** Automatically synced from `jrucs/jrucs-rules`, `jrucs/alchemy`, `jrucs/gods`, and `jrucs/alchemy-contrib`.
 
 ## Local Development

@@ -125,7 +125,7 @@ img {
   padding: 0 20px;
 }
 
-/* ==================== TOP NAVBAR (Scryfall-inspired) ==================== */
+/* ==================== TOP NAVBAR ==================== */
 .navbar {
   background: var(--bg-nav);
   color: var(--text-on-dark);
@@ -281,7 +281,7 @@ img {
   background: rgba(255, 255, 255, 0.12);
 }
 
-/* ==================== SET BANNER (Scryfall Tier 2) ==================== */
+/* ==================== SET BANNER ==================== */
 .set-banner {
   background: var(--bg-banner);
   color: var(--text-on-dark);
@@ -479,7 +479,7 @@ img {
   color: #fff;
 }
 
-/* ==================== SECTION DIVIDER (Scryfall style) ==================== */
+/* ==================== SECTION DIVIDER ==================== */
 .gallery-section {
   padding: 24px 0 16px;
 }
@@ -772,7 +772,7 @@ img {
 .pip-mystic { background: #c5b3ff; color: #2b126b; }
 .pip-generic { background: #dedbe8; color: #272336; }
 
-/* ==================== CARD DETAIL PAGE (Scryfall 3-column) ==================== */
+/* ==================== CARD DETAIL PAGE (3-column) ==================== */
 .detail-hero {
   background: var(--bg-surface);
   border-bottom: 1px solid var(--border-subtle);
@@ -907,7 +907,7 @@ img {
   color: var(--text-primary);
 }
 
-/* Right Sidebar (Scryfall Printings + Toolbox style) */
+/* Right Sidebar (Set Info & Actions) */
 .detail-sidebar {
   display: flex;
   flex-direction: column;
