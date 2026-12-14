@@ -377,7 +377,7 @@ export function HomePage() {
               </div>
               <div className="deck-card-body">
                 <p>
-                  Direct offense and destruction—strike down rival disciples to claim
+                  Direct offense and destruction—strike down rival disciples to spread
                   the true religion.
                 </p>
                 <span className="btn btn-outline deck-card-cta deck-card-soon">
