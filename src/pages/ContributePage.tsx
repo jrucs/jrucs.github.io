@@ -56,7 +56,7 @@ export function ContributePage() {
             <h3>2. Generate Art</h3>
             <p>
               Turn the prompt into Tarot-proportioned (11:19) card artwork using Gemini
-              Nano Banana 2 or your favorite art tool.
+              or your favorite art tool.
             </p>
           </div>
           <div className="pillar-card">
