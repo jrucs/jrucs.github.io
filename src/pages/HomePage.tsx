@@ -46,12 +46,12 @@ export function HomePage() {
                 <BookOpen size={16} /> Read the Rules
               </Link>
               <a
-                href="https://github.com/jrucs"
+                href="https://www.amazon.com/stores/page/3FC7314D-F4A8-46C5-ACB7-C807A2DBAB93"
                 target="_blank"
                 rel="noreferrer"
                 className="btn btn-ghost"
               >
-                GitHub <ExternalLink size={14} />
+                <ShoppingBag size={16} /> Amazon Store <ExternalLink size={14} />
               </a>
             </div>
           </div>
