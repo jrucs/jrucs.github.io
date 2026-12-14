@@ -14,7 +14,7 @@ export const ELEMENT_INFO: Record<
   water: { name: 'Water', symbol: '🜄', color: '#1f6aa5' },
   earth: { name: 'Earth', symbol: '🜃', color: '#2b7a4b' },
   mystic: { name: 'Mystic', symbol: '✦', color: '#7c4dff' },
-  peaceful: { name: 'Peaceful', symbol: '☽', color: '#2a9d8f' },
+  peaceful: { name: 'Peaceful', symbol: '🌐', color: '#2a9d8f' },
   violent: { name: 'Violent', symbol: '⚔', color: '#b83227' },
   neutral: { name: 'Neutral', symbol: '◇', color: '#6b7280' },
 };

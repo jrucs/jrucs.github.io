@@ -67,7 +67,7 @@ const ELEMENT_META = {
   },
   peaceful: {
     name: 'Peaceful',
-    symbol: '☽',
+    symbol: '🌐',
     color: '#2a9d8f',
     status: 'coming-soon',
   },

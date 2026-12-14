@@ -353,7 +353,7 @@ export function HomePage() {
 
             <div className="deck-card">
               <div className="deck-cover-wrap deck-cover-placeholder deck-cover-peaceful">
-                <span className="deck-cover-symbol">☽</span>
+                <span className="deck-cover-symbol">🌐</span>
                 <span className="deck-cover-label">Peaceful Gods</span>
               </div>
               <div className="deck-card-body">
