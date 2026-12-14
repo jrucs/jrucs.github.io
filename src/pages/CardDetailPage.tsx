@@ -150,27 +150,6 @@ export function CardDetailPage() {
               {card.combat && (
                 <div className="oracle-row oracle-combat">{card.combat}</div>
               )}
-
-              <div className="oracle-row oracle-meta-grid">
-                <div>
-                  <div className="meta-kv-label">Element</div>
-                  <div className="meta-kv-val">
-                    {elInfo.symbol} {elInfo.name}
-                  </div>
-                </div>
-                <div>
-                  <div className="meta-kv-label">Card #</div>
-                  <div className="meta-kv-val">{formatCardNumber(card)}</div>
-                </div>
-                <div>
-                  <div className="meta-kv-label">Type</div>
-                  <div className="meta-kv-val">{card.type}</div>
-                </div>
-                <div>
-                  <div className="meta-kv-label">Format</div>
-                  <div className="meta-kv-val">Tarot (2.75" × 4.75")</div>
-                </div>
-              </div>
             </div>
 
             {card.notes.length > 0 && (
