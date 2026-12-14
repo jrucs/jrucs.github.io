@@ -144,10 +144,10 @@ export function HomePage() {
                   {set.cardCount > 0 ? (
                     <Link
                       to={`/sets/${set.id}`}
-                      className="btn btn-outline"
-                      style={{ padding: '7px 12px', fontSize: '0.84rem' }}
+                      className="btn btn-primary"
+                      style={{ padding: '8px 14px', fontSize: '0.84rem', flexShrink: 0 }}
                     >
-                      Explore {set.cardCount} cards
+                      <Layers size={14} /> Gallery
                     </Link>
                   ) : (
                     <span

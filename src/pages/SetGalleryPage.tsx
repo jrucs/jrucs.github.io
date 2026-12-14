@@ -218,7 +218,7 @@ export function SetGalleryPage() {
                 <span className="set-title-code">({setMeta.code})</span>
               </h1>
               <p className="set-meta">
-                {setMeta.cardCount} cards · Tarot 2.75" × 4.75" ·{' '}
+                {setMeta.cardCount} cards ·{' '}
                 <a
                   href={setMeta.repoUrl}
                   target="_blank"
