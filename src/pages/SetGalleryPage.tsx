@@ -211,7 +211,6 @@ export function SetGalleryPage() {
       <section className="set-banner">
         <div className="set-banner-inner">
           <div className="set-identity">
-            <div className="set-badge">{setMeta.code}</div>
             <div>
               <h1 className="set-title">
                 {setMeta.name}
