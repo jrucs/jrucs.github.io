@@ -127,7 +127,7 @@ export function HomePage() {
           <div className="section-heading">
             <h2>Card Sets</h2>
             <Link to="/sets/alchemy">
-              View full gallery <ArrowRight size={14} style={{ display: 'inline' }} />
+              View gallery <ArrowRight size={14} style={{ display: 'inline' }} />
             </Link>
           </div>
 
@@ -165,32 +165,6 @@ export function HomePage() {
                 </div>
 
                 <p className="set-card-desc">{set.description}</p>
-
-                <div className="element-row">
-                  {set.elements.map((el) =>
-                    el.count > 0 ? (
-                      <Link
-                        key={el.id}
-                        to={`/sets/${set.id}?el=${el.id}`}
-                        className="element-chip"
-                      >
-                        <span>{el.symbol}</span>
-                        <span>{el.name}</span>
-                        <span style={{ color: 'var(--text-muted)' }}>({el.count})</span>
-                      </Link>
-                    ) : (
-                      <span
-                        key={el.id}
-                        className="element-chip"
-                        style={{ opacity: 0.6 }}
-                      >
-                        <span>{el.symbol}</span>
-                        <span>{el.name}</span>
-                        <span style={{ color: 'var(--text-muted)' }}>Coming soon</span>
-                      </span>
-                    )
-                  )}
-                </div>
               </div>
             ))}
           </div>
