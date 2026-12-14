@@ -1197,7 +1197,7 @@ img {
 
 .deck-cover-wrap {
   display: block;
-  aspect-ratio: 480 / 312;
+  aspect-ratio: 312 / 480;
   background: var(--bg-surface-alt);
   overflow: hidden;
   border-bottom: 1px solid var(--border-subtle);

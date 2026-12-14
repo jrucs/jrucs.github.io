@@ -43,8 +43,7 @@ export function RulesPage() {
             <div>
               <h1 className="set-title">Rules &amp; Game Systems</h1>
               <p className="set-meta">
-                Synced directly from jrucs-rules, alchemy, and gods on GitHub · Rules
-                are fluid and negotiable
+                Synced from GitHub · Rules are fluid and negotiable
               </p>
             </div>
           </div>

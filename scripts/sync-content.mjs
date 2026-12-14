@@ -534,7 +534,8 @@ async function generateDeckCovers() {
       continue;
     }
     await sharp(src)
-      .resize({ width: 480, withoutEnlargement: true })
+      .rotate(90)
+      .resize({ width: 420, withoutEnlargement: true })
       .webp({ quality: 86 })
       .toFile(out);
   }
