@@ -127,9 +127,12 @@ img {
 
 /* ==================== TOP NAVBAR ==================== */
 .navbar {
-  background: var(--bg-nav);
+  background:
+    linear-gradient(180deg, rgba(11, 9, 20, 0.52), rgba(11, 9, 20, 0.68)),
+    url('/bg/nebula-footer.webp') center 48% / cover no-repeat,
+    var(--bg-nav);
   color: var(--text-on-dark);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
   position: sticky;
   top: 0;
   z-index: 50;
@@ -1165,10 +1168,18 @@ img {
 
 /* ==================== HOME / LANDING PAGE ==================== */
 .hero {
-  background: radial-gradient(circle at 20% 20%, #3a2b59 0%, #1d1729 55%, #120e1b 100%);
+  background:
+    linear-gradient(
+      95deg,
+      rgba(10, 8, 18, 0.55) 0%,
+      rgba(12, 9, 22, 0.24) 48%,
+      rgba(12, 9, 22, 0.16) 100%
+    ),
+    url('/bg/nebula-hero.webp') center center / cover no-repeat,
+    #120e1b;
   color: #fff;
   padding: 64px 0 56px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
   overflow-x: clip;
 }
 
@@ -1201,13 +1212,15 @@ img {
   font-size: clamp(2rem, 4vw, 3rem);
   line-height: 1.12;
   letter-spacing: 0.02em;
+  text-shadow: 0 2px 18px rgba(8, 5, 18, 0.72);
 }
 
 .hero-lead {
   font-size: 1.08rem;
-  color: #d6d0e6;
+  color: #e4dff2;
   margin: 0 0 26px;
   max-width: 560px;
+  text-shadow: 0 1px 12px rgba(8, 5, 18, 0.75);
 }
 
 .hero-actions {
@@ -1636,9 +1649,12 @@ a.deck-cover-wrap:hover img {
 
 /* ==================== FOOTER ==================== */
 .footer {
-  background: var(--bg-footer);
+  background:
+    linear-gradient(180deg, rgba(10, 8, 18, 0.36), rgba(8, 6, 15, 0.58)),
+    url('/bg/nebula-footer.webp') center 55% / cover no-repeat,
+    var(--bg-footer);
   color: var(--text-on-dark-muted);
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
   padding: 36px 0 28px;
   font-size: 0.86rem;
 }
