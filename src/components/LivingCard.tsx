@@ -227,7 +227,7 @@ export function LivingCard({ card, videoUrl }: LivingCardProps) {
       ref={cardRef}
       to={`/card/${card.set}/${card.slug}`}
       className={`card-tile living-card living-card-${card.element} ${hovered ? 'is-alive' : ''}`}
-      title={card.name}
+      aria-label={card.name}
       onMouseEnter={handleMouseEnter}
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
