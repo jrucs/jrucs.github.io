@@ -349,7 +349,7 @@ export function HomePage() {
             <div className="deck-card">
               <div className="deck-cover-wrap">
                 <img
-                  src="/decks/megafauna.webp"
+                  src="/decks/megafauna.webp?v=2"
                   alt="JRUCS Megafauna deck front"
                   loading="lazy"
                   decoding="async"
