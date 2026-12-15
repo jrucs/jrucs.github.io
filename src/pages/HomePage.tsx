@@ -1,3 +1,4 @@
+import { useMemo } from 'react';
 import { Link } from 'react-router-dom';
 import {
   ArrowRight,
@@ -15,8 +16,8 @@ const INSIDE_ALCHEMY_SLUGS = [
   'steampunk-paladin',
   'marcus-aurelius-technicus-maximus',
   'dwarven-metal-band',
-  'tahoman-dragon',
-  'cybernetic-orca',
+  'portland-pygmy-dragon',
+  'blue-whale',
   'alaskan-techno-crab',
   'theravada-druid',
   'ghost-dance',
@@ -25,11 +26,18 @@ const INSIDE_ALCHEMY_SLUGS = [
 export function HomePage() {
   const heroCards = getFeaturedCards();
   const alchemySet = catalog.sets.find((s) => s.id === 'alchemy');
-  const sampleGallery: CardRecord[] = INSIDE_ALCHEMY_SLUGS.map((slug) =>
-    catalog.cards.find(
-      (c) => c.set === 'alchemy' && c.slug === slug && c.hasImage
-    )
-  ).filter((c): c is CardRecord => Boolean(c));
+  const sampleGallery: CardRecord[] = useMemo(() => {
+    const cards = INSIDE_ALCHEMY_SLUGS.map((slug) =>
+      catalog.cards.find(
+        (c) => c.set === 'alchemy' && c.slug === slug && c.hasImage
+      )
+    ).filter((c): c is CardRecord => Boolean(c));
+    for (let i = cards.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [cards[i], cards[j]] = [cards[j], cards[i]];
+    }
+    return cards;
+  }, []);
 
   return (
     <div>

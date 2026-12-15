@@ -22,33 +22,33 @@ const ELEMENT_PALETTE: Record<
   string,
   { core: string; glow: string; count: number }
 > = {
-  fire: { core: 'rgba(255, 224, 130, 0.95)', glow: 'rgba(255, 92, 36, 0.85)', count: 28 },
-  air: { core: 'rgba(255, 248, 210, 0.9)', glow: 'rgba(245, 200, 66, 0.7)', count: 24 },
-  water: { core: 'rgba(210, 242, 255, 0.9)', glow: 'rgba(64, 178, 255, 0.75)', count: 24 },
-  earth: { core: 'rgba(220, 255, 190, 0.92)', glow: 'rgba(78, 214, 128, 0.8)', count: 26 },
+  fire: { core: 'rgba(255, 224, 130, 0.95)', glow: 'rgba(255, 92, 36, 0.9)', count: 26 },
+  air: { core: 'rgba(255, 250, 220, 0.92)', glow: 'rgba(130, 210, 255, 0.8)', count: 22 },
+  water: { core: 'rgba(215, 245, 255, 0.92)', glow: 'rgba(64, 178, 255, 0.8)', count: 22 },
+  earth: { core: 'rgba(220, 255, 195, 0.94)', glow: 'rgba(78, 214, 128, 0.85)', count: 24 },
 };
 
 function spawnParticle(el: ElementId, w: number, h: number, randomY: boolean): Particle {
   if (el === 'fire') {
     return {
       x: Math.random() * w,
-      y: randomY ? Math.random() * h : h + Math.random() * 20,
-      vx: (Math.random() - 0.5) * 0.45,
-      vy: -(0.55 + Math.random() * 1.15),
-      r: 1.2 + Math.random() * 2.2,
-      alpha: 0.4 + Math.random() * 0.6,
+      y: randomY ? Math.random() * h : h + Math.random() * 14,
+      vx: (Math.random() - 0.5) * 0.5,
+      vy: -(0.6 + Math.random() * 1.1),
+      r: 1.1 + Math.random() * 2.1,
+      alpha: 0.45 + Math.random() * 0.55,
       phase: Math.random() * Math.PI * 2,
       speed: 0.06 + Math.random() * 0.06,
     };
   }
   if (el === 'air') {
     return {
-      x: randomY ? Math.random() * w : -15,
+      x: randomY ? Math.random() * w : -12,
       y: Math.random() * h,
-      vx: 0.8 + Math.random() * 1.3,
-      vy: (Math.random() - 0.5) * 0.4,
-      r: 1 + Math.random() * 2,
-      alpha: 0.35 + Math.random() * 0.55,
+      vx: 0.85 + Math.random() * 1.35,
+      vy: (Math.random() - 0.5) * 0.35,
+      r: 1 + Math.random() * 1.9,
+      alpha: 0.4 + Math.random() * 0.55,
       phase: Math.random() * Math.PI * 2,
       speed: 0.05 + Math.random() * 0.05,
     };
@@ -56,23 +56,22 @@ function spawnParticle(el: ElementId, w: number, h: number, randomY: boolean): P
   if (el === 'water') {
     return {
       x: Math.random() * w,
-      y: randomY ? Math.random() * h : h + Math.random() * 16,
+      y: randomY ? Math.random() * h : h + Math.random() * 14,
       vx: (Math.random() - 0.5) * 0.25,
-      vy: -(0.35 + Math.random() * 0.75),
-      r: 1.6 + Math.random() * 3.2,
-      alpha: 0.3 + Math.random() * 0.5,
+      vy: -(0.4 + Math.random() * 0.75),
+      r: 1.5 + Math.random() * 2.8,
+      alpha: 0.35 + Math.random() * 0.5,
       phase: Math.random() * Math.PI * 2,
-      speed: 0.04 + Math.random() * 0.04,
+      speed: 0.045 + Math.random() * 0.04,
     };
   }
-  // earth / default: drifting forest spores / fireflies
   return {
     x: Math.random() * w,
-    y: randomY ? Math.random() * h : h + Math.random() * 20,
+    y: randomY ? Math.random() * h : h + Math.random() * 14,
     vx: (Math.random() - 0.5) * 0.35,
-    vy: -(0.22 + Math.random() * 0.5),
-    r: 1.4 + Math.random() * 2.4,
-    alpha: 0.35 + Math.random() * 0.6,
+    vy: -(0.25 + Math.random() * 0.5),
+    r: 1.3 + Math.random() * 2.3,
+    alpha: 0.4 + Math.random() * 0.55,
     phase: Math.random() * Math.PI * 2,
     speed: 0.045 + Math.random() * 0.05,
   };
@@ -90,10 +89,11 @@ export function LivingCard({ card, videoUrl }: LivingCardProps) {
     const rect = el.getBoundingClientRect();
     const px = (e.clientX - rect.left) / rect.width;
     const py = (e.clientY - rect.top) / rect.height;
-    const ry = (px - 0.5) * 14; // -7deg to +7deg
-    const rx = (0.5 - py) * 12; // -6deg to +6deg
-    el.style.setProperty('--rx', `${rx.toFixed(2)}deg`);
-    el.style.setProperty('--ry', `${ry.toFixed(2)}deg`);
+    // Subtle inner portrait parallax offset
+    const shiftX = (0.5 - px) * 5;
+    const shiftY = (0.5 - py) * 5;
+    el.style.setProperty('--px', `${shiftX.toFixed(2)}px`);
+    el.style.setProperty('--py', `${shiftY.toFixed(2)}px`);
     el.style.setProperty('--mx', `${(px * 100).toFixed(1)}%`);
     el.style.setProperty('--my', `${(py * 100).toFixed(1)}%`);
   };
@@ -110,8 +110,8 @@ export function LivingCard({ card, videoUrl }: LivingCardProps) {
     setHovered(false);
     const el = cardRef.current;
     if (el) {
-      el.style.setProperty('--rx', '0deg');
-      el.style.setProperty('--ry', '0deg');
+      el.style.setProperty('--px', '0px');
+      el.style.setProperty('--py', '0px');
       el.style.setProperty('--mx', '50%');
       el.style.setProperty('--my', '50%');
     }
@@ -149,16 +149,15 @@ export function LivingCard({ card, videoUrl }: LivingCardProps) {
       tick += 1;
       ctx.clearRect(0, 0, w, h);
 
-      // Subtle elemental atmospheric shimmer
       if (card.element === 'water') {
         ctx.save();
-        ctx.strokeStyle = 'rgba(155, 226, 255, 0.16)';
+        ctx.strokeStyle = 'rgba(160, 232, 255, 0.2)';
         ctx.lineWidth = 1.5;
         for (let i = 0; i < 3; i++) {
-          const yBase = ((tick * 0.45 + i * (h / 3)) % (h + 40)) - 20;
+          const yBase = ((tick * 0.45 + i * (h / 3)) % (h + 30)) - 15;
           ctx.beginPath();
-          for (let x = 0; x <= w; x += 12) {
-            const y = yBase + Math.sin(x * 0.045 + tick * 0.05 + i) * 7;
+          for (let x = 0; x <= w; x += 10) {
+            const y = yBase + Math.sin(x * 0.055 + tick * 0.055 + i) * 6;
             if (x === 0) ctx.moveTo(x, y);
             else ctx.lineTo(x, y);
           }
@@ -167,20 +166,19 @@ export function LivingCard({ card, videoUrl }: LivingCardProps) {
         ctx.restore();
       } else if (card.element === 'air') {
         ctx.save();
-        ctx.strokeStyle = 'rgba(255, 244, 196, 0.15)';
+        ctx.strokeStyle = 'rgba(220, 245, 255, 0.22)';
         ctx.lineWidth = 1.25;
         for (let i = 0; i < 3; i++) {
-          const xOffset = (tick * 1.4 + i * 90) % (w + 120) - 60;
-          const yBase = h * (0.22 + i * 0.26);
+          const xOffset = ((tick * 1.6 + i * 75) % (w + 90)) - 45;
+          const yBase = h * (0.24 + i * 0.26);
           ctx.beginPath();
-          ctx.moveTo(xOffset - 40, yBase);
-          ctx.quadraticCurveTo(xOffset, yBase - 14, xOffset + 48, yBase + 4);
+          ctx.moveTo(xOffset - 32, yBase);
+          ctx.quadraticCurveTo(xOffset, yBase - 12, xOffset + 38, yBase + 4);
           ctx.stroke();
         }
         ctx.restore();
       }
 
-      // Draw & update particles
       for (let i = 0; i < particles.length; i++) {
         const p = particles[i];
         p.phase += p.speed;
@@ -192,7 +190,7 @@ export function LivingCard({ card, videoUrl }: LivingCardProps) {
 
         ctx.save();
         ctx.globalAlpha = alpha;
-        ctx.shadowBlur = 10;
+        ctx.shadowBlur = 9;
         ctx.shadowColor = palette.glow;
 
         if (card.element === 'water') {
@@ -209,9 +207,7 @@ export function LivingCard({ card, videoUrl }: LivingCardProps) {
         }
         ctx.restore();
 
-        const outOfBounds =
-          p.y < -15 || p.y > h + 25 || p.x < -25 || p.x > w + 25;
-        if (outOfBounds) {
+        if (p.y < -12 || p.y > h + 20 || p.x < -20 || p.x > w + 20) {
           particles[i] = spawnParticle(card.element, w, h, false);
         }
       }
@@ -236,28 +232,42 @@ export function LivingCard({ card, videoUrl }: LivingCardProps) {
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
     >
+      {/* Static card frame, title, border, and rules text box */}
       {card.thumbUrl && (
         <img
           src={card.thumbUrl}
           alt={card.name}
-          className="living-card-img"
+          className="living-card-base"
           loading="lazy"
           decoding="async"
         />
       )}
-      {videoUrl && (
-        <video
-          ref={videoRef}
-          src={videoUrl}
-          className="living-card-video"
-          muted
-          loop
-          playsInline
-          preload="none"
-        />
-      )}
-      <canvas ref={canvasRef} className="living-card-canvas" aria-hidden="true" />
-      <div className="living-card-glint" aria-hidden="true" />
+
+      {/* Animated illustration window clipped strictly inside the artwork box */}
+      <div className="living-card-window" aria-hidden="true">
+        {card.thumbUrl && (
+          <img
+            src={card.thumbUrl}
+            alt=""
+            className="living-card-portrait"
+            loading="lazy"
+            decoding="async"
+          />
+        )}
+        {videoUrl && (
+          <video
+            ref={videoRef}
+            src={videoUrl}
+            className="living-card-video"
+            muted
+            loop
+            playsInline
+            preload="none"
+          />
+        )}
+        <canvas ref={canvasRef} className="living-card-canvas" />
+        <div className="living-card-glint" />
+      </div>
     </Link>
   );
 }
