@@ -25,6 +25,7 @@ const INSIDE_ALCHEMY_SLUGS = [
 
 const CARD_VIDEO_LOOPS: Record<string, string> = {
   'portland-pygmy-dragon': '/loops/portland-pygmy-dragon.mp4',
+  'steampunk-paladin': '/loops/steampunk-paladin.mp4',
 };
 
 export function HomePage() {
