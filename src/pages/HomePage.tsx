@@ -9,22 +9,27 @@ import {
 } from 'lucide-react';
 import { catalog, getFeaturedCards } from '../data';
 import { LivingCard } from '../components/LivingCard';
-import type { CardRecord, ElementId } from '../types';
+import type { CardRecord } from '../types';
+
+const INSIDE_ALCHEMY_SLUGS = [
+  'tesla-coil',
+  'marcus-aurelius-technicus-maximus',
+  'dwarven-metal-band',
+  'tahoman-dragon',
+  'cybernetic-orca',
+  'alaskan-techno-crab',
+  'theravada-druid',
+  'ghost-dance',
+];
 
 export function HomePage() {
   const heroCards = getFeaturedCards();
   const alchemySet = catalog.sets.find((s) => s.id === 'alchemy');
-  const sampleGallery: CardRecord[] = (['air', 'fire', 'water', 'earth'] as ElementId[])
-    .flatMap((el) => {
-      const pool = catalog.cards.filter(
-        (c) => c.set === 'alchemy' && c.element === el && c.hasImage
-      );
-      if (pool.length === 0) return [];
-      const first = pool[Math.min(4, pool.length - 1)];
-      const second = pool[Math.min(Math.floor(pool.length / 2), pool.length - 1)];
-      return first.id === second.id ? [first] : [first, second];
-    })
-    .slice(0, 8);
+  const sampleGallery: CardRecord[] = INSIDE_ALCHEMY_SLUGS.map((slug) =>
+    catalog.cards.find(
+      (c) => c.set === 'alchemy' && c.slug === slug && c.hasImage
+    )
+  ).filter((c): c is CardRecord => Boolean(c));
 
   return (
     <div>
