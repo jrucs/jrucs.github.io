@@ -8,13 +8,22 @@ import {
   ShoppingBag,
 } from 'lucide-react';
 import { catalog, getFeaturedCards } from '../data';
+import { LivingCard } from '../components/LivingCard';
+import type { CardRecord, ElementId } from '../types';
 
 export function HomePage() {
   const heroCards = getFeaturedCards();
   const alchemySet = catalog.sets.find((s) => s.id === 'alchemy');
-  const sampleGallery = catalog.cards
-    .filter((c) => c.set === 'alchemy' && c.hasImage)
-    .filter((_, idx) => idx % 37 === 0)
+  const sampleGallery: CardRecord[] = (['air', 'fire', 'water', 'earth'] as ElementId[])
+    .flatMap((el) => {
+      const pool = catalog.cards.filter(
+        (c) => c.set === 'alchemy' && c.element === el && c.hasImage
+      );
+      if (pool.length === 0) return [];
+      const first = pool[Math.min(4, pool.length - 1)];
+      const second = pool[Math.min(Math.floor(pool.length / 2), pool.length - 1)];
+      return first.id === second.id ? [first] : [first, second];
+    })
     .slice(0, 8);
 
   return (
@@ -184,21 +193,7 @@ export function HomePage() {
 
           <div className="card-grid">
             {sampleGallery.map((card) => (
-              <Link
-                key={card.id}
-                to={`/card/${card.set}/${card.slug}`}
-                className="card-tile"
-                title={card.name}
-              >
-                {card.thumbUrl && (
-                  <img
-                    src={card.thumbUrl}
-                    alt={card.name}
-                    loading="lazy"
-                    decoding="async"
-                  />
-                )}
-              </Link>
+              <LivingCard key={card.id} card={card} />
             ))}
           </div>
         </div>

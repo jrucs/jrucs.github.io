@@ -552,6 +552,125 @@ img {
   object-fit: cover;
 }
 
+/* ==================== LIVING ENCHANTED CARDS (Inside Alchemy) ==================== */
+.living-card {
+  --rx: 0deg;
+  --ry: 0deg;
+  --mx: 50%;
+  --my: 50%;
+  transform: perspective(900px) rotateX(var(--rx)) rotateY(var(--ry));
+  transition: transform 0.22s ease-out, box-shadow 0.28s ease;
+  will-change: transform;
+}
+
+.living-card.is-alive {
+  transform: perspective(900px) rotateX(var(--rx)) rotateY(var(--ry)) translateY(-5px) scale(1.02);
+  z-index: 4;
+}
+
+.living-card-air.is-alive {
+  box-shadow: 0 14px 32px rgba(212, 160, 23, 0.32), 0 4px 12px rgba(0, 0, 0, 0.28);
+}
+
+.living-card-fire.is-alive {
+  box-shadow: 0 14px 32px rgba(224, 72, 42, 0.36), 0 4px 12px rgba(0, 0, 0, 0.28);
+}
+
+.living-card-water.is-alive {
+  box-shadow: 0 14px 32px rgba(35, 134, 206, 0.36), 0 4px 12px rgba(0, 0, 0, 0.28);
+}
+
+.living-card-earth.is-alive {
+  box-shadow: 0 14px 32px rgba(46, 158, 92, 0.36), 0 4px 12px rgba(0, 0, 0, 0.28);
+}
+
+.living-card-img {
+  transition: transform 0.6s ease, filter 0.6s ease;
+  transform-origin: center center;
+}
+
+.living-card.is-alive .living-card-img {
+  animation: living-portrait-drift 7s ease-in-out infinite alternate;
+}
+
+@keyframes living-portrait-drift {
+  0% {
+    transform: scale(1.03) translate(0%, 0%);
+    filter: brightness(1.02) contrast(1.02) saturate(1.06);
+  }
+  35% {
+    transform: scale(1.075) translate(-1.4%, -1.2%);
+    filter: brightness(1.08) contrast(1.05) saturate(1.16);
+  }
+  70% {
+    transform: scale(1.06) translate(1.3%, -0.6%);
+    filter: brightness(1.04) contrast(1.04) saturate(1.12);
+  }
+  100% {
+    transform: scale(1.085) translate(0.4%, 1.1%);
+    filter: brightness(1.09) contrast(1.06) saturate(1.18);
+  }
+}
+
+.living-card-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  pointer-events: none;
+}
+
+.living-card.is-alive .living-card-video {
+  opacity: 1;
+}
+
+.living-card-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  mix-blend-mode: screen;
+}
+
+.living-card.is-alive .living-card-canvas {
+  opacity: 1;
+}
+
+.living-card-glint {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  background: radial-gradient(
+    circle at var(--mx) var(--my),
+    rgba(255, 255, 255, 0.32) 0%,
+    rgba(255, 255, 255, 0.08) 28%,
+    rgba(255, 255, 255, 0) 62%
+  );
+  mix-blend-mode: overlay;
+}
+
+.living-card.is-alive .living-card-glint {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .living-card.is-alive .living-card-img {
+    animation: none;
+  }
+  .living-card,
+  .living-card.is-alive {
+    transform: none;
+  }
+}
+
 /* Fallback card face for prototype cards without PNG art */
 .card-placeholder {
   width: 100%;
