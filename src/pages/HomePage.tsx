@@ -24,8 +24,14 @@ const INSIDE_ALCHEMY_SLUGS = [
 ];
 
 const CARD_VIDEO_LOOPS: Record<string, string> = {
-  'portland-pygmy-dragon': '/loops/portland-pygmy-dragon.mp4',
   'steampunk-paladin': '/loops/steampunk-paladin.mp4',
+  'marcus-aurelius-technicus-maximus': '/loops/marcus-aurelius-technicus-maximus.mp4',
+  'dwarven-metal-band': '/loops/dwarven-metal-band.mp4',
+  'portland-pygmy-dragon': '/loops/portland-pygmy-dragon.mp4',
+  'blue-whale': '/loops/blue-whale.mp4',
+  'alaskan-techno-crab': '/loops/alaskan-techno-crab.mp4',
+  'theravada-druid': '/loops/theravada-druid.mp4',
+  'ghost-dance': '/loops/ghost-dance.mp4',
 };
 
 export function HomePage() {
