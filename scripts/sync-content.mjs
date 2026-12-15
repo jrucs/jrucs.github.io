@@ -633,7 +633,7 @@ async function main() {
       'MEG',
       'Megafauna',
       'Shared-Deck Giant Animals',
-      'Players share a single deck, creating giant animals and using events that modify deck, hand and discard.',
+      "You are a park ranger, bent on introducing extinct megafauna into the National Parks. You're not alone. A competing ranger has their own vision.",
       'https://github.com/jrucs/megafauna',
       megafaunaCards
     ),

@@ -334,8 +334,9 @@ export function HomePage() {
               </div>
               <div className="deck-card-body">
                 <p>
-                  Players share a single deck, creating giant animals and using events
-                  that modify deck, hand and discard.
+                  You are a park ranger, bent on introducing extinct megafauna into
+                  the National Parks. You're not alone. A competing ranger has their
+                  own vision.
                 </p>
                 <span className="btn btn-outline deck-card-cta deck-card-soon">
                   Coming Soon
