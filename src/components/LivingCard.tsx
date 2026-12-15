@@ -121,7 +121,7 @@ export function LivingCard({ card, videoUrl }: LivingCardProps) {
   };
 
   useEffect(() => {
-    if (!hovered) return;
+    if (!hovered || videoUrl) return;
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
     const canvas = canvasRef.current;
@@ -220,7 +220,7 @@ export function LivingCard({ card, videoUrl }: LivingCardProps) {
       cancelAnimationFrame(rafId);
       ctx.clearRect(0, 0, w, h);
     };
-  }, [hovered, card.element]);
+  }, [hovered, card.element, videoUrl]);
 
   return (
     <Link
@@ -243,31 +243,32 @@ export function LivingCard({ card, videoUrl }: LivingCardProps) {
         />
       )}
 
-      {/* Animated illustration window clipped strictly inside the artwork box */}
-      <div className="living-card-window" aria-hidden="true">
-        {card.thumbUrl && (
-          <img
-            src={card.thumbUrl}
-            alt=""
-            className="living-card-portrait"
-            loading="lazy"
-            decoding="async"
-          />
-        )}
-        {videoUrl && (
-          <video
-            ref={videoRef}
-            src={videoUrl}
-            className="living-card-video"
-            muted
-            loop
-            playsInline
-            preload="none"
-          />
-        )}
-        <canvas ref={canvasRef} className="living-card-canvas" />
-        <div className="living-card-glint" />
-      </div>
+      {videoUrl ? (
+        <video
+          ref={videoRef}
+          src={videoUrl}
+          className="living-card-video"
+          muted
+          loop
+          playsInline
+          preload="metadata"
+        />
+      ) : (
+        /* Fallback animated illustration window clipped strictly inside the artwork box */
+        <div className="living-card-window" aria-hidden="true">
+          {card.thumbUrl && (
+            <img
+              src={card.thumbUrl}
+              alt=""
+              className="living-card-portrait"
+              loading="lazy"
+              decoding="async"
+            />
+          )}
+          <canvas ref={canvasRef} className="living-card-canvas" />
+          <div className="living-card-glint" />
+        </div>
+      )}
     </Link>
   );
 }

@@ -23,6 +23,10 @@ const INSIDE_ALCHEMY_SLUGS = [
   'ghost-dance',
 ];
 
+const CARD_VIDEO_LOOPS: Record<string, string> = {
+  'portland-pygmy-dragon': '/loops/portland-pygmy-dragon.mp4',
+};
+
 export function HomePage() {
   const heroCards = getFeaturedCards();
   const alchemySet = catalog.sets.find((s) => s.id === 'alchemy');
@@ -206,7 +210,11 @@ export function HomePage() {
 
           <div className="card-grid">
             {sampleGallery.map((card) => (
-              <LivingCard key={card.id} card={card} />
+              <LivingCard
+                key={card.id}
+                card={card}
+                videoUrl={CARD_VIDEO_LOOPS[card.slug]}
+              />
             ))}
           </div>
         </div>
