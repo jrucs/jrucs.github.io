@@ -12,7 +12,7 @@ import { LivingCard } from '../components/LivingCard';
 import type { CardRecord } from '../types';
 
 const INSIDE_ALCHEMY_SLUGS = [
-  'tesla-coil',
+  'steampunk-paladin',
   'marcus-aurelius-technicus-maximus',
   'dwarven-metal-band',
   'tahoman-dragon',
