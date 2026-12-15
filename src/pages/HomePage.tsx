@@ -24,7 +24,7 @@ const INSIDE_ALCHEMY_SLUGS = [
 ];
 
 const CARD_VIDEO_LOOPS: Record<string, string> = {
-  'steampunk-paladin': '/loops/steampunk-paladin.mp4',
+  'steampunk-paladin': '/loops/steampunk-paladin.mp4?v=2',
   'marcus-aurelius-technicus-maximus': '/loops/marcus-aurelius-technicus-maximus.mp4',
   'dwarven-metal-band': '/loops/dwarven-metal-band.mp4',
   'portland-pygmy-dragon': '/loops/portland-pygmy-dragon.mp4',
