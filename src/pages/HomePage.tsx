@@ -115,17 +115,7 @@ export function HomePage() {
                 MIT licensed cards and system. Fully open to customize, iterate and
                 make your own.
               </p>
-              <p>
-                JRUCS is{' '}
-                <a
-                  href="https://www.gnu.org/philosophy/fsfs/rms-essays.pdf"
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  free as in speech
-                </a>
-                . It's also free as in beer.
-              </p>
+              <p>JRUCS is free as in speech. It's also free as in beer.</p>
             </div>
             <div className="pillar-card">
               <BookOpen size={22} color="var(--accent)" />
