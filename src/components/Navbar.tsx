@@ -33,7 +33,9 @@ export function Navbar({ theme, onToggleTheme }: NavbarProps) {
     const trimmed = query.trim();
     const targetSet = location.pathname.startsWith('/sets/gods')
       ? '/sets/gods'
-      : '/sets/alchemy';
+      : location.pathname.startsWith('/sets/megafauna')
+        ? '/sets/megafauna'
+        : '/sets/alchemy';
     if (trimmed) {
       navigate(`${targetSet}?q=${encodeURIComponent(trimmed)}`);
     } else {

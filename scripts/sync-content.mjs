@@ -65,7 +65,7 @@ const ELEMENT_META = {
     name: 'Life',
     symbol: '🌎',
     color: '#2b7a4b',
-    status: 'coming-soon',
+    status: 'available',
   },
   mystic: {
     name: 'Mystic',
@@ -206,10 +206,13 @@ function normalizeCardObj(card, fallbackName) {
     }
   }
 
-  let flavorText = null;
-  let rulesText = cleanTextLines;
+  const explicitRules = toArray(card['rules-text'] ?? card.rulesText);
+  const explicitFlavor = toArray(card['flavor-text'] ?? card.flavorText);
 
-  if (cleanTextLines.length >= 1) {
+  let flavorText = explicitFlavor.length > 0 ? explicitFlavor.join('\n') : null;
+  let rulesText = explicitRules.length > 0 ? explicitRules : cleanTextLines;
+
+  if (explicitRules.length === 0 && !flavorText && cleanTextLines.length >= 1) {
     const last = cleanTextLines[cleanTextLines.length - 1];
     const looksLikeFlavor =
       /\s[-–—―]\s*[A-Z0-9"']/.test(last) ||
@@ -272,6 +275,9 @@ function normalizeType(str) {
 
 function inferTypeFromCategory(category) {
   const lower = category.toLowerCase();
+  if (lower.includes('animal')) return 'Animal';
+  if (lower.includes('park')) return 'Park';
+  if (lower.includes('event')) return 'Event';
   if (lower.includes('creature')) return 'Creature';
   if (lower.includes('resource')) return 'Resource';
   if (lower.includes('win condition')) return 'Win Condition';
@@ -310,15 +316,21 @@ function scanSet(setId, repoKey, setName, setCode) {
     const parts = relPath.split('/');
     if (parts.length < 2) continue;
 
-    const element = parts[0].toLowerCase();
-    const dirRel = parts.slice(0, -1).join('/');
     const stem = path.basename(absPath, ext);
+    if (stem.startsWith('_')) continue;
+
+    const isMegafauna = setId === 'megafauna';
+    const element = isMegafauna ? 'life' : parts[0].toLowerCase();
+    const category = isMegafauna
+      ? parts.slice(0, -1).join('/') || 'general'
+      : parts.slice(1, -1).join('/') || 'general';
+    const dirRel = parts.slice(0, -1).join('/');
     const key = `${dirRel.normalize('NFC').toLowerCase()}::${stem.normalize('NFC').toLowerCase()}`;
 
     if (!entries.has(key)) {
       entries.set(key, {
         element,
-        category: parts.slice(1, -1).join('/') || 'general',
+        category,
         stem,
         yamlPath: null,
         yamlRel: null,
