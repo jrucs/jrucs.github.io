@@ -18,7 +18,7 @@ const REPOS = [
   { key: 'alchemy', url: 'https://github.com/jrucs/alchemy.git' },
   { key: 'megafauna', url: 'https://github.com/jrucs/megafauna.git' },
   { key: 'gods', url: 'https://github.com/jrucs/gods.git' },
-  { key: 'legends-of-arthur', url: 'https://github.com/jrucs/legends-of-arthur.git' },
+  { key: 'legends-of-arthur', url: 'https://github.com/jrucs/legends-of-arthur.git', optional: true },
   { key: 'jrucs-rules', url: 'https://github.com/jrucs/jrucs-rules.git' },
   { key: 'alchemy-contrib', url: 'https://github.com/jrucs/alchemy-contrib.git' },
   { key: 'alchemy-packaging', url: 'https://github.com/jrucs/alchemy-packaging.git' },
@@ -111,16 +111,26 @@ function ensureRepos() {
   fs.mkdirSync(CACHE_REPOS, { recursive: true });
   for (const repo of REPOS) {
     const dest = path.join(CACHE_REPOS, repo.key);
-    if (!fs.existsSync(dest)) {
-      console.log(`Cloning ${repo.url} -> ${dest}`);
-      execFileSync('git', ['clone', '--depth', '1', repo.url, dest], {
-        stdio: 'inherit',
-      });
-    } else if (SHOULD_PULL) {
-      console.log(`Pulling ${repo.key}...`);
-      execFileSync('git', ['-C', dest, 'pull', '--ff-only'], {
-        stdio: 'inherit',
-      });
+    try {
+      if (!fs.existsSync(dest)) {
+        console.log(`Cloning ${repo.url} -> ${dest}`);
+        execFileSync('git', ['clone', '--depth', '1', repo.url, dest], {
+          stdio: 'inherit',
+          env: { ...process.env, GIT_TERMINAL_PROMPT: '0' },
+        });
+      } else if (SHOULD_PULL) {
+        console.log(`Pulling ${repo.key}...`);
+        execFileSync('git', ['-C', dest, 'pull', '--ff-only'], {
+          stdio: 'inherit',
+          env: { ...process.env, GIT_TERMINAL_PROMPT: '0' },
+        });
+      }
+    } catch (err) {
+      if (repo.optional) {
+        console.warn(`Skipping optional repo ${repo.key} (private or unavailable).`);
+      } else {
+        throw err;
+      }
     }
   }
 }
@@ -708,7 +718,9 @@ async function main() {
     alchemyRules: readDoc('alchemy', 'README.md'),
     megafaunaRules: readDoc('megafauna', 'README.md'),
     godsRules: readDoc('gods', 'README.md'),
-    legendsOfArthurRules: readDoc('legends-of-arthur', 'README.md'),
+    legendsOfArthurRules:
+      readDoc('legends-of-arthur', 'README.md') ||
+      '# Legends of Arthur\n\nThis set introduces two new elements, Good and Evil. The design is heavily influenced by Arthurian legend.\n\n*Coming soon.*',
     alchemyContrib: readDoc('alchemy-contrib', 'README.md'),
   };
 
