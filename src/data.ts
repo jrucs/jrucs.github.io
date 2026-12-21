@@ -17,8 +17,6 @@ export const ELEMENT_INFO: Record<
   mystic: { name: 'Mystic', symbol: '✦', color: '#7c4dff' },
   peaceful: { name: 'Peaceful', symbol: '🌐', color: '#2a9d8f' },
   violent: { name: 'Violent', symbol: '⚔', color: '#b83227' },
-  good: { name: 'Good', symbol: '☀', color: '#d4a017' },
-  evil: { name: 'Evil', symbol: '☽', color: '#5b37c9' },
   neutral: { name: 'Neutral', symbol: '◇', color: '#6b7280' },
 };
 

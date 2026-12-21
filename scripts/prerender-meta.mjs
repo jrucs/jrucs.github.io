@@ -239,20 +239,13 @@ async function main() {
     })
   );
 
-  // 3. Write static HTML for each set gallery (/sets/alchemy, /sets/megafauna, /sets/gods, /sets/legends-of-arthur)
+  // 3. Write static HTML for each set gallery (/sets/alchemy, /sets/megafauna, /sets/gods)
   for (const set of catalog.sets) {
-    const ogFile = path.join(OG_DIR, `${set.id}.jpg`);
-    const ogImg = fs.existsSync(ogFile)
-      ? `${SITE_URL}/og/${set.id}.jpg`
-      : `${SITE_URL}/og/home.jpg`;
-    const title =
-      set.cardCount > 0
-        ? `JRUCS ${set.name} — Card Gallery (${set.cardCount} Cards)`
-        : `JRUCS ${set.name} — Coming Soon`;
+    const ogImg = `${SITE_URL}/og/${set.id}.jpg`;
     writeRouteHtml(
       `/sets/${set.id}`,
       injectMeta(template, {
-        title,
+        title: `JRUCS ${set.name} — Card Gallery (${set.cardCount} Cards)`,
         description: set.description,
         url: `${SITE_URL}/sets/${set.id}`,
         image: ogImg,

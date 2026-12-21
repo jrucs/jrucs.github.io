@@ -57,9 +57,7 @@ export function SetGalleryPage() {
       ? 'gods'
       : rawSetId === 'megafauna'
         ? 'megafauna'
-        : rawSetId === 'legends-of-arthur'
-          ? 'legends-of-arthur'
-          : 'alchemy';
+        : 'alchemy';
   const setMeta = getSetById(setId) || catalog.sets[0];
 
   const query = searchParams.get('q') || '';

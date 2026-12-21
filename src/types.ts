@@ -1,4 +1,4 @@
-export type SetId = 'alchemy' | 'megafauna' | 'gods' | 'legends-of-arthur';
+export type SetId = 'alchemy' | 'megafauna' | 'gods';
 
 export type ElementId =
   | 'air'
@@ -9,8 +9,6 @@ export type ElementId =
   | 'mystic'
   | 'peaceful'
   | 'violent'
-  | 'good'
-  | 'evil'
   | 'neutral';
 
 export interface CardRecord {
@@ -76,6 +74,5 @@ export interface DocsData {
   alchemyRules: string;
   megafaunaRules: string;
   godsRules: string;
-  legendsOfArthurRules: string;
   alchemyContrib: string;
 }

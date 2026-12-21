@@ -18,7 +18,6 @@ const REPOS = [
   { key: 'alchemy', url: 'https://github.com/jrucs/alchemy.git' },
   { key: 'megafauna', url: 'https://github.com/jrucs/megafauna.git' },
   { key: 'gods', url: 'https://github.com/jrucs/gods.git' },
-  { key: 'legends-of-arthur', url: 'https://github.com/jrucs/legends-of-arthur.git', optional: true },
   { key: 'jrucs-rules', url: 'https://github.com/jrucs/jrucs-rules.git' },
   { key: 'alchemy-contrib', url: 'https://github.com/jrucs/alchemy-contrib.git' },
   { key: 'alchemy-packaging', url: 'https://github.com/jrucs/alchemy-packaging.git' },
@@ -29,7 +28,6 @@ const ELEMENT_ORDER = {
   alchemy: ['air', 'fire', 'water', 'earth', 'neutral'],
   megafauna: ['life', 'neutral'],
   gods: ['mystic', 'peaceful', 'violent', 'neutral'],
-  'legends-of-arthur': ['good', 'evil', 'neutral'],
 };
 
 const EXCLUDED_CARD_NAMES = new Set([]);
@@ -87,18 +85,6 @@ const ELEMENT_META = {
     color: '#b83227',
     status: 'coming-soon',
   },
-  good: {
-    name: 'Good',
-    symbol: '☀',
-    color: '#d4a017',
-    status: 'coming-soon',
-  },
-  evil: {
-    name: 'Evil',
-    symbol: '☽',
-    color: '#5b37c9',
-    status: 'coming-soon',
-  },
   neutral: {
     name: 'Neutral',
     symbol: '◇',
@@ -111,26 +97,16 @@ function ensureRepos() {
   fs.mkdirSync(CACHE_REPOS, { recursive: true });
   for (const repo of REPOS) {
     const dest = path.join(CACHE_REPOS, repo.key);
-    try {
-      if (!fs.existsSync(dest)) {
-        console.log(`Cloning ${repo.url} -> ${dest}`);
-        execFileSync('git', ['clone', '--depth', '1', repo.url, dest], {
-          stdio: 'inherit',
-          env: { ...process.env, GIT_TERMINAL_PROMPT: '0' },
-        });
-      } else if (SHOULD_PULL) {
-        console.log(`Pulling ${repo.key}...`);
-        execFileSync('git', ['-C', dest, 'pull', '--ff-only'], {
-          stdio: 'inherit',
-          env: { ...process.env, GIT_TERMINAL_PROMPT: '0' },
-        });
-      }
-    } catch (err) {
-      if (repo.optional) {
-        console.warn(`Skipping optional repo ${repo.key} (private or unavailable).`);
-      } else {
-        throw err;
-      }
+    if (!fs.existsSync(dest)) {
+      console.log(`Cloning ${repo.url} -> ${dest}`);
+      execFileSync('git', ['clone', '--depth', '1', repo.url, dest], {
+        stdio: 'inherit',
+      });
+    } else if (SHOULD_PULL) {
+      console.log(`Pulling ${repo.key}...`);
+      execFileSync('git', ['-C', dest, 'pull', '--ff-only'], {
+        stdio: 'inherit',
+      });
     }
   }
 }
@@ -536,8 +512,7 @@ function buildSetMeta(setId, code, name, tagline, description, repoUrl, cards) {
         counts.has(el) ||
         (setId === 'alchemy' && el === 'earth') ||
         (setId === 'megafauna' && el === 'life') ||
-        (setId === 'gods' && (el === 'peaceful' || el === 'violent')) ||
-        (setId === 'legends-of-arthur' && (el === 'good' || el === 'evil'))
+        (setId === 'gods' && (el === 'peaceful' || el === 'violent'))
     )
     .map((el) => {
       const meta = ELEMENT_META[el] || {
@@ -612,13 +587,7 @@ async function main() {
   const alchemyCards = scanSet('alchemy', 'alchemy', 'Alchemy', 'ALC');
   const megafaunaCards = scanSet('megafauna', 'megafauna', 'Megafauna', 'MEG');
   const godsCards = scanSet('gods', 'gods', 'Gods', 'GOD');
-  const arthurCards = scanSet(
-    'legends-of-arthur',
-    'legends-of-arthur',
-    'Legends of Arthur',
-    'LOA'
-  );
-  const allRaw = [...alchemyCards, ...megafaunaCards, ...godsCards, ...arthurCards];
+  const allRaw = [...alchemyCards, ...megafaunaCards, ...godsCards];
 
   await generateImages(allRaw);
 
@@ -689,15 +658,6 @@ async function main() {
       'https://github.com/jrucs/gods',
       godsCards
     ),
-    buildSetMeta(
-      'legends-of-arthur',
-      'LOA',
-      'Legends of Arthur',
-      'Good vs. Evil in Arthurian Legend',
-      'This set introduces two new elements, Good and Evil. The design is heavily influenced by Arthurian legend.',
-      'https://github.com/jrucs/legends-of-arthur',
-      arthurCards
-    ),
   ];
 
   const catalog = {
@@ -718,9 +678,6 @@ async function main() {
     alchemyRules: readDoc('alchemy', 'README.md'),
     megafaunaRules: readDoc('megafauna', 'README.md'),
     godsRules: readDoc('gods', 'README.md'),
-    legendsOfArthurRules:
-      readDoc('legends-of-arthur', 'README.md') ||
-      '# Legends of Arthur\n\nThis set introduces two new elements, Good and Evil. The design is heavily influenced by Arthurian legend.\n\n*Coming soon.*',
     alchemyContrib: readDoc('alchemy-contrib', 'README.md'),
   };
 
@@ -730,7 +687,7 @@ async function main() {
   );
 
   console.log(
-    `Synced ${cards.length} cards (${alchemyCards.length} Alchemy, ${megafaunaCards.length} Megafauna, ${godsCards.length} Gods, ${arthurCards.length} Legends of Arthur) and docs.`
+    `Synced ${cards.length} cards (${alchemyCards.length} Alchemy, ${megafaunaCards.length} Megafauna, ${godsCards.length} Gods) and docs.`
   );
 }
 
