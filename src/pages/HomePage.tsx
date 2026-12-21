@@ -413,6 +413,22 @@ export function HomePage() {
                 </span>
               </div>
             </div>
+
+            <div className="deck-card">
+              <div className="deck-cover-wrap deck-cover-placeholder deck-cover-arthur">
+                <span className="deck-cover-symbol">⚜</span>
+                <span className="deck-cover-label">Legends of Arthur</span>
+              </div>
+              <div className="deck-card-body">
+                <p>
+                  This set introduces two new elements, Good and Evil. The design is
+                  heavily influenced by Arthurian legend.
+                </p>
+                <span className="btn btn-outline deck-card-cta deck-card-soon">
+                  Coming Soon
+                </span>
+              </div>
+            </div>
           </div>
         </div>
       </section>
