@@ -330,7 +330,8 @@ function scanSet(setId, repoKey, setName, setCode) {
     const relPath = path.relative(repoDir, absPath).split(path.sep).join('/');
     const parts = relPath.split('/');
     if (parts.length < 2) continue;
-    if (parts[0].toLowerCase() === 'sources') continue;
+    const topDir = parts[0].toLowerCase();
+    if (topDir === 'sources' || topDir === 'packaging') continue;
 
     const stem = path.basename(absPath, ext);
     if (stem.startsWith('_')) continue;
@@ -583,6 +584,25 @@ async function generateDeckCovers() {
     }
     await sharp(src)
       .rotate(90)
+      .resize({ width: 420, withoutEnlargement: true })
+      .webp({ quality: 86 })
+      .toFile(out);
+  }
+
+  const camelotPackagingDir = path.join(CACHE_REPOS, 'camelot', 'packaging');
+  for (const el of ['valorous', 'dolorous']) {
+    const src = path.join(camelotPackagingDir, `${el}-cover.jpg`);
+    if (!fs.existsSync(src)) continue;
+    const out = path.join(PUBLIC_DECKS_DIR, `camelot-${el}.webp`);
+    const srcStat = fs.statSync(src);
+    if (
+      !FORCE_IMAGES &&
+      fs.existsSync(out) &&
+      fs.statSync(out).mtimeMs >= srcStat.mtimeMs
+    ) {
+      continue;
+    }
+    await sharp(src)
       .resize({ width: 420, withoutEnlargement: true })
       .webp({ quality: 86 })
       .toFile(out);

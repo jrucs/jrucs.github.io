@@ -415,9 +415,13 @@ export function HomePage() {
             </div>
 
             <div className="deck-card">
-              <div className="deck-cover-wrap deck-cover-placeholder deck-cover-valorous">
-                <span className="deck-cover-symbol">✠</span>
-                <span className="deck-cover-label">Valorous Camelot</span>
+              <div className="deck-cover-wrap">
+                <img
+                  src="/generated/decks/camelot-valorous.webp"
+                  alt="Valorous Camelot deck front"
+                  loading="lazy"
+                  decoding="async"
+                />
               </div>
               <div className="deck-card-body">
                 <p>
@@ -431,9 +435,13 @@ export function HomePage() {
             </div>
 
             <div className="deck-card">
-              <div className="deck-cover-wrap deck-cover-placeholder deck-cover-dolorous">
-                <span className="deck-cover-symbol">☾</span>
-                <span className="deck-cover-label">Dolorous Camelot</span>
+              <div className="deck-cover-wrap">
+                <img
+                  src="/generated/decks/camelot-dolorous.webp"
+                  alt="Dolorous Camelot deck front"
+                  loading="lazy"
+                  decoding="async"
+                />
               </div>
               <div className="deck-card-body">
                 <p>
