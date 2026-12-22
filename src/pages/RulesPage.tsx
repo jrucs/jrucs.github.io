@@ -19,10 +19,10 @@ const DOC_TABS: { id: DocTab; label: string; repoUrl: string; markdown: string }
     markdown: docs.alchemyRules,
   },
   {
-    id: 'megafauna',
-    label: 'Megafauna',
-    repoUrl: 'https://github.com/jrucs/megafauna',
-    markdown: docs.megafaunaRules,
+    id: 'camelot',
+    label: 'Camelot',
+    repoUrl: 'https://github.com/jrucs/camelot',
+    markdown: docs.camelotRules,
   },
   {
     id: 'gods',
@@ -31,10 +31,10 @@ const DOC_TABS: { id: DocTab; label: string; repoUrl: string; markdown: string }
     markdown: docs.godsRules,
   },
   {
-    id: 'camelot',
-    label: 'Camelot',
-    repoUrl: 'https://github.com/jrucs/camelot',
-    markdown: docs.camelotRules,
+    id: 'megafauna',
+    label: 'Megafauna',
+    repoUrl: 'https://github.com/jrucs/megafauna',
+    markdown: docs.megafaunaRules,
   },
 ];
 
