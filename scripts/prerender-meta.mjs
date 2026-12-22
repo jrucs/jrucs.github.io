@@ -185,10 +185,16 @@ async function main() {
     ...findCardThumb('megafauna', ['woolly-mammoth', 'yellowstone', 'pcr-amplification']),
   ].slice(0, 4);
   const godsPicks = findCardThumb('gods', []);
+  const camelotPicks = findCardThumb('camelot', [
+    'king-arthur-pendragon',
+    'excalibur-blade-of-britain',
+    'camelot-seat-of-kings',
+    'mordred-the-usurper',
+  ]);
   const homePicks = [
     alchemyPicks[0],
     megafaunaPicks[0],
-    alchemyPicks[1],
+    camelotPicks[0] || alchemyPicks[1],
     godsPicks[0] || alchemyPicks[2],
   ].filter(Boolean);
 
@@ -196,6 +202,7 @@ async function main() {
   await createOgBanner(path.join(OG_DIR, 'alchemy.jpg'), alchemyPicks, ['#2d2048', '#171124', '#0c0914'], nebulaBg);
   await createOgBanner(path.join(OG_DIR, 'megafauna.jpg'), megafaunaPicks, ['#233328', '#131b16', '#0a0e0c']);
   await createOgBanner(path.join(OG_DIR, 'gods.jpg'), godsPicks, ['#311f3d', '#191022', '#0d0912'], nebulaBg);
+  await createOgBanner(path.join(OG_DIR, 'camelot.jpg'), camelotPicks, ['#332714', '#1b150b', '#0d0a06']);
 
   const template = fs.readFileSync(path.join(DIST, 'index.html'), 'utf8');
 
@@ -239,9 +246,12 @@ async function main() {
     })
   );
 
-  // 3. Write static HTML for each set gallery (/sets/alchemy, /sets/megafauna, /sets/gods)
+  // 3. Write static HTML for each set gallery (/sets/alchemy, /sets/megafauna, /sets/gods, /sets/camelot)
   for (const set of catalog.sets) {
-    const ogImg = `${SITE_URL}/og/${set.id}.jpg`;
+    const ogFile = path.join(OG_DIR, `${set.id}.jpg`);
+    const ogImg = fs.existsSync(ogFile)
+      ? `${SITE_URL}/og/${set.id}.jpg`
+      : `${SITE_URL}/og/home.jpg`;
     writeRouteHtml(
       `/sets/${set.id}`,
       injectMeta(template, {

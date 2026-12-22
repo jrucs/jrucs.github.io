@@ -18,6 +18,7 @@ const REPOS = [
   { key: 'alchemy', url: 'https://github.com/jrucs/alchemy.git' },
   { key: 'megafauna', url: 'https://github.com/jrucs/megafauna.git' },
   { key: 'gods', url: 'https://github.com/jrucs/gods.git' },
+  { key: 'camelot', url: 'https://github.com/jrucs/camelot.git' },
   { key: 'jrucs-rules', url: 'https://github.com/jrucs/jrucs-rules.git' },
   { key: 'alchemy-contrib', url: 'https://github.com/jrucs/alchemy-contrib.git' },
   { key: 'alchemy-packaging', url: 'https://github.com/jrucs/alchemy-packaging.git' },
@@ -28,6 +29,7 @@ const ELEMENT_ORDER = {
   alchemy: ['air', 'fire', 'water', 'earth', 'neutral'],
   megafauna: ['life', 'neutral'],
   gods: ['mystic', 'peaceful', 'violent', 'neutral'],
+  camelot: ['valorous', 'dolorous', 'neutral'],
 };
 
 const EXCLUDED_CARD_NAMES = new Set([]);
@@ -83,6 +85,18 @@ const ELEMENT_META = {
     name: 'Violent',
     symbol: '⚔',
     color: '#b83227',
+    status: 'coming-soon',
+  },
+  valorous: {
+    name: 'Valorous',
+    symbol: '✠',
+    color: '#c99700',
+    status: 'coming-soon',
+  },
+  dolorous: {
+    name: 'Dolorous',
+    symbol: '☾',
+    color: '#5b37c9',
     status: 'coming-soon',
   },
   neutral: {
@@ -277,6 +291,7 @@ function inferTypeFromCategory(category) {
   const lower = category.toLowerCase();
   if (lower.includes('animal')) return 'Animal';
   if (lower.includes('park')) return 'Park';
+  if (lower.includes('realm')) return 'Realm';
   if (lower.includes('event')) return 'Event';
   if (lower.includes('creature')) return 'Creature';
   if (lower.includes('resource')) return 'Resource';
@@ -315,6 +330,7 @@ function scanSet(setId, repoKey, setName, setCode) {
     const relPath = path.relative(repoDir, absPath).split(path.sep).join('/');
     const parts = relPath.split('/');
     if (parts.length < 2) continue;
+    if (parts[0].toLowerCase() === 'sources') continue;
 
     const stem = path.basename(absPath, ext);
     if (stem.startsWith('_')) continue;
@@ -512,7 +528,8 @@ function buildSetMeta(setId, code, name, tagline, description, repoUrl, cards) {
         counts.has(el) ||
         (setId === 'alchemy' && el === 'earth') ||
         (setId === 'megafauna' && el === 'life') ||
-        (setId === 'gods' && (el === 'peaceful' || el === 'violent'))
+        (setId === 'gods' && (el === 'peaceful' || el === 'violent')) ||
+        (setId === 'camelot' && (el === 'valorous' || el === 'dolorous'))
     )
     .map((el) => {
       const meta = ELEMENT_META[el] || {
@@ -587,7 +604,8 @@ async function main() {
   const alchemyCards = scanSet('alchemy', 'alchemy', 'Alchemy', 'ALC');
   const megafaunaCards = scanSet('megafauna', 'megafauna', 'Megafauna', 'MEG');
   const godsCards = scanSet('gods', 'gods', 'Gods', 'GOD');
-  const allRaw = [...alchemyCards, ...megafaunaCards, ...godsCards];
+  const camelotCards = scanSet('camelot', 'camelot', 'Camelot', 'CAM');
+  const allRaw = [...alchemyCards, ...megafaunaCards, ...godsCards, ...camelotCards];
 
   await generateImages(allRaw);
 
@@ -658,6 +676,15 @@ async function main() {
       'https://github.com/jrucs/gods',
       godsCards
     ),
+    buildSetMeta(
+      'camelot',
+      'CAM',
+      'Camelot',
+      'Valorous Arthur vs. Dolorous Mordred',
+      'It is the 6th century. Claim the throne as the valorous Arthur or dolorous Mordred.',
+      'https://github.com/jrucs/camelot',
+      camelotCards
+    ),
   ];
 
   const catalog = {
@@ -678,6 +705,7 @@ async function main() {
     alchemyRules: readDoc('alchemy', 'README.md'),
     megafaunaRules: readDoc('megafauna', 'README.md'),
     godsRules: readDoc('gods', 'README.md'),
+    camelotRules: readDoc('camelot', 'README.md'),
     alchemyContrib: readDoc('alchemy-contrib', 'README.md'),
   };
 
@@ -687,7 +715,7 @@ async function main() {
   );
 
   console.log(
-    `Synced ${cards.length} cards (${alchemyCards.length} Alchemy, ${megafaunaCards.length} Megafauna, ${godsCards.length} Gods) and docs.`
+    `Synced ${cards.length} cards (${alchemyCards.length} Alchemy, ${megafaunaCards.length} Megafauna, ${godsCards.length} Gods, ${camelotCards.length} Camelot) and docs.`
   );
 }
 

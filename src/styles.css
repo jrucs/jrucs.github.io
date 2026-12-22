@@ -1413,6 +1413,14 @@ a.deck-cover-wrap:hover img {
   background: radial-gradient(circle at 30% 25%, #b83227 0%, #4d1410 70%, #240907 100%);
 }
 
+.deck-cover-valorous {
+  background: radial-gradient(circle at 30% 25%, #c99700 0%, #4a3510 68%, #1d1507 100%);
+}
+
+.deck-cover-dolorous {
+  background: radial-gradient(circle at 30% 25%, #5b37c9 0%, #201347 68%, #0e0820 100%);
+}
+
 .deck-cover-symbol {
   font-size: 3.4rem;
   line-height: 1;

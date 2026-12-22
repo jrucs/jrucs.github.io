@@ -413,6 +413,38 @@ export function HomePage() {
                 </span>
               </div>
             </div>
+
+            <div className="deck-card">
+              <div className="deck-cover-wrap deck-cover-placeholder deck-cover-valorous">
+                <span className="deck-cover-symbol">✠</span>
+                <span className="deck-cover-label">Valorous Camelot</span>
+              </div>
+              <div className="deck-card-body">
+                <p>
+                  Fellowship, Order, and Endurance—rally the Knights of the Round Table
+                  and legendary relics.
+                </p>
+                <span className="btn btn-outline deck-card-cta deck-card-soon">
+                  Coming Soon
+                </span>
+              </div>
+            </div>
+
+            <div className="deck-card">
+              <div className="deck-cover-wrap deck-cover-placeholder deck-cover-dolorous">
+                <span className="deck-cover-symbol">☾</span>
+                <span className="deck-cover-label">Dolorous Camelot</span>
+              </div>
+              <div className="deck-card-body">
+                <p>
+                  Ambition, Treachery, and Doom—Mordred's usurpation, dark sorcery,
+                  ambushes, and monsters of the Waste Land.
+                </p>
+                <span className="btn btn-outline deck-card-cta deck-card-soon">
+                  Coming Soon
+                </span>
+              </div>
+            </div>
           </div>
         </div>
       </section>
