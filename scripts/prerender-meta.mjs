@@ -255,7 +255,7 @@ async function main() {
     writeRouteHtml(
       `/sets/${set.id}`,
       injectMeta(template, {
-        title: `JRUCS ${set.name} — Card Gallery (${set.cardCount} Cards)`,
+        title: `JRUCS ${set.name} — Card Gallery`,
         description: set.description,
         url: `${SITE_URL}/sets/${set.id}`,
         image: ogImg,

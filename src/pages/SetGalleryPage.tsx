@@ -1,4 +1,4 @@
-import { useMemo } from 'react';
+import { useEffect, useMemo } from 'react';
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import { ArrowUp, ExternalLink } from 'lucide-react';
 import {
@@ -61,6 +61,10 @@ export function SetGalleryPage() {
           ? 'camelot'
           : 'alchemy';
   const setMeta = getSetById(setId) || catalog.sets[0];
+
+  useEffect(() => {
+    document.title = `JRUCS ${setMeta.name} — Card Gallery`;
+  }, [setMeta.name]);
 
   const query = searchParams.get('q') || '';
   const view = (searchParams.get('as') as ViewMode) || 'images';
