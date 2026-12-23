@@ -604,6 +604,22 @@ async function generateDeckCovers() {
         .toFile(out);
     }
   }
+
+  const godsCoverSrc = path.join(CACHE_REPOS, 'gods', 'packaging', 'cover.jpg');
+  if (fs.existsSync(godsCoverSrc)) {
+    const out = path.join(PUBLIC_DECKS_DIR, 'gods.webp');
+    const srcStat = fs.statSync(godsCoverSrc);
+    if (
+      FORCE_IMAGES ||
+      !fs.existsSync(out) ||
+      fs.statSync(out).mtimeMs < srcStat.mtimeMs
+    ) {
+      await sharp(godsCoverSrc)
+        .resize({ width: 420, withoutEnlargement: true })
+        .webp({ quality: 86 })
+        .toFile(out);
+    }
+  }
 }
 
 async function main() {
