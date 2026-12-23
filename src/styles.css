@@ -1382,6 +1382,15 @@ img {
   transition: transform 0.2s ease;
 }
 
+.deck-cover-wrap.deck-cover-contain {
+  background: #120e1b;
+  padding: 6px;
+}
+
+.deck-cover-wrap.deck-cover-contain img {
+  object-fit: contain;
+}
+
 a.deck-cover-wrap:hover img {
   transform: scale(1.03);
 }

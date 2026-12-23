@@ -415,7 +415,7 @@ export function HomePage() {
             </div>
 
             <div className="deck-card">
-              <div className="deck-cover-wrap">
+              <div className="deck-cover-wrap deck-cover-contain">
                 <img
                   src="/generated/decks/camelot.webp"
                   alt="JRUCS Camelot deck front"
