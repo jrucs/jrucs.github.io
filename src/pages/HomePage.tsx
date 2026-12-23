@@ -417,36 +417,16 @@ export function HomePage() {
             <div className="deck-card">
               <div className="deck-cover-wrap">
                 <img
-                  src="/generated/decks/camelot-valorous.webp"
-                  alt="Valorous Camelot deck front"
+                  src="/generated/decks/camelot.webp"
+                  alt="JRUCS Camelot deck front"
                   loading="lazy"
                   decoding="async"
                 />
               </div>
               <div className="deck-card-body">
                 <p>
-                  Fellowship, Order, and Endurance—rally the Knights of the Round Table
-                  and legendary relics.
-                </p>
-                <span className="btn btn-outline deck-card-cta deck-card-soon">
-                  Coming Soon
-                </span>
-              </div>
-            </div>
-
-            <div className="deck-card">
-              <div className="deck-cover-wrap">
-                <img
-                  src="/generated/decks/camelot-dolorous.webp"
-                  alt="Dolorous Camelot deck front"
-                  loading="lazy"
-                  decoding="async"
-                />
-              </div>
-              <div className="deck-card-body">
-                <p>
-                  Ambition, Treachery, and Doom—Mordred's usurpation, dark sorcery,
-                  ambushes, and monsters of the Waste Land.
+                  It is the 6th century. Claim the throne as the valorous Arthur or
+                  dolorous Mordred.
                 </p>
                 <span className="btn btn-outline deck-card-cta deck-card-soon">
                   Coming Soon

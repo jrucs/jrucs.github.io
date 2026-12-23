@@ -589,23 +589,20 @@ async function generateDeckCovers() {
       .toFile(out);
   }
 
-  const camelotPackagingDir = path.join(CACHE_REPOS, 'camelot', 'packaging');
-  for (const el of ['valorous', 'dolorous']) {
-    const src = path.join(camelotPackagingDir, `${el}-cover.jpg`);
-    if (!fs.existsSync(src)) continue;
-    const out = path.join(PUBLIC_DECKS_DIR, `camelot-${el}.webp`);
-    const srcStat = fs.statSync(src);
+  const camelotCoverSrc = path.join(CACHE_REPOS, 'camelot', 'packaging', 'cover.jpg');
+  if (fs.existsSync(camelotCoverSrc)) {
+    const out = path.join(PUBLIC_DECKS_DIR, 'camelot.webp');
+    const srcStat = fs.statSync(camelotCoverSrc);
     if (
-      !FORCE_IMAGES &&
-      fs.existsSync(out) &&
-      fs.statSync(out).mtimeMs >= srcStat.mtimeMs
+      FORCE_IMAGES ||
+      !fs.existsSync(out) ||
+      fs.statSync(out).mtimeMs < srcStat.mtimeMs
     ) {
-      continue;
+      await sharp(camelotCoverSrc)
+        .resize({ width: 420, withoutEnlargement: true })
+        .webp({ quality: 86 })
+        .toFile(out);
     }
-    await sharp(src)
-      .resize({ width: 420, withoutEnlargement: true })
-      .webp({ quality: 86 })
-      .toFile(out);
   }
 }
 
