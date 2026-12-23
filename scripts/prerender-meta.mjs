@@ -252,10 +252,14 @@ async function main() {
     const ogImg = fs.existsSync(ogFile)
       ? `${SITE_URL}/og/${set.id}.jpg`
       : `${SITE_URL}/og/home.jpg`;
+    const title =
+      set.cardCount > 0
+        ? `JRUCS ${set.name} — Card Gallery`
+        : `JRUCS ${set.name} — Coming Soon`;
     writeRouteHtml(
       `/sets/${set.id}`,
       injectMeta(template, {
-        title: `JRUCS ${set.name} — Card Gallery`,
+        title,
         description: set.description,
         url: `${SITE_URL}/sets/${set.id}`,
         image: ogImg,

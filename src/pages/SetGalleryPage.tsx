@@ -59,7 +59,13 @@ export function SetGalleryPage() {
         ? 'megafauna'
         : rawSetId === 'camelot'
           ? 'camelot'
-          : 'alchemy';
+          : rawSetId === 'arabian-nights'
+            ? 'arabian-nights'
+            : rawSetId === 'rome'
+              ? 'rome'
+              : rawSetId === 'hellas'
+                ? 'hellas'
+                : 'alchemy';
   const setMeta = getSetById(setId) || catalog.sets[0];
 
   useEffect(() => {

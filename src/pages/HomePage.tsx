@@ -370,43 +370,12 @@ export function HomePage() {
             <div className="deck-card">
               <div className="deck-cover-wrap deck-cover-placeholder deck-cover-mystic">
                 <span className="deck-cover-symbol">✦</span>
-                <span className="deck-cover-label">Mystic Gods</span>
+                <span className="deck-cover-label">Gods</span>
               </div>
               <div className="deck-card-body">
                 <p>
-                  Card draw and anti-fundamentalist subversion—opponents' disciples
-                  remain, but lose their devotion.
-                </p>
-                <span className="btn btn-outline deck-card-cta deck-card-soon">
-                  Coming Soon
-                </span>
-              </div>
-            </div>
-
-            <div className="deck-card">
-              <div className="deck-cover-wrap deck-cover-placeholder deck-cover-peaceful">
-                <span className="deck-cover-symbol">🌐</span>
-                <span className="deck-cover-label">Peaceful Gods</span>
-              </div>
-              <div className="deck-card-body">
-                <p>
-                  Defense, making and converting disciples, and indirect elimination.
-                </p>
-                <span className="btn btn-outline deck-card-cta deck-card-soon">
-                  Coming Soon
-                </span>
-              </div>
-            </div>
-
-            <div className="deck-card">
-              <div className="deck-cover-wrap deck-cover-placeholder deck-cover-violent">
-                <span className="deck-cover-symbol">⚔</span>
-                <span className="deck-cover-label">Violent Gods</span>
-              </div>
-              <div className="deck-card-body">
-                <p>
-                  Direct offense and destruction—strike down rival disciples to spread
-                  the true religion.
+                  The more disciples a god has, the more powerful they are. Create a
+                  religion that subsumes all others.
                 </p>
                 <span className="btn btn-outline deck-card-cta deck-card-soon">
                   Coming Soon
@@ -427,6 +396,54 @@ export function HomePage() {
                 <p>
                   It is the 6th century. Claim the throne as the valorous Arthur or
                   dolorous Mordred.
+                </p>
+                <span className="btn btn-outline deck-card-cta deck-card-soon">
+                  Coming Soon
+                </span>
+              </div>
+            </div>
+
+            <div className="deck-card">
+              <div className="deck-cover-wrap deck-cover-placeholder deck-cover-arabian">
+                <span className="deck-cover-symbol">✧</span>
+                <span className="deck-cover-label">Arabian Nights</span>
+              </div>
+              <div className="deck-card-body">
+                <p>
+                  Genies, sorcerers, sultans, and desert legends drawn from One
+                  Thousand and One Nights.
+                </p>
+                <span className="btn btn-outline deck-card-cta deck-card-soon">
+                  Coming Soon
+                </span>
+              </div>
+            </div>
+
+            <div className="deck-card">
+              <div className="deck-cover-wrap deck-cover-placeholder deck-cover-rome">
+                <span className="deck-cover-symbol">SPQR</span>
+                <span className="deck-cover-label">Rome</span>
+              </div>
+              <div className="deck-card-body">
+                <p>
+                  Command Roman legions, senators, and statesmen in the struggle for
+                  the Eternal City.
+                </p>
+                <span className="btn btn-outline deck-card-cta deck-card-soon">
+                  Coming Soon
+                </span>
+              </div>
+            </div>
+
+            <div className="deck-card">
+              <div className="deck-cover-wrap deck-cover-placeholder deck-cover-hellas">
+                <span className="deck-cover-symbol">Ω</span>
+                <span className="deck-cover-label">Hellas</span>
+              </div>
+              <div className="deck-card-body">
+                <p>
+                  Heroes, monsters, philosophers, and rival poleis across ancient
+                  Greece.
                 </p>
                 <span className="btn btn-outline deck-card-cta deck-card-soon">
                   Coming Soon

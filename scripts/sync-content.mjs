@@ -702,6 +702,33 @@ async function main() {
       'https://github.com/jrucs/camelot',
       camelotCards
     ),
+    buildSetMeta(
+      'arabian-nights',
+      'ARN',
+      'Arabian Nights',
+      'One Thousand and One Nights',
+      'Genies, sorcerers, sultans, and desert legends drawn from One Thousand and One Nights.',
+      'https://github.com/jrucs',
+      []
+    ),
+    buildSetMeta(
+      'rome',
+      'ROM',
+      'Rome',
+      'Republic, Legions & Empire',
+      'Command Roman legions, senators, and statesmen in the struggle for the Eternal City.',
+      'https://github.com/jrucs',
+      []
+    ),
+    buildSetMeta(
+      'hellas',
+      'HEL',
+      'Hellas',
+      'Myths & City-States of Ancient Greece',
+      'Heroes, monsters, philosophers, and rival poleis across ancient Greece.',
+      'https://github.com/jrucs/hellas',
+      []
+    ),
   ];
 
   const catalog = {

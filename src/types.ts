@@ -1,4 +1,11 @@
-export type SetId = 'alchemy' | 'megafauna' | 'gods' | 'camelot';
+export type SetId =
+  | 'alchemy'
+  | 'megafauna'
+  | 'gods'
+  | 'camelot'
+  | 'arabian-nights'
+  | 'rome'
+  | 'hellas';
 
 export type ElementId =
   | 'air'
