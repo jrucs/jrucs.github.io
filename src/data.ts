@@ -15,7 +15,7 @@ export const ELEMENT_INFO: Record<
   earth: { name: 'Earth', symbol: '🜃', color: '#2b7a4b' },
   life: { name: 'Life', symbol: '🌎', color: '#2b7a4b' },
   gnosis: { name: 'Gnosis', symbol: '✦', color: '#7c4dff' },
-  grace: { name: 'Grace', symbol: '☀', color: '#2a9d8f' },
+  grace: { name: 'Grace', symbol: '⚜', color: '#2a9d8f' },
   wrath: { name: 'Wrath', symbol: '⚔', color: '#b83227' },
   valorous: { name: 'Valorous', symbol: '✠', color: '#c99700' },
   dolorous: { name: 'Dolorous', symbol: '☾', color: '#5b37c9' },
