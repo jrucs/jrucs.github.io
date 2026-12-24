@@ -9,8 +9,11 @@ const SYMBOL_CLASS: Record<string, string> = {
   '🜃': 'pip-earth',
   '🌎': 'pip-earth',
   '✠': 'pip-air',
-  '☾': 'pip-mystic',
-  M: 'pip-mystic',
+  '☾': 'pip-gnosis',
+  '✦': 'pip-gnosis',
+  '☀': 'pip-grace',
+  '⚔': 'pip-wrath',
+  M: 'pip-gnosis',
 };
 
 export function CostPips({ cost }: CostPipsProps) {

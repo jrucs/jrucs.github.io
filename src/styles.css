@@ -28,10 +28,10 @@
   --el-water-bg: #e7f2fb;
   --el-earth: #2b7a4b;
   --el-earth-bg: #e7f6ed;
-  --el-mystic: #7c4dff;
-  --el-mystic-bg: #f0ebff;
-  --el-peaceful: #2a9d8f;
-  --el-violent: #b83227;
+  --el-gnosis: #7c4dff;
+  --el-gnosis-bg: #f0ebff;
+  --el-grace: #2a9d8f;
+  --el-wrath: #b83227;
   --el-neutral: #6b7280;
 
   --shadow-card: 0 4px 12px rgba(20, 14, 38, 0.16), 0 1px 3px rgba(20, 14, 38, 0.1);
@@ -68,7 +68,7 @@
   --el-fire-bg: rgba(201, 59, 43, 0.2);
   --el-water-bg: rgba(35, 104, 162, 0.22);
   --el-earth-bg: rgba(46, 125, 79, 0.22);
-  --el-mystic-bg: rgba(124, 77, 255, 0.22);
+  --el-gnosis-bg: rgba(124, 77, 255, 0.22);
 
   --shadow-card: 0 6px 16px rgba(0, 0, 0, 0.45);
   --shadow-card-hover: 0 12px 28px rgba(0, 0, 0, 0.65);
@@ -814,7 +814,9 @@ img {
 .checklist-row-fire td:first-child { border-left: 4px solid var(--el-fire); }
 .checklist-row-water td:first-child { border-left: 4px solid var(--el-water); }
 .checklist-row-earth td:first-child { border-left: 4px solid var(--el-earth); }
-.checklist-row-mystic td:first-child { border-left: 4px solid var(--el-mystic); }
+.checklist-row-gnosis td:first-child { border-left: 4px solid var(--el-gnosis); }
+.checklist-row-grace td:first-child { border-left: 4px solid var(--el-grace); }
+.checklist-row-wrath td:first-child { border-left: 4px solid var(--el-wrath); }
 
 .checklist-name {
   font-weight: 600;
@@ -856,7 +858,9 @@ img {
 .text-card-fire { border-top-color: var(--el-fire); }
 .text-card-water { border-top-color: var(--el-water); }
 .text-card-earth { border-top-color: var(--el-earth); }
-.text-card-mystic { border-top-color: var(--el-mystic); }
+.text-card-gnosis { border-top-color: var(--el-gnosis); }
+.text-card-grace { border-top-color: var(--el-grace); }
+.text-card-wrath { border-top-color: var(--el-wrath); }
 
 .text-card-header {
   display: flex;
@@ -931,7 +935,9 @@ img {
 .pip-fire { background: #f28b7d; color: #4d0d06; }
 .pip-water { background: #8cc4f0; color: #082e4d; }
 .pip-earth { background: #8fd4a8; color: #0b3d1f; }
-.pip-mystic { background: #c5b3ff; color: #2b126b; }
+.pip-gnosis { background: #c5b3ff; color: #2b126b; }
+.pip-grace { background: #b8ece4; color: #0f4c45; }
+.pip-wrath { background: #f7c0bc; color: #6e150f; }
 .pip-generic { background: #dedbe8; color: #272336; }
 
 /* ==================== CARD DETAIL PAGE (3-column) ==================== */
@@ -995,7 +1001,9 @@ img {
 .detail-oracle-fire { border-top-color: var(--el-fire); border-bottom-color: var(--el-fire); }
 .detail-oracle-water { border-top-color: var(--el-water); border-bottom-color: var(--el-water); }
 .detail-oracle-earth { border-top-color: var(--el-earth); border-bottom-color: var(--el-earth); }
-.detail-oracle-mystic { border-top-color: var(--el-mystic); border-bottom-color: var(--el-mystic); }
+.detail-oracle-gnosis { border-top-color: var(--el-gnosis); border-bottom-color: var(--el-gnosis); }
+.detail-oracle-grace { border-top-color: var(--el-grace); border-bottom-color: var(--el-grace); }
+.detail-oracle-wrath { border-top-color: var(--el-wrath); border-bottom-color: var(--el-wrath); }
 
 .oracle-row {
   padding: 14px 18px;
@@ -1410,15 +1418,15 @@ a.deck-cover-wrap:hover img {
   background: radial-gradient(circle at 30% 25%, #2f8a52 0%, #164428 70%, #0b2214 100%);
 }
 
-.deck-cover-mystic {
+.deck-cover-gnosis {
   background: radial-gradient(circle at 30% 25%, #5b37c9 0%, #24164d 70%, #140c2b 100%);
 }
 
-.deck-cover-peaceful {
+.deck-cover-grace {
   background: radial-gradient(circle at 30% 25%, #2a9d8f 0%, #154a46 70%, #0b2624 100%);
 }
 
-.deck-cover-violent {
+.deck-cover-wrath {
   background: radial-gradient(circle at 30% 25%, #b83227 0%, #4d1410 70%, #240907 100%);
 }
 
