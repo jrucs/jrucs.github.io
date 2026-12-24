@@ -6,6 +6,8 @@ on:
   schedule:
     # Daily sync at 06:00 UTC so newly added cards/rules publish automatically
     - cron: '0 6 * * *'
+  repository_dispatch:
+    types: [jrucs-feed-updated]
   workflow_dispatch:
 
 permissions:
