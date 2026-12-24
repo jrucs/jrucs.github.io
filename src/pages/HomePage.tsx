@@ -42,6 +42,14 @@ const PRINTED_DECKS: {
   amazonTitle: string;
 }[] = [
   {
+    id: 'alchemy-air',
+    alt: 'Alchemy Air deck front',
+    image: '/generated/decks/alchemy-air.webp',
+    description: 'Technology, time manipulation, card draw, and copy/steal tactics.',
+    amazonUrl: 'https://www.amazon.com/dp/B0H9TLC6RP',
+    amazonTitle: 'View Alchemy Air on Amazon',
+  },
+  {
     id: 'alchemy-fire',
     alt: 'Alchemy Fire deck front',
     image: '/generated/decks/alchemy-fire.webp',
