@@ -267,7 +267,7 @@ async function main() {
   writeRouteHtml(
     '/feed',
     injectMeta(template, {
-      title: 'JRUCS Feed & Devlog',
+      title: 'JRUCS Feed',
       description:
         'Follow JRUCS development updates, playtesting notes, card previews, and print runs — powered by an open GitHub feed.',
       url: `${SITE_URL}/feed`,

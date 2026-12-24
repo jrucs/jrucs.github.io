@@ -107,7 +107,7 @@ export function FeedPage() {
           <div className="set-identity">
             <div className="set-badge">FEED</div>
             <div>
-              <h1 className="set-title">JRUCS Devlog &amp; Feed</h1>
+              <h1 className="set-title">JRUCS Feed</h1>
               <p className="set-meta">
                 {feed.posts.length} posts · Open GitHub feed inspired by{' '}
                 <a
