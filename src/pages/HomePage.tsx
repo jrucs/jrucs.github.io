@@ -33,6 +33,87 @@ const SET_COVER_IMAGES: Record<string, string> = {
   hellas: '/decks/hellas.webp?v=1',
 };
 
+const PRINTED_DECKS: {
+  id: string;
+  alt: string;
+  image: string;
+  description: string;
+  amazonUrl?: string;
+  amazonTitle?: string;
+}[] = [
+  {
+    id: 'alchemy-air',
+    alt: 'Alchemy Air deck front',
+    image: '/generated/decks/alchemy-air.webp',
+    description: 'Technology, time manipulation, card draw, and copy/steal tactics.',
+  },
+  {
+    id: 'alchemy-fire',
+    alt: 'Alchemy Fire deck front',
+    image: '/generated/decks/alchemy-fire.webp',
+    description: 'Entropy, dragons, direct damage, discard, and board destruction.',
+    amazonUrl: 'https://www.amazon.com/dp/B0H9VDF7QD',
+    amazonTitle: 'View Alchemy Fire on Amazon',
+  },
+  {
+    id: 'alchemy-water',
+    alt: 'Alchemy Water deck front',
+    image: '/generated/decks/alchemy-water.webp',
+    description: 'Defense, counterspells, damage prevention, and unstoppable cetaceans.',
+    amazonUrl: 'https://www.amazon.com/dp/B0H9VN7R6S',
+    amazonTitle: 'View Alchemy Water on Amazon',
+  },
+  {
+    id: 'alchemy-earth',
+    alt: 'Alchemy Earth deck front',
+    image: '/decks/alchemy-earth.webp',
+    description:
+      'Nature, resources, regrowth, and creatures that keep coming back from the dead.',
+  },
+  {
+    id: 'megafauna',
+    alt: 'JRUCS Megafauna deck front',
+    image: '/decks/megafauna.webp?v=5',
+    description:
+      "You are a park ranger, bent on introducing extinct megafauna into the National Parks. You're not alone. A competing ranger has their own vision.",
+  },
+  {
+    id: 'gods',
+    alt: 'JRUCS Gods deck front',
+    image: '/decks/gods.webp?v=2',
+    description:
+      'The more disciples a god has, the more powerful they are. Create a religion that subsumes all others.',
+  },
+  {
+    id: 'camelot',
+    alt: 'JRUCS Camelot deck front',
+    image: '/decks/camelot.webp?v=2',
+    description:
+      'It is the 6th century. Claim the throne as the valorous Arthur or dolorous Mordred.',
+  },
+  {
+    id: 'arabian-nights',
+    alt: 'JRUCS Arabian Nights deck front',
+    image: '/decks/arabian-nights.webp?v=1',
+    description:
+      'Genies, sorcerers, sultans, and desert legends drawn from One Thousand and One Nights.',
+  },
+  {
+    id: 'rome',
+    alt: 'JRUCS Rome deck front',
+    image: '/decks/rome.webp?v=2',
+    description:
+      'It is the 1st century BC. Control the Roman Senate as the Optimates or Populares—by sword, by public works, or by swaying the Curia.',
+  },
+  {
+    id: 'hellas',
+    alt: 'JRUCS Hellas deck front',
+    image: '/decks/hellas.webp?v=1',
+    description:
+      "It is Classical Greece. Command Logos, Thymos, or Pathos — the three parts of Plato's tripartite soul.",
+  },
+];
+
 const CARD_VIDEO_LOOPS: Record<string, string> = {
   'steampunk-paladin': '/loops/steampunk-paladin.mp4?v=2',
   'marcus-aurelius-technicus-maximus': '/loops/marcus-aurelius-technicus-maximus.mp4',
@@ -263,226 +344,64 @@ export function HomePage() {
               </p>
             </div>
           </div>
-          <div className="decks-grid">
-            <div className="deck-card">
-              <div className="deck-cover-wrap">
-                <img
-                  src="/generated/decks/alchemy-air.webp"
-                  alt="Alchemy Air deck front"
-                  loading="lazy"
-                  decoding="async"
-                />
-              </div>
-              <div className="deck-card-body">
-                <p>
-                  Technology, time manipulation, card draw, and copy/steal tactics.
-                </p>
-                <span className="btn btn-outline deck-card-cta deck-card-soon">
-                  Coming Soon
-                </span>
-              </div>
-            </div>
-
-            <div className="deck-card">
-              <a
-                href="https://www.amazon.com/dp/B0H9VDF7QD"
-                target="_blank"
-                rel="noreferrer"
-                className="deck-cover-wrap"
-                title="View Alchemy Fire on Amazon"
-              >
-                <img
-                  src="/generated/decks/alchemy-fire.webp"
-                  alt="Alchemy Fire deck front"
-                  loading="lazy"
-                  decoding="async"
-                />
-              </a>
-              <div className="deck-card-body">
-                <p>
-                  Entropy, dragons, direct damage, discard, and board destruction.
-                </p>
-                <a
-                  href="https://www.amazon.com/dp/B0H9VDF7QD"
-                  target="_blank"
-                  rel="noreferrer"
-                  className="btn btn-outline deck-card-cta"
+          <div className="decks-marquee">
+            <div className="decks-marquee-track">
+              {[0, 1].map((pass) => (
+                <div
+                  key={pass}
+                  className="decks-marquee-group"
+                  aria-hidden={pass === 1 ? 'true' : undefined}
                 >
-                  <ShoppingBag size={14} /> View on Amazon
-                </a>
-              </div>
-            </div>
-
-            <div className="deck-card">
-              <a
-                href="https://www.amazon.com/dp/B0H9VN7R6S"
-                target="_blank"
-                rel="noreferrer"
-                className="deck-cover-wrap"
-                title="View Alchemy Water on Amazon"
-              >
-                <img
-                  src="/generated/decks/alchemy-water.webp"
-                  alt="Alchemy Water deck front"
-                  loading="lazy"
-                  decoding="async"
-                />
-              </a>
-              <div className="deck-card-body">
-                <p>
-                  Defense, counterspells, damage prevention, and unstoppable cetaceans.
-                </p>
-                <a
-                  href="https://www.amazon.com/dp/B0H9VN7R6S"
-                  target="_blank"
-                  rel="noreferrer"
-                  className="btn btn-outline deck-card-cta"
-                >
-                  <ShoppingBag size={14} /> View on Amazon
-                </a>
-              </div>
-            </div>
-
-            <div className="deck-card">
-              <div className="deck-cover-wrap">
-                <img
-                  src="/decks/alchemy-earth.webp"
-                  alt="Alchemy Earth deck front"
-                  loading="lazy"
-                  decoding="async"
-                />
-              </div>
-              <div className="deck-card-body">
-                <p>
-                  Nature, resources, regrowth, and creatures that keep coming back from
-                  the dead.
-                </p>
-                <span className="btn btn-outline deck-card-cta deck-card-soon">
-                  Coming Soon
-                </span>
-              </div>
-            </div>
-
-            <div className="deck-card">
-              <div className="deck-cover-wrap">
-                <img
-                  src="/decks/megafauna.webp?v=5"
-                  alt="JRUCS Megafauna deck front"
-                  loading="lazy"
-                  decoding="async"
-                />
-              </div>
-              <div className="deck-card-body">
-                <p>
-                  You are a park ranger, bent on introducing extinct megafauna into
-                  the National Parks. You're not alone. A competing ranger has their
-                  own vision.
-                </p>
-                <span className="btn btn-outline deck-card-cta deck-card-soon">
-                  Coming Soon
-                </span>
-              </div>
-            </div>
-
-            <div className="deck-card">
-              <div className="deck-cover-wrap">
-                <img
-                  src="/decks/gods.webp?v=2"
-                  alt="JRUCS Gods deck front"
-                  loading="lazy"
-                  decoding="async"
-                />
-              </div>
-              <div className="deck-card-body">
-                <p>
-                  The more disciples a god has, the more powerful they are. Create a
-                  religion that subsumes all others.
-                </p>
-                <span className="btn btn-outline deck-card-cta deck-card-soon">
-                  Coming Soon
-                </span>
-              </div>
-            </div>
-
-            <div className="deck-card">
-              <div className="deck-cover-wrap">
-                <img
-                  src="/decks/camelot.webp?v=2"
-                  alt="JRUCS Camelot deck front"
-                  loading="lazy"
-                  decoding="async"
-                />
-              </div>
-              <div className="deck-card-body">
-                <p>
-                  It is the 6th century. Claim the throne as the valorous Arthur or
-                  dolorous Mordred.
-                </p>
-                <span className="btn btn-outline deck-card-cta deck-card-soon">
-                  Coming Soon
-                </span>
-              </div>
-            </div>
-
-            <div className="deck-card">
-              <div className="deck-cover-wrap">
-                <img
-                  src="/decks/arabian-nights.webp?v=1"
-                  alt="JRUCS Arabian Nights deck front"
-                  loading="lazy"
-                  decoding="async"
-                />
-              </div>
-              <div className="deck-card-body">
-                <p>
-                  Genies, sorcerers, sultans, and desert legends drawn from One
-                  Thousand and One Nights.
-                </p>
-                <span className="btn btn-outline deck-card-cta deck-card-soon">
-                  Coming Soon
-                </span>
-              </div>
-            </div>
-
-            <div className="deck-card">
-              <div className="deck-cover-wrap">
-                <img
-                  src="/decks/rome.webp?v=2"
-                  alt="JRUCS Rome deck front"
-                  loading="lazy"
-                  decoding="async"
-                />
-              </div>
-              <div className="deck-card-body">
-                <p>
-                  It is the 1st century BC. Control the Roman Senate as the
-                  Optimates or Populares—by sword, by public works, or by swaying
-                  the Curia.
-                </p>
-                <span className="btn btn-outline deck-card-cta deck-card-soon">
-                  Coming Soon
-                </span>
-              </div>
-            </div>
-
-            <div className="deck-card">
-              <div className="deck-cover-wrap">
-                <img
-                  src="/decks/hellas.webp?v=1"
-                  alt="JRUCS Hellas deck front"
-                  loading="lazy"
-                  decoding="async"
-                />
-              </div>
-              <div className="deck-card-body">
-                <p>
-                  It is Classical Greece. Command Logos, Thymos, or Pathos — the
-                  three parts of Plato&apos;s tripartite soul.
-                </p>
-                <span className="btn btn-outline deck-card-cta deck-card-soon">
-                  Coming Soon
-                </span>
-              </div>
+                  {PRINTED_DECKS.map((deck) => (
+                    <div key={`${pass}-${deck.id}`} className="deck-card">
+                      {deck.amazonUrl ? (
+                        <a
+                          href={deck.amazonUrl}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="deck-cover-wrap"
+                          title={deck.amazonTitle}
+                          tabIndex={pass === 1 ? -1 : undefined}
+                        >
+                          <img
+                            src={deck.image}
+                            alt={deck.alt}
+                            loading="eager"
+                            decoding="async"
+                          />
+                        </a>
+                      ) : (
+                        <div className="deck-cover-wrap">
+                          <img
+                            src={deck.image}
+                            alt={deck.alt}
+                            loading="eager"
+                            decoding="async"
+                          />
+                        </div>
+                      )}
+                      <div className="deck-card-body">
+                        <p>{deck.description}</p>
+                        {deck.amazonUrl ? (
+                          <a
+                            href={deck.amazonUrl}
+                            target="_blank"
+                            rel="noreferrer"
+                            className="btn btn-outline deck-card-cta"
+                            tabIndex={pass === 1 ? -1 : undefined}
+                          >
+                            <ShoppingBag size={14} /> View on Amazon
+                          </a>
+                        ) : (
+                          <span className="btn btn-outline deck-card-cta deck-card-soon">
+                            Coming Soon
+                          </span>
+                        )}
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              ))}
             </div>
           </div>
         </div>

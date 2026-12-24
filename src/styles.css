@@ -1600,16 +1600,67 @@ a.deck-cover-wrap:hover img {
   }
 }
 
+.decks-marquee {
+  position: relative;
+  overflow: hidden;
+  padding: 6px 0 10px;
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    #000 3%,
+    #000 97%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    #000 3%,
+    #000 97%,
+    transparent 100%
+  );
+}
+
+.decks-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: sets-marquee-scroll 52s linear infinite;
+  will-change: transform;
+}
+
+.decks-marquee:hover .decks-marquee-track,
+.decks-marquee:focus-within .decks-marquee-track {
+  animation-play-state: paused;
+}
+
+.decks-marquee-group {
+  display: flex;
+  gap: 20px;
+  padding-right: 20px;
+}
+
+.decks-marquee .deck-card {
+  flex: 0 0 245px;
+}
+
+@media (max-width: 720px) {
+  .decks-marquee .deck-card {
+    flex: 0 0 210px;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .sets-marquee {
+  .sets-marquee,
+  .decks-marquee {
     overflow-x: auto;
     -webkit-mask-image: none;
     mask-image: none;
   }
-  .sets-marquee-track {
+  .sets-marquee-track,
+  .decks-marquee-track {
     animation: none;
   }
-  .sets-marquee-group[aria-hidden='true'] {
+  .sets-marquee-group[aria-hidden='true'],
+  .decks-marquee-group[aria-hidden='true'] {
     display: none;
   }
 }
