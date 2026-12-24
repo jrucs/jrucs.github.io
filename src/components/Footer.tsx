@@ -32,15 +32,6 @@ export function Footer() {
                   Amazon
                 </a>
               </li>
-              <li>
-                <a
-                  href="https://www.amazon.com/dp/B07VHC5Z64"
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  Glass Tokens
-                </a>
-              </li>
             </ul>
           </div>
 
