@@ -30,7 +30,7 @@ const REPOS = [
 const ELEMENT_ORDER = {
   alchemy: ['air', 'fire', 'water', 'earth', 'neutral'],
   megafauna: ['life', 'neutral'],
-  gods: ['mystic', 'peaceful', 'violent', 'neutral'],
+  gods: ['gnosis', 'grace', 'wrath', 'neutral'],
   camelot: ['valorous', 'dolorous', 'neutral'],
   rome: ['optimates', 'populares', 'neutral'],
   hellas: ['logos', 'thymos', 'pathos', 'neutral'],
@@ -73,20 +73,20 @@ const ELEMENT_META = {
     color: '#2b7a4b',
     status: 'available',
   },
-  mystic: {
-    name: 'Mystic',
+  gnosis: {
+    name: 'Gnosis',
     symbol: '✦',
     color: '#7c4dff',
     status: 'available',
   },
-  peaceful: {
-    name: 'Peaceful',
-    symbol: '🌐',
+  grace: {
+    name: 'Grace',
+    symbol: '☀',
     color: '#2a9d8f',
     status: 'coming-soon',
   },
-  violent: {
-    name: 'Violent',
+  wrath: {
+    name: 'Wrath',
     symbol: '⚔',
     color: '#b83227',
     status: 'coming-soon',
@@ -563,7 +563,7 @@ function buildSetMeta(setId, code, name, tagline, description, repoUrl, cards) {
         counts.has(el) ||
         (setId === 'alchemy' && el === 'earth') ||
         (setId === 'megafauna' && el === 'life') ||
-        (setId === 'gods' && (el === 'peaceful' || el === 'violent')) ||
+        (setId === 'gods' && (el === 'grace' || el === 'wrath')) ||
         (setId === 'camelot' && (el === 'valorous' || el === 'dolorous')) ||
         (setId === 'rome' && (el === 'optimates' || el === 'populares'))
     )
@@ -670,7 +670,7 @@ async function generateDeckCovers() {
       ) {
         fs.mkdirSync(path.dirname(out), { recursive: true });
         await sharp(romeCoverSrc)
-          .resize({ width: 420, withoutEnlargement: true })
+          .resize(480, 720, { fit: 'cover' })
           .webp({ quality: 86 })
           .toFile(out);
       }

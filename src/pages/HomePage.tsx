@@ -430,7 +430,7 @@ export function HomePage() {
             <div className="deck-card">
               <div className="deck-cover-wrap">
                 <img
-                  src="/decks/rome.webp?v=1"
+                  src="/decks/rome.webp?v=2"
                   alt="JRUCS Rome deck front"
                   loading="lazy"
                   decoding="async"
