@@ -3,7 +3,7 @@ import { marked } from 'marked';
 import { ExternalLink } from 'lucide-react';
 import { docs } from '../data';
 
-type DocTab = 'jrucs' | 'alchemy' | 'megafauna' | 'gods' | 'camelot' | 'rome' | 'hellas';
+type DocTab = 'jrucs' | 'alchemy' | 'arabian-nights' | 'megafauna' | 'gods' | 'camelot' | 'rome' | 'hellas';
 
 const DOC_TABS: { id: DocTab; label: string; repoUrl: string; markdown: string }[] = [
   {
@@ -17,6 +17,12 @@ const DOC_TABS: { id: DocTab; label: string; repoUrl: string; markdown: string }
     label: 'Alchemy',
     repoUrl: 'https://github.com/jrucs/alchemy',
     markdown: docs.alchemyRules,
+  },
+  {
+    id: 'arabian-nights',
+    label: 'Arabian Nights',
+    repoUrl: 'https://github.com/jrucs/arabian-nights',
+    markdown: docs.arabianNightsRules,
   },
   {
     id: 'camelot',

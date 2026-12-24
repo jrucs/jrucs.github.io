@@ -23,6 +23,11 @@ export type ElementId =
   | 'logos'
   | 'thymos'
   | 'pathos'
+  | 'court'
+  | 'jinn'
+  | 'voyagers'
+  | 'thieves'
+  | 'cursed'
   | 'neutral';
 
 export interface CardRecord {
@@ -91,5 +96,6 @@ export interface DocsData {
   camelotRules: string;
   romeRules: string;
   hellasRules: string;
+  arabianNightsRules: string;
   alchemyContrib: string;
 }

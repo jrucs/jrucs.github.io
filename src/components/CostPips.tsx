@@ -13,6 +13,11 @@ const SYMBOL_CLASS: Record<string, string> = {
   '✦': 'pip-gnosis',
   '⚜': 'pip-grace',
   '⚔': 'pip-wrath',
+  '۞': 'pip-air',
+  '✹': 'pip-grace',
+  '⎈': 'pip-water',
+  '⚷': 'pip-fire',
+  '◈': 'pip-gnosis',
   M: 'pip-gnosis',
 };
 

@@ -21,6 +21,7 @@ const REPOS = [
   { key: 'camelot', url: 'https://github.com/jrucs/camelot.git' },
   { key: 'rome', url: 'https://github.com/jrucs/rome.git' },
   { key: 'hellas', url: 'https://github.com/jrucs/hellas.git' },
+  { key: 'arabian-nights', url: 'https://github.com/jrucs/arabian-nights.git' },
   { key: 'jrucs-rules', url: 'https://github.com/jrucs/jrucs-rules.git' },
   { key: 'alchemy-contrib', url: 'https://github.com/jrucs/alchemy-contrib.git' },
   { key: 'alchemy-packaging', url: 'https://github.com/jrucs/alchemy-packaging.git' },
@@ -34,6 +35,7 @@ const ELEMENT_ORDER = {
   camelot: ['valorous', 'dolorous', 'neutral'],
   rome: ['optimates', 'populares', 'neutral'],
   hellas: ['logos', 'thymos', 'pathos', 'neutral'],
+  'arabian-nights': ['court', 'jinn', 'voyagers', 'thieves', 'cursed'],
 };
 
 const EXCLUDED_CARD_NAMES = new Set([]);
@@ -131,6 +133,36 @@ const ELEMENT_META = {
     name: 'Pathos',
     symbol: 'Ψ',
     color: '#7a3b4e',
+    status: 'coming-soon',
+  },
+  court: {
+    name: 'Abbasid Court',
+    symbol: '۞',
+    color: '#1d3b6b',
+    status: 'coming-soon',
+  },
+  jinn: {
+    name: 'Smokeless Fire',
+    symbol: '✹',
+    color: '#115c63',
+    status: 'coming-soon',
+  },
+  voyagers: {
+    name: 'Voyagers & Merchants',
+    symbol: '⎈',
+    color: '#184b7a',
+    status: 'coming-soon',
+  },
+  thieves: {
+    name: 'Bazaar & Forty Thieves',
+    symbol: '⚷',
+    color: '#7c2520',
+    status: 'coming-soon',
+  },
+  cursed: {
+    name: 'Maghrebi & Cursed Realms',
+    symbol: '◈',
+    color: '#3c2159',
     status: 'coming-soon',
   },
   neutral: {
@@ -597,6 +629,91 @@ function buildSetMeta(setId, code, name, tagline, description, repoUrl, cards) {
   };
 }
 
+function scanArabianNights() {
+  const repoDir = path.join(CACHE_REPOS, 'arabian-nights');
+  const factions = ['court', 'jinn', 'voyagers', 'thieves', 'cursed'];
+  const rawCards = [];
+  const usedSlugs = new Set();
+
+  const costValueOf = (costStr) => {
+    if (!costStr) return 0;
+    let total = 0;
+    let numBuf = '';
+    for (const ch of Array.from(costStr)) {
+      if (/\d/.test(ch)) {
+        numBuf += ch;
+      } else if (!/\s/.test(ch)) {
+        if (numBuf) {
+          total += Number(numBuf);
+          numBuf = '';
+        }
+        total += 1;
+      }
+    }
+    if (numBuf) total += Number(numBuf);
+    return total;
+  };
+
+  for (const fac of factions) {
+    const jsonPath = path.join(repoDir, 'cards', `${fac}.json`);
+    if (!fs.existsSync(jsonPath)) continue;
+    const list = JSON.parse(fs.readFileSync(jsonPath, 'utf8'));
+    for (const c of list) {
+      const idLower = String(c.id || '').toLowerCase();
+      const nameSlug = String(c.name || '')
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, '-')
+        .replace(/^-+|-+$/g, '')
+        .slice(0, 60);
+      const imgRel = `renders/cards/${fac}/${idLower}-${nameSlug}.jpg`;
+      const imgFull = path.join(repoDir, imgRel);
+      const pngPath = fs.existsSync(imgFull) ? imgFull : null;
+
+      let baseSlug = slugify(c.name) || idLower;
+      let slug = baseSlug;
+      if (usedSlugs.has(slug)) slug = `${fac}-${baseSlug}`;
+      let counter = 2;
+      while (usedSlugs.has(slug)) slug = `${baseSlug}-${counter++}`;
+      usedSlugs.add(slug);
+
+      const rulesText = String(c.text || '')
+        .split(/\r?\n/)
+        .map((s) => s.trim())
+        .filter(Boolean);
+      const hasStats = c.power !== null && c.power !== undefined && c.health !== null && c.health !== undefined;
+
+      rawCards.push({
+        id: `arabian-nights/${slug}`,
+        slug,
+        cardNumber: rawCards.length + 1,
+        set: 'arabian-nights',
+        setName: 'Arabian Nights',
+        setCode: 'ARN',
+        repoKey: 'arabian-nights',
+        name: c.name,
+        element: fac,
+        category: c.type,
+        subtype: c.subtype || null,
+        type: c.subtype ? `${c.subtype} ${c.type}` : c.type,
+        cost: c.cost || '',
+        costValue: costValueOf(c.cost || ''),
+        combat: hasStats ? `${c.power}/${c.health}` : null,
+        attack: hasStats ? Number(c.power) : null,
+        defense: hasStats ? Number(c.health) : null,
+        rulesText,
+        flavorText: c.flavor || null,
+        prompt: c.art_brief ? [c.art_brief] : [],
+        notes: c.keywords && c.keywords.length ? [`Keywords: ${c.keywords.join(', ')}`] : [],
+        pngPath,
+        pngRel: pngPath ? imgRel : null,
+        yamlRel: `cards/${fac}.json`,
+        rawYaml: JSON.stringify(c, null, 2),
+      });
+    }
+  }
+  return rawCards;
+}
+
 function readDoc(repoKey, relPath) {
   const full = path.join(CACHE_REPOS, repoKey, relPath);
   return fs.existsSync(full) ? fs.readFileSync(full, 'utf8') : '';
@@ -717,7 +834,8 @@ async function main() {
   const camelotCards = scanSet('camelot', 'camelot', 'Camelot', 'CAM');
   const romeCards = scanSet('rome', 'rome', 'Rome', 'ROM');
   const hellasCards = scanSet('hellas', 'hellas', 'Hellas', 'HEL');
-  const allRaw = [...alchemyCards, ...megafaunaCards, ...godsCards, ...camelotCards, ...romeCards, ...hellasCards];
+  const arabianNightsCards = scanArabianNights();
+  const allRaw = [...alchemyCards, ...megafaunaCards, ...godsCards, ...camelotCards, ...arabianNightsCards, ...romeCards, ...hellasCards];
 
   await generateImages(allRaw);
 
@@ -801,10 +919,10 @@ async function main() {
       'arabian-nights',
       'ARN',
       'Arabian Nights',
-      'One Thousand and One Nights',
-      'Genies, sorcerers, sultans, and desert legends drawn from One Thousand and One Nights.',
-      'https://github.com/jrucs',
-      []
+      'Five Factions · 250 Tarot Folios from One Thousand and One Nights',
+      'Genies, sorcerers, sultans, and desert legends drawn from One Thousand and One Nights—five 50-card tarot factions illustrated in the watercolor tradition of Edmund Dulac.',
+      'https://github.com/jrucs/arabian-nights',
+      arabianNightsCards
     ),
     buildSetMeta(
       'rome',
@@ -847,6 +965,7 @@ async function main() {
     camelotRules: readDoc('camelot', 'README.md'),
     romeRules: readDoc('rome', 'README.md'),
     hellasRules: readDoc('hellas', 'README.md'),
+    arabianNightsRules: readDoc('arabian-nights', 'docs/rules.md') || readDoc('arabian-nights', 'README.md'),
     alchemyContrib: readDoc('alchemy-contrib', 'README.md'),
   };
 
@@ -856,7 +975,7 @@ async function main() {
   );
 
   console.log(
-    `Synced ${cards.length} cards (${alchemyCards.length} Alchemy, ${megafaunaCards.length} Megafauna, ${godsCards.length} Gods, ${camelotCards.length} Camelot, ${romeCards.length} Rome, ${hellasCards.length} Hellas) and docs.`
+    `Synced ${cards.length} cards (${alchemyCards.length} Alchemy, ${megafaunaCards.length} Megafauna, ${godsCards.length} Gods, ${camelotCards.length} Camelot, ${arabianNightsCards.length} Arabian Nights, ${romeCards.length} Rome, ${hellasCards.length} Hellas) and docs.`
   );
 }
 

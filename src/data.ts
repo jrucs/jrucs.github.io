@@ -24,6 +24,11 @@ export const ELEMENT_INFO: Record<
   logos: { name: 'Logos', symbol: 'Φ', color: '#c87d4b' },
   thymos: { name: 'Thymos', symbol: 'Λ', color: '#9e2a2b' },
   pathos: { name: 'Pathos', symbol: 'Ψ', color: '#7a3b4e' },
+  court: { name: 'Abbasid Court', symbol: '۞', color: '#1d3b6b' },
+  jinn: { name: 'Smokeless Fire', symbol: '✹', color: '#115c63' },
+  voyagers: { name: 'Voyagers & Merchants', symbol: '⎈', color: '#184b7a' },
+  thieves: { name: 'Bazaar & Forty Thieves', symbol: '⚷', color: '#7c2520' },
+  cursed: { name: 'Maghrebi & Cursed Realms', symbol: '◈', color: '#3c2159' },
   neutral: { name: 'Neutral', symbol: '◇', color: '#6b7280' },
 };
 
