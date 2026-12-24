@@ -1514,13 +1514,55 @@ a.deck-cover-wrap:hover img {
   color: var(--text-secondary);
 }
 
-.sets-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+.sets-marquee {
+  position: relative;
+  overflow: hidden;
+  padding: 6px 0 10px;
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    #000 3%,
+    #000 97%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    #000 3%,
+    #000 97%,
+    transparent 100%
+  );
+}
+
+.sets-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: sets-marquee-scroll 42s linear infinite;
+  will-change: transform;
+}
+
+.sets-marquee:hover .sets-marquee-track,
+.sets-marquee:focus-within .sets-marquee-track {
+  animation-play-state: paused;
+}
+
+.sets-marquee-group {
+  display: flex;
   gap: 20px;
+  padding-right: 20px;
+}
+
+@keyframes sets-marquee-scroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
 }
 
 .set-card {
+  flex: 0 0 360px;
   background: var(--bg-surface);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-md);
@@ -1529,6 +1571,45 @@ a.deck-cover-wrap:hover img {
   display: flex;
   flex-direction: column;
   gap: 14px;
+  color: inherit;
+  text-decoration: none;
+  transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.set-card-link {
+  cursor: pointer;
+}
+
+.set-card-link:hover {
+  text-decoration: none;
+  transform: translateY(-3px);
+  border-color: var(--accent);
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.16);
+}
+
+.set-card-soon {
+  cursor: default;
+}
+
+@media (max-width: 720px) {
+  .set-card {
+    flex: 0 0 300px;
+    padding: 18px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sets-marquee {
+    overflow-x: auto;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+  .sets-marquee-track {
+    animation: none;
+  }
+  .sets-marquee-group[aria-hidden='true'] {
+    display: none;
+  }
 }
 
 .set-card-header {
