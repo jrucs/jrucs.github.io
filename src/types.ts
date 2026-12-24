@@ -18,6 +18,11 @@ export type ElementId =
   | 'violent'
   | 'valorous'
   | 'dolorous'
+  | 'optimates'
+  | 'populares'
+  | 'logos'
+  | 'thymos'
+  | 'pathos'
   | 'neutral';
 
 export interface CardRecord {
@@ -84,5 +89,7 @@ export interface DocsData {
   megafaunaRules: string;
   godsRules: string;
   camelotRules: string;
+  romeRules: string;
+  hellasRules: string;
   alchemyContrib: string;
 }

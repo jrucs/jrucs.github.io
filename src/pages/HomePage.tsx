@@ -408,9 +408,13 @@ export function HomePage() {
             </div>
 
             <div className="deck-card">
-              <div className="deck-cover-wrap deck-cover-placeholder deck-cover-arabian">
-                <span className="deck-cover-symbol">✧</span>
-                <span className="deck-cover-label">Arabian Nights</span>
+              <div className="deck-cover-wrap">
+                <img
+                  src="/decks/arabian-nights.webp?v=1"
+                  alt="JRUCS Arabian Nights deck front"
+                  loading="lazy"
+                  decoding="async"
+                />
               </div>
               <div className="deck-card-body">
                 <p>
@@ -424,14 +428,19 @@ export function HomePage() {
             </div>
 
             <div className="deck-card">
-              <div className="deck-cover-wrap deck-cover-placeholder deck-cover-rome">
-                <span className="deck-cover-symbol">SPQR</span>
-                <span className="deck-cover-label">Rome</span>
+              <div className="deck-cover-wrap">
+                <img
+                  src="/decks/rome.webp?v=1"
+                  alt="JRUCS Rome deck front"
+                  loading="lazy"
+                  decoding="async"
+                />
               </div>
               <div className="deck-card-body">
                 <p>
-                  Command Roman legions, senators, and statesmen in the struggle for
-                  the Eternal City.
+                  It is the 1st century BC. Control the Roman Senate as the
+                  Optimates or Populares—by sword, by public works, or by swaying
+                  the Curia.
                 </p>
                 <span className="btn btn-outline deck-card-cta deck-card-soon">
                   Coming Soon
@@ -440,14 +449,18 @@ export function HomePage() {
             </div>
 
             <div className="deck-card">
-              <div className="deck-cover-wrap deck-cover-placeholder deck-cover-hellas">
-                <span className="deck-cover-symbol">Ω</span>
-                <span className="deck-cover-label">Hellas</span>
+              <div className="deck-cover-wrap">
+                <img
+                  src="/decks/hellas.webp?v=1"
+                  alt="JRUCS Hellas deck front"
+                  loading="lazy"
+                  decoding="async"
+                />
               </div>
               <div className="deck-card-body">
                 <p>
-                  Heroes, monsters, philosophers, and rival poleis across ancient
-                  Greece.
+                  It is Classical Greece. Command Logos, Thymos, or Pathos — the
+                  three parts of Plato&apos;s tripartite soul.
                 </p>
                 <span className="btn btn-outline deck-card-cta deck-card-soon">
                   Coming Soon

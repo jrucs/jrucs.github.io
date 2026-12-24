@@ -19,6 +19,11 @@ export const ELEMENT_INFO: Record<
   violent: { name: 'Violent', symbol: '⚔', color: '#b83227' },
   valorous: { name: 'Valorous', symbol: '✠', color: '#c99700' },
   dolorous: { name: 'Dolorous', symbol: '☾', color: '#5b37c9' },
+  optimates: { name: 'Optimates', symbol: '⚖', color: '#6b2d5c' },
+  populares: { name: 'Populares', symbol: '⚑', color: '#b83227' },
+  logos: { name: 'Logos', symbol: 'Φ', color: '#c87d4b' },
+  thymos: { name: 'Thymos', symbol: 'Λ', color: '#9e2a2b' },
+  pathos: { name: 'Pathos', symbol: 'Ψ', color: '#7a3b4e' },
   neutral: { name: 'Neutral', symbol: '◇', color: '#6b7280' },
 };
 

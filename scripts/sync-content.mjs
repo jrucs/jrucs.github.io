@@ -19,6 +19,8 @@ const REPOS = [
   { key: 'megafauna', url: 'https://github.com/jrucs/megafauna.git' },
   { key: 'gods', url: 'https://github.com/jrucs/gods.git' },
   { key: 'camelot', url: 'https://github.com/jrucs/camelot.git' },
+  { key: 'rome', url: 'https://github.com/jrucs/rome.git' },
+  { key: 'hellas', url: 'https://github.com/jrucs/hellas.git' },
   { key: 'jrucs-rules', url: 'https://github.com/jrucs/jrucs-rules.git' },
   { key: 'alchemy-contrib', url: 'https://github.com/jrucs/alchemy-contrib.git' },
   { key: 'alchemy-packaging', url: 'https://github.com/jrucs/alchemy-packaging.git' },
@@ -30,6 +32,8 @@ const ELEMENT_ORDER = {
   megafauna: ['life', 'neutral'],
   gods: ['mystic', 'peaceful', 'violent', 'neutral'],
   camelot: ['valorous', 'dolorous', 'neutral'],
+  rome: ['optimates', 'populares', 'neutral'],
+  hellas: ['logos', 'thymos', 'pathos', 'neutral'],
 };
 
 const EXCLUDED_CARD_NAMES = new Set([]);
@@ -97,6 +101,36 @@ const ELEMENT_META = {
     name: 'Dolorous',
     symbol: '☾',
     color: '#5b37c9',
+    status: 'coming-soon',
+  },
+  optimates: {
+    name: 'Optimates',
+    symbol: '⚖',
+    color: '#6b2d5c',
+    status: 'coming-soon',
+  },
+  populares: {
+    name: 'Populares',
+    symbol: '⚑',
+    color: '#b83227',
+    status: 'coming-soon',
+  },
+  logos: {
+    name: 'Logos',
+    symbol: 'Φ',
+    color: '#c87d4b',
+    status: 'coming-soon',
+  },
+  thymos: {
+    name: 'Thymos',
+    symbol: 'Λ',
+    color: '#9e2a2b',
+    status: 'coming-soon',
+  },
+  pathos: {
+    name: 'Pathos',
+    symbol: 'Ψ',
+    color: '#7a3b4e',
     status: 'coming-soon',
   },
   neutral: {
@@ -331,7 +365,7 @@ function scanSet(setId, repoKey, setName, setCode) {
     const parts = relPath.split('/');
     if (parts.length < 2) continue;
     const topDir = parts[0].toLowerCase();
-    if (topDir === 'sources' || topDir === 'packaging') continue;
+    if (topDir === 'sources' || topDir === 'packaging' || topDir === 'prototypes' || topDir === 'scripts') continue;
 
     const stem = path.basename(absPath, ext);
     if (stem.startsWith('_')) continue;
@@ -530,7 +564,8 @@ function buildSetMeta(setId, code, name, tagline, description, repoUrl, cards) {
         (setId === 'alchemy' && el === 'earth') ||
         (setId === 'megafauna' && el === 'life') ||
         (setId === 'gods' && (el === 'peaceful' || el === 'violent')) ||
-        (setId === 'camelot' && (el === 'valorous' || el === 'dolorous'))
+        (setId === 'camelot' && (el === 'valorous' || el === 'dolorous')) ||
+        (setId === 'rome' && (el === 'optimates' || el === 'populares'))
     )
     .map((el) => {
       const meta = ELEMENT_META[el] || {
@@ -620,6 +655,48 @@ async function generateDeckCovers() {
         .toFile(out);
     }
   }
+
+  const romeCoverSrc = path.join(CACHE_REPOS, 'rome', 'packaging', 'cover.jpg');
+  if (fs.existsSync(romeCoverSrc)) {
+    for (const out of [
+      path.join(PUBLIC_DECKS_DIR, 'rome.webp'),
+      path.join(ROOT, 'public', 'decks', 'rome.webp'),
+    ]) {
+      const srcStat = fs.statSync(romeCoverSrc);
+      if (
+        FORCE_IMAGES ||
+        !fs.existsSync(out) ||
+        fs.statSync(out).mtimeMs < srcStat.mtimeMs
+      ) {
+        fs.mkdirSync(path.dirname(out), { recursive: true });
+        await sharp(romeCoverSrc)
+          .resize({ width: 420, withoutEnlargement: true })
+          .webp({ quality: 86 })
+          .toFile(out);
+      }
+    }
+  }
+
+  const hellasCoverSrc = path.join(CACHE_REPOS, 'hellas', 'packaging', 'cover.jpg');
+  if (fs.existsSync(hellasCoverSrc)) {
+    for (const out of [
+      path.join(PUBLIC_DECKS_DIR, 'hellas.webp'),
+      path.join(ROOT, 'public', 'decks', 'hellas.webp'),
+    ]) {
+      const srcStat = fs.statSync(hellasCoverSrc);
+      if (
+        FORCE_IMAGES ||
+        !fs.existsSync(out) ||
+        fs.statSync(out).mtimeMs < srcStat.mtimeMs
+      ) {
+        fs.mkdirSync(path.dirname(out), { recursive: true });
+        await sharp(hellasCoverSrc)
+          .resize(480, 738, { fit: 'fill' })
+          .webp({ quality: 88 })
+          .toFile(out);
+      }
+    }
+  }
 }
 
 async function main() {
@@ -638,7 +715,8 @@ async function main() {
   const megafaunaCards = scanSet('megafauna', 'megafauna', 'Megafauna', 'MEG');
   const godsCards = scanSet('gods', 'gods', 'Gods', 'GOD');
   const camelotCards = scanSet('camelot', 'camelot', 'Camelot', 'CAM');
-  const allRaw = [...alchemyCards, ...megafaunaCards, ...godsCards, ...camelotCards];
+  const romeCards = scanSet('rome', 'rome', 'Rome', 'ROM');
+  const allRaw = [...alchemyCards, ...megafaunaCards, ...godsCards, ...camelotCards, ...romeCards];
 
   await generateImages(allRaw);
 
@@ -731,17 +809,17 @@ async function main() {
       'rome',
       'ROM',
       'Rome',
-      'Republic, Legions & Empire',
-      'Command Roman legions, senators, and statesmen in the struggle for the Eternal City.',
-      'https://github.com/jrucs',
-      []
+      'Optimates vs. Populares for the Senate',
+      'It is the 1st century BC. Control the Roman Senate as the Optimates or Populares—by eliminating rivals, building public works, or swaying the Curia.',
+      'https://github.com/jrucs/rome',
+      romeCards
     ),
     buildSetMeta(
       'hellas',
       'HEL',
       'Hellas',
-      'Myths & City-States of Ancient Greece',
-      'Heroes, monsters, philosophers, and rival poleis across ancient Greece.',
+      'Logos, Thymos & Pathos — Plato’s Tripartite Soul',
+      'It is Classical Greece. Command Logos, Thymos, or Pathos — the three parts of Plato’s tripartite soul.',
       'https://github.com/jrucs/hellas',
       []
     ),
@@ -766,6 +844,8 @@ async function main() {
     megafaunaRules: readDoc('megafauna', 'README.md'),
     godsRules: readDoc('gods', 'README.md'),
     camelotRules: readDoc('camelot', 'README.md'),
+    romeRules: readDoc('rome', 'README.md'),
+    hellasRules: readDoc('hellas', 'README.md'),
     alchemyContrib: readDoc('alchemy-contrib', 'README.md'),
   };
 
@@ -775,7 +855,7 @@ async function main() {
   );
 
   console.log(
-    `Synced ${cards.length} cards (${alchemyCards.length} Alchemy, ${megafaunaCards.length} Megafauna, ${godsCards.length} Gods, ${camelotCards.length} Camelot) and docs.`
+    `Synced ${cards.length} cards (${alchemyCards.length} Alchemy, ${megafaunaCards.length} Megafauna, ${godsCards.length} Gods, ${camelotCards.length} Camelot, ${romeCards.length} Rome) and docs.`
   );
 }
 

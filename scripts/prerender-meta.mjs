@@ -191,6 +191,12 @@ async function main() {
     'camelot-seat-of-kings',
     'mordred-the-usurper',
   ]);
+  const romePicks = findCardThumb('rome', [
+    'marcus-tullius-cicero',
+    'gaius-julius-caesar',
+    'aqua-appia',
+    'crossing-the-rubicon',
+  ]);
   const homePicks = [
     alchemyPicks[0],
     megafaunaPicks[0],
@@ -203,6 +209,7 @@ async function main() {
   await createOgBanner(path.join(OG_DIR, 'megafauna.jpg'), megafaunaPicks, ['#233328', '#131b16', '#0a0e0c']);
   await createOgBanner(path.join(OG_DIR, 'gods.jpg'), godsPicks, ['#311f3d', '#191022', '#0d0912'], nebulaBg);
   await createOgBanner(path.join(OG_DIR, 'camelot.jpg'), camelotPicks, ['#332714', '#1b150b', '#0d0a06']);
+  await createOgBanner(path.join(OG_DIR, 'rome.jpg'), romePicks, ['#4a1b1b', '#261010', '#120808']);
 
   const template = fs.readFileSync(path.join(DIST, 'index.html'), 'utf8');
 
