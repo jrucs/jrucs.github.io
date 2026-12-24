@@ -86,7 +86,7 @@ export function Footer() {
               </li>
               <li>
                 <a
-                  href="https://www.pinterest.com/jrucs/"
+                  href="https://www.pinterest.com/jrucsgame/"
                   target="_blank"
                   rel="noreferrer"
                 >
