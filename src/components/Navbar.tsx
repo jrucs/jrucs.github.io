@@ -5,6 +5,7 @@ import {
   Layers,
   BookOpen,
   Hammer,
+  Rss,
   Shuffle,
   Sun,
   Moon,
@@ -116,6 +117,15 @@ export function Navbar({ theme, onToggleTheme }: NavbarProps) {
           >
             <Hammer size={15} />
             <span>Create</span>
+          </NavLink>
+          <NavLink
+            to="/feed"
+            className={({ isActive }) =>
+              `nav-link ${isActive || location.pathname.startsWith('/feed/') ? 'active' : ''}`
+            }
+          >
+            <Rss size={15} />
+            <span>Feed</span>
           </NavLink>
           <button
             type="button"

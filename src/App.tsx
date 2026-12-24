@@ -7,6 +7,8 @@ import { SetGalleryPage } from './pages/SetGalleryPage';
 import { CardDetailPage } from './pages/CardDetailPage';
 import { RulesPage } from './pages/RulesPage';
 import { ContributePage } from './pages/ContributePage';
+import { FeedPage } from './pages/FeedPage';
+import { FeedPostPage } from './pages/FeedPostPage';
 
 function ScrollToTop() {
   const { pathname } = useLocation();
@@ -43,6 +45,8 @@ export function App() {
             <Route path="/card/:setId/:slug" element={<CardDetailPage />} />
             <Route path="/rules" element={<RulesPage />} />
             <Route path="/contribute" element={<ContributePage />} />
+            <Route path="/feed" element={<FeedPage />} />
+            <Route path="/feed/:slug" element={<FeedPostPage />} />
             <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>
         </main>

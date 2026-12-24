@@ -14,6 +14,9 @@ export function Footer() {
               <li>
                 <Link to="/contribute">Create Cards</Link>
               </li>
+              <li>
+                <Link to="/feed">Feed</Link>
+              </li>
             </ul>
           </div>
 

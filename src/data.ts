@@ -1,9 +1,24 @@
 import rawCatalog from './generated/catalog.json';
 import rawDocs from './generated/docs.json';
-import type { CardRecord, CatalogData, DocsData, ElementId, SetId, SetMetadata } from './types';
+import rawFeed from './generated/feed.json';
+import type {
+  CardRecord,
+  CatalogData,
+  DocsData,
+  ElementId,
+  FeedData,
+  FeedPost,
+  SetId,
+  SetMetadata,
+} from './types';
 
 export const catalog = rawCatalog as CatalogData;
 export const docs = rawDocs as DocsData;
+export const feed = rawFeed as FeedData;
+
+export function getFeedPost(slug: string): FeedPost | undefined {
+  return feed.posts.find((p) => p.slug === slug);
+}
 
 export const ELEMENT_INFO: Record<
   ElementId,

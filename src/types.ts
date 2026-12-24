@@ -99,3 +99,21 @@ export interface DocsData {
   arabianNightsRules: string;
   alchemyContrib: string;
 }
+
+export interface FeedPost {
+  slug: string;
+  folderName: string;
+  title: string;
+  date: string;
+  bodyMarkdown: string;
+  excerpt: string;
+  images: string[];
+  githubUrl: string;
+}
+
+export interface FeedData {
+  generatedAt: string;
+  repoUrl: string;
+  wowUrl: string;
+  posts: FeedPost[];
+}

@@ -11,6 +11,10 @@ const SITE_URL = 'https://jrucs.com';
 const catalog = JSON.parse(
   fs.readFileSync(path.join(ROOT, 'src', 'generated', 'catalog.json'), 'utf8')
 );
+const feedPath = path.join(ROOT, 'src', 'generated', 'feed.json');
+const feedData = fs.existsSync(feedPath)
+  ? JSON.parse(fs.readFileSync(feedPath, 'utf8'))
+  : { posts: [] };
 
 function escapeHtml(str) {
   return String(str ?? '')
@@ -260,6 +264,19 @@ async function main() {
     })
   );
 
+  writeRouteHtml(
+    '/feed',
+    injectMeta(template, {
+      title: 'JRUCS Feed & Devlog',
+      description:
+        'Follow JRUCS development updates, playtesting notes, card previews, and print runs — powered by an open GitHub feed.',
+      url: `${SITE_URL}/feed`,
+      image: `${SITE_URL}/og/home.jpg`,
+      imageWidth: 1200,
+      imageHeight: 630,
+    })
+  );
+
   // 3. Write static HTML for each set gallery (/sets/alchemy, /sets/megafauna, /sets/gods, /sets/camelot)
   for (const set of catalog.sets) {
     const ogFile = path.join(OG_DIR, `${set.id}.jpg`);
@@ -309,8 +326,28 @@ async function main() {
     cardPages++;
   }
 
+  // 5. Write static HTML for every feed post (/feed/:slug)
+  let feedPages = 0;
+  for (const post of feedData.posts || []) {
+    const description = (post.excerpt || `${post.title} — JRUCS Feed`).slice(0, 240);
+    const image =
+      post.images && post.images.length > 0
+        ? `${SITE_URL}${post.images[0]}`
+        : `${SITE_URL}/og/home.jpg`;
+    writeRouteHtml(
+      `/feed/${post.slug}`,
+      injectMeta(template, {
+        title: `${post.title} — JRUCS Feed`,
+        description,
+        url: `${SITE_URL}/feed/${post.slug}`,
+        image,
+      })
+    );
+    feedPages++;
+  }
+
   console.log(
-    `Prerendered OG metadata for ${3 + catalog.sets.length} main/set routes and ${cardPages} card pages.`
+    `Prerendered OG metadata for ${4 + catalog.sets.length} main/set routes, ${cardPages} card pages, and ${feedPages} feed posts.`
   );
 }
 

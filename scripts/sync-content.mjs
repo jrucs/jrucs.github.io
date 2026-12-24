@@ -8,6 +8,7 @@ const ROOT = path.resolve(import.meta.dirname, '..');
 const CACHE_REPOS = path.join(ROOT, '.cache', 'repos');
 const PUBLIC_CARDS_DIR = path.join(ROOT, 'public', 'generated', 'cards');
 const PUBLIC_DECKS_DIR = path.join(ROOT, 'public', 'generated', 'decks');
+const PUBLIC_FEED_DIR = path.join(ROOT, 'public', 'generated', 'feed');
 const SRC_GENERATED_DIR = path.join(ROOT, 'src', 'generated');
 
 const args = new Set(process.argv.slice(2));
@@ -26,6 +27,7 @@ const REPOS = [
   { key: 'alchemy-contrib', url: 'https://github.com/jrucs/alchemy-contrib.git' },
   { key: 'alchemy-packaging', url: 'https://github.com/jrucs/alchemy-packaging.git' },
   { key: 'dot-github', url: 'https://github.com/jrucs/.github.git' },
+  { key: 'jrucs-feed', url: 'https://github.com/jrucs/jrucs-feed.git' },
 ];
 
 const ELEMENT_ORDER = {
@@ -974,9 +976,165 @@ async function main() {
     JSON.stringify(docs, null, 2)
   );
 
-  console.log(
-    `Synced ${cards.length} cards (${alchemyCards.length} Alchemy, ${megafaunaCards.length} Megafauna, ${godsCards.length} Gods, ${camelotCards.length} Camelot, ${arabianNightsCards.length} Arabian Nights, ${romeCards.length} Rome, ${hellasCards.length} Hellas) and docs.`
+  // Sync jrucs-feed posts (WOW format: posts/<folder>/README.md + local images)
+  const feedPosts = await syncFeedPosts();
+  const feedData = {
+    generatedAt: new Date().toISOString(),
+    repoUrl: 'https://github.com/jrucs/jrucs-feed',
+    wowUrl: 'https://wideopenweb.github.io/feed/index.html?owner=jrucs&repo=jrucs-feed',
+    posts: feedPosts,
+  };
+  fs.writeFileSync(
+    path.join(SRC_GENERATED_DIR, 'feed.json'),
+    JSON.stringify(feedData, null, 2)
   );
+
+  console.log(
+    `Synced ${cards.length} cards (${alchemyCards.length} Alchemy, ${megafaunaCards.length} Megafauna, ${godsCards.length} Gods, ${camelotCards.length} Camelot, ${arabianNightsCards.length} Arabian Nights, ${romeCards.length} Rome, ${hellasCards.length} Hellas), ${feedPosts.length} feed posts, and docs.`
+  );
+}
+
+async function syncFeedPosts() {
+  const repoDir = path.join(CACHE_REPOS, 'jrucs-feed');
+  const postsRoot = path.join(repoDir, 'posts');
+  if (!fs.existsSync(postsRoot)) return [];
+
+  fs.mkdirSync(PUBLIC_FEED_DIR, { recursive: true });
+  const entries = fs.readdirSync(postsRoot, { withFileTypes: true }).filter((d) => d.isDirectory());
+  const usedSlugs = new Set();
+  const results = [];
+
+  for (const dir of entries) {
+    const folderName = dir.name;
+    const postDir = path.join(postsRoot, folderName);
+    const dirFiles = fs.readdirSync(postDir);
+    const readmeName = dirFiles.find((f) => /^readme(\.(md|markdown))?$/i.test(f));
+    if (!readmeName) continue;
+
+    const rawMd = fs.readFileSync(path.join(postDir, readmeName), 'utf8');
+
+    // Parse date from <!-- date: ISO -->, fallback to YYMMDD prefix, fallback to git log
+    let dateIso = null;
+    const dateComment = rawMd.match(/<!--\s*date:\s*([^\s>]+)\s*-->/i);
+    if (dateComment) {
+      dateIso = dateComment[1];
+    } else {
+      const prefix = folderName.match(/^(\d{2})(\d{2})(\d{2})\b/);
+      if (prefix) {
+        dateIso = `20${prefix[1]}-${prefix[2]}-${prefix[3]}T12:00:00Z`;
+      } else {
+        try {
+          dateIso = execFileSync(
+            'git',
+            ['log', '-1', '--format=%cI', '--', path.join('posts', folderName)],
+            { cwd: repoDir, encoding: 'utf8' }
+          ).trim();
+        } catch {
+          dateIso = new Date().toISOString();
+        }
+      }
+    }
+
+    // Strip date comment
+    let md = rawMd.replace(/<!--\s*date:[\s\S]*?-->\s*/i, '').trim();
+
+    // Extract title from leading # Heading or folder name
+    let title = folderName.replace(/^\d{6}\s*-\s*/, '').trim();
+    const h1Match = md.match(/^#\s+(.+?)\s*(?:\r?\n|$)/);
+    if (h1Match) {
+      title = h1Match[1].trim();
+      md = md.slice(h1Match[0].length).trim();
+    }
+
+    // Build URL-safe unique slug
+    let baseSlug = folderName
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, '-')
+      .replace(/^-+|-+$/g, '');
+    if (!baseSlug) baseSlug = 'post';
+    let slug = baseSlug;
+    let n = 2;
+    while (usedSlugs.has(slug)) {
+      slug = `${baseSlug}-${n++}`;
+    }
+    usedSlugs.add(slug);
+
+    // Process local images in the post folder into optimized WebP files
+    const outPostDir = path.join(PUBLIC_FEED_DIR, slug);
+    const imgFiles = dirFiles
+      .filter((f) => /\.(png|jpe?g|webp|gif)$/i.test(f))
+      .sort((a, b) => a.localeCompare(b, undefined, { numeric: true }));
+
+    const imageMap = new Map();
+    const imageUrls = [];
+
+    if (imgFiles.length > 0) {
+      fs.mkdirSync(outPostDir, { recursive: true });
+      for (const imgFile of imgFiles) {
+        const srcImg = path.join(postDir, imgFile);
+        const outName = `${path.parse(imgFile).name}.webp`;
+        const destImg = path.join(outPostDir, outName);
+        if (FORCE_IMAGES || !fs.existsSync(destImg)) {
+          try {
+            await sharp(srcImg)
+              .rotate()
+              .resize({ width: 1400, withoutEnlargement: true })
+              .webp({ quality: 84 })
+              .toFile(destImg);
+          } catch {
+            fs.copyFileSync(srcImg, path.join(outPostDir, imgFile));
+            const fallbackUrl = `/generated/feed/${slug}/${encodeURIComponent(imgFile)}`;
+            imageMap.set(imgFile, fallbackUrl);
+            imageUrls.push(fallbackUrl);
+            continue;
+          }
+        }
+        const webUrl = `/generated/feed/${slug}/${encodeURIComponent(outName)}`;
+        imageMap.set(imgFile, webUrl);
+        imageUrls.push(webUrl);
+      }
+    }
+
+    // Rewrite relative image links in markdown and strip standalone image lines (we render gallery separately)
+    const bodyLines = [];
+    for (const line of md.split(/\r?\n/)) {
+      const standaloneImg = line.trim().match(/^!\[[^\]]*\]\(([^)]+)\)$/);
+      if (standaloneImg) {
+        const ref = decodeURIComponent(standaloneImg[1].trim()).replace(/^\.\//, '');
+        if (imageMap.has(ref)) continue; // rendered cleanly in the post's media grid
+      }
+      bodyLines.push(
+        line.replace(/!\[([^\]]*)\]\((?!https?:\/\/|\/)([^)]+)\)/g, (m, alt, ref) => {
+          const clean = decodeURIComponent(ref.trim()).replace(/^\.\//, '');
+          const mapped = imageMap.get(clean);
+          return mapped ? `![${alt}](${mapped})` : m;
+        })
+      );
+    }
+    const bodyMarkdown = bodyLines.join('\n').trim();
+
+    // Plain-text excerpt for previews & OG meta
+    const excerpt = bodyMarkdown
+      .replace(/\[([^\]]+)\]\([^)]+\)/g, '$1')
+      .replace(/[*_`>#]/g, '')
+      .replace(/\s+/g, ' ')
+      .trim()
+      .slice(0, 220);
+
+    results.push({
+      slug,
+      folderName,
+      title,
+      date: dateIso,
+      bodyMarkdown,
+      excerpt,
+      images: imageUrls,
+      githubUrl: `https://github.com/jrucs/jrucs-feed/tree/main/posts/${encodeGithubPath(folderName)}`,
+    });
+  }
+
+  results.sort((a, b) => b.date.localeCompare(a.date));
+  return results;
 }
 
 main().catch((err) => {
