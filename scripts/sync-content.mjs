@@ -83,13 +83,13 @@ const ELEMENT_META = {
     name: 'Grace',
     symbol: '☀',
     color: '#2a9d8f',
-    status: 'coming-soon',
+    status: 'available',
   },
   wrath: {
     name: 'Wrath',
     symbol: '⚔',
     color: '#b83227',
-    status: 'coming-soon',
+    status: 'available',
   },
   valorous: {
     name: 'Valorous',
