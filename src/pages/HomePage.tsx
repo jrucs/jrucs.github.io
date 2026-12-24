@@ -38,15 +38,9 @@ const PRINTED_DECKS: {
   alt: string;
   image: string;
   description: string;
-  amazonUrl?: string;
-  amazonTitle?: string;
+  amazonUrl: string;
+  amazonTitle: string;
 }[] = [
-  {
-    id: 'alchemy-air',
-    alt: 'Alchemy Air deck front',
-    image: '/generated/decks/alchemy-air.webp',
-    description: 'Technology, time manipulation, card draw, and copy/steal tactics.',
-  },
   {
     id: 'alchemy-fire',
     alt: 'Alchemy Fire deck front',
@@ -62,55 +56,6 @@ const PRINTED_DECKS: {
     description: 'Defense, counterspells, damage prevention, and unstoppable cetaceans.',
     amazonUrl: 'https://www.amazon.com/dp/B0H9VN7R6S',
     amazonTitle: 'View Alchemy Water on Amazon',
-  },
-  {
-    id: 'alchemy-earth',
-    alt: 'Alchemy Earth deck front',
-    image: '/decks/alchemy-earth.webp',
-    description:
-      'Nature, resources, regrowth, and creatures that keep coming back from the dead.',
-  },
-  {
-    id: 'megafauna',
-    alt: 'JRUCS Megafauna deck front',
-    image: '/decks/megafauna.webp?v=5',
-    description:
-      "You are a park ranger, bent on introducing extinct megafauna into the National Parks. You're not alone. A competing ranger has their own vision.",
-  },
-  {
-    id: 'gods',
-    alt: 'JRUCS Gods deck front',
-    image: '/decks/gods.webp?v=2',
-    description:
-      'The more disciples a god has, the more powerful they are. Create a religion that subsumes all others.',
-  },
-  {
-    id: 'camelot',
-    alt: 'JRUCS Camelot deck front',
-    image: '/decks/camelot.webp?v=2',
-    description:
-      'It is the 6th century. Claim the throne as the valorous Arthur or dolorous Mordred.',
-  },
-  {
-    id: 'arabian-nights',
-    alt: 'JRUCS Arabian Nights deck front',
-    image: '/decks/arabian-nights.webp?v=1',
-    description:
-      'Genies, sorcerers, sultans, and desert legends drawn from One Thousand and One Nights.',
-  },
-  {
-    id: 'rome',
-    alt: 'JRUCS Rome deck front',
-    image: '/decks/rome.webp?v=2',
-    description:
-      'It is the 1st century BC. Control the Roman Senate as the Optimates or Populares—by sword, by public works, or by swaying the Curia.',
-  },
-  {
-    id: 'hellas',
-    alt: 'JRUCS Hellas deck front',
-    image: '/decks/hellas.webp?v=1',
-    description:
-      "It is Classical Greece. Command Logos, Thymos, or Pathos — the three parts of Plato's tripartite soul.",
   },
 ];
 
@@ -266,32 +211,39 @@ export function HomePage() {
                   {catalog.sets.map((set) => {
                     const coverSrc = SET_COVER_IMAGES[set.id];
                     if (!coverSrc) return null;
-                    const img = (
-                      <img
-                        src={coverSrc}
-                        alt={`JRUCS ${set.name}`}
-                        loading="eager"
-                        decoding="async"
-                      />
+                    const cardInner = (
+                      <>
+                        <div className="deck-cover-wrap">
+                          <img
+                            src={coverSrc}
+                            alt={`JRUCS ${set.name}`}
+                            loading="eager"
+                            decoding="async"
+                          />
+                        </div>
+                        <div className="deck-card-body">
+                          <p>{set.description}</p>
+                        </div>
+                      </>
                     );
 
                     return set.cardCount > 0 ? (
                       <Link
                         key={`${pass}-${set.id}`}
                         to={`/sets/${set.id}`}
-                        className="set-cover-tile set-cover-tile-link"
+                        className="deck-card set-scroll-card set-scroll-card-link"
                         aria-label={`Browse ${set.name} card gallery`}
                         tabIndex={pass === 1 ? -1 : undefined}
                       >
-                        {img}
+                        {cardInner}
                       </Link>
                     ) : (
                       <div
                         key={`${pass}-${set.id}`}
-                        className="set-cover-tile set-cover-tile-soon"
+                        className="deck-card set-scroll-card set-scroll-card-soon"
                         aria-label={`${set.name} (Coming Soon)`}
                       >
-                        {img}
+                        {cardInner}
                       </div>
                     );
                   })}
@@ -344,65 +296,36 @@ export function HomePage() {
               </p>
             </div>
           </div>
-          <div className="decks-marquee">
-            <div className="decks-marquee-track">
-              {[0, 1].map((pass) => (
-                <div
-                  key={pass}
-                  className="decks-marquee-group"
-                  aria-hidden={pass === 1 ? 'true' : undefined}
+          <div className="decks-grid">
+            {PRINTED_DECKS.map((deck) => (
+              <div key={deck.id} className="deck-card">
+                <a
+                  href={deck.amazonUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="deck-cover-wrap"
+                  title={deck.amazonTitle}
                 >
-                  {PRINTED_DECKS.map((deck) => (
-                    <div key={`${pass}-${deck.id}`} className="deck-card">
-                      {deck.amazonUrl ? (
-                        <a
-                          href={deck.amazonUrl}
-                          target="_blank"
-                          rel="noreferrer"
-                          className="deck-cover-wrap"
-                          title={deck.amazonTitle}
-                          tabIndex={pass === 1 ? -1 : undefined}
-                        >
-                          <img
-                            src={deck.image}
-                            alt={deck.alt}
-                            loading="eager"
-                            decoding="async"
-                          />
-                        </a>
-                      ) : (
-                        <div className="deck-cover-wrap">
-                          <img
-                            src={deck.image}
-                            alt={deck.alt}
-                            loading="eager"
-                            decoding="async"
-                          />
-                        </div>
-                      )}
-                      <div className="deck-card-body">
-                        <p>{deck.description}</p>
-                        {deck.amazonUrl ? (
-                          <a
-                            href={deck.amazonUrl}
-                            target="_blank"
-                            rel="noreferrer"
-                            className="btn btn-outline deck-card-cta"
-                            tabIndex={pass === 1 ? -1 : undefined}
-                          >
-                            <ShoppingBag size={14} /> View on Amazon
-                          </a>
-                        ) : (
-                          <span className="btn btn-outline deck-card-cta deck-card-soon">
-                            Coming Soon
-                          </span>
-                        )}
-                      </div>
-                    </div>
-                  ))}
+                  <img
+                    src={deck.image}
+                    alt={deck.alt}
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </a>
+                <div className="deck-card-body">
+                  <p>{deck.description}</p>
+                  <a
+                    href={deck.amazonUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="btn btn-outline deck-card-cta"
+                  >
+                    <ShoppingBag size={14} /> View on Amazon
+                  </a>
                 </div>
-              ))}
-            </div>
+              </div>
+            ))}
           </div>
         </div>
       </section>
