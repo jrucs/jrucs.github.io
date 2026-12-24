@@ -39,7 +39,9 @@ export function Navbar({ theme, onToggleTheme }: NavbarProps) {
           ? '/sets/camelot'
           : location.pathname.startsWith('/sets/rome')
             ? '/sets/rome'
-            : '/sets/alchemy';
+            : location.pathname.startsWith('/sets/hellas')
+              ? '/sets/hellas'
+              : '/sets/alchemy';
     if (trimmed) {
       navigate(`${targetSet}?q=${encodeURIComponent(trimmed)}`);
     } else {

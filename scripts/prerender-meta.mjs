@@ -197,6 +197,12 @@ async function main() {
     'aqua-appia',
     'crossing-the-rubicon',
   ]);
+  const hellasPicks = findCardThumb('hellas', [
+    'socrates-of-athens',
+    'leonidas-at-the-hot-gates',
+    'pythia-of-delphi',
+    'the-parthenon',
+  ]);
   const homePicks = [
     alchemyPicks[0],
     megafaunaPicks[0],
@@ -210,6 +216,7 @@ async function main() {
   await createOgBanner(path.join(OG_DIR, 'gods.jpg'), godsPicks, ['#311f3d', '#191022', '#0d0912'], nebulaBg);
   await createOgBanner(path.join(OG_DIR, 'camelot.jpg'), camelotPicks, ['#332714', '#1b150b', '#0d0a06']);
   await createOgBanner(path.join(OG_DIR, 'rome.jpg'), romePicks, ['#4a1b1b', '#261010', '#120808']);
+  await createOgBanner(path.join(OG_DIR, 'hellas.jpg'), hellasPicks, ['#3a1d14', '#1d0e0a', '#0c0605']);
 
   const template = fs.readFileSync(path.join(DIST, 'index.html'), 'utf8');
 

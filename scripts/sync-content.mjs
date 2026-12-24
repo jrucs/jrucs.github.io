@@ -81,7 +81,7 @@ const ELEMENT_META = {
   },
   grace: {
     name: 'Grace',
-    symbol: '☀',
+    symbol: '⚜',
     color: '#2a9d8f',
     status: 'available',
   },
@@ -716,7 +716,8 @@ async function main() {
   const godsCards = scanSet('gods', 'gods', 'Gods', 'GOD');
   const camelotCards = scanSet('camelot', 'camelot', 'Camelot', 'CAM');
   const romeCards = scanSet('rome', 'rome', 'Rome', 'ROM');
-  const allRaw = [...alchemyCards, ...megafaunaCards, ...godsCards, ...camelotCards, ...romeCards];
+  const hellasCards = scanSet('hellas', 'hellas', 'Hellas', 'HEL');
+  const allRaw = [...alchemyCards, ...megafaunaCards, ...godsCards, ...camelotCards, ...romeCards, ...hellasCards];
 
   await generateImages(allRaw);
 
@@ -821,7 +822,7 @@ async function main() {
       'Logos, Thymos & Pathos — Plato’s Tripartite Soul',
       'It is Classical Greece. Command Logos, Thymos, or Pathos — the three parts of Plato’s tripartite soul.',
       'https://github.com/jrucs/hellas',
-      []
+      hellasCards
     ),
   ];
 
@@ -855,7 +856,7 @@ async function main() {
   );
 
   console.log(
-    `Synced ${cards.length} cards (${alchemyCards.length} Alchemy, ${megafaunaCards.length} Megafauna, ${godsCards.length} Gods, ${camelotCards.length} Camelot, ${romeCards.length} Rome) and docs.`
+    `Synced ${cards.length} cards (${alchemyCards.length} Alchemy, ${megafaunaCards.length} Megafauna, ${godsCards.length} Gods, ${camelotCards.length} Camelot, ${romeCards.length} Rome, ${hellasCards.length} Hellas) and docs.`
   );
 }
 
