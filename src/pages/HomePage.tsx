@@ -370,7 +370,7 @@ export function HomePage() {
             <div className="deck-card">
               <div className="deck-cover-wrap">
                 <img
-                  src="/decks/gods.webp"
+                  src="/decks/gods.webp?v=2"
                   alt="JRUCS Gods deck front"
                   loading="lazy"
                   decoding="async"
