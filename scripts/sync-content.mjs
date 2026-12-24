@@ -24,7 +24,7 @@ const REPOS = [
   { key: 'hellas', url: 'https://github.com/jrucs/hellas.git' },
   { key: 'arabian-nights', url: 'https://github.com/jrucs/arabian-nights.git' },
   { key: 'jrucs-rules', url: 'https://github.com/jrucs/jrucs-rules.git' },
-  { key: 'alchemy-contrib', url: 'https://github.com/jrucs/alchemy-contrib.git' },
+  { key: 'jrucs-contrib', url: 'https://github.com/jrucs/jrucs-contrib.git' },
   { key: 'alchemy-packaging', url: 'https://github.com/jrucs/alchemy-packaging.git' },
   { key: 'dot-github', url: 'https://github.com/jrucs/.github.git' },
   { key: 'jrucs-feed', url: 'https://github.com/jrucs/jrucs-feed.git' },
@@ -968,7 +968,7 @@ async function main() {
     romeRules: readDoc('rome', 'README.md'),
     hellasRules: readDoc('hellas', 'README.md'),
     arabianNightsRules: readDoc('arabian-nights', 'docs/rules.md') || readDoc('arabian-nights', 'README.md'),
-    alchemyContrib: readDoc('alchemy-contrib', 'README.md'),
+    jrucsContrib: readDoc('jrucs-contrib', 'README.md'),
   };
 
   fs.writeFileSync(

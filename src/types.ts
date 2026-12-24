@@ -97,7 +97,7 @@ export interface DocsData {
   romeRules: string;
   hellasRules: string;
   arabianNightsRules: string;
-  alchemyContrib: string;
+  jrucsContrib: string;
 }
 
 export interface FeedPost {

@@ -5,9 +5,9 @@ import { docs } from '../data';
 
 export function ContributePage() {
   const html = useMemo(() => {
-    const fixedMd = (docs.alchemyContrib || '').replace(
+    const fixedMd = (docs.jrucsContrib || '').replace(
       /\]\((?!https?:\/\/|#|\/)([^)]+)\)/g,
-      '](https://github.com/jrucs/alchemy-contrib/tree/main/$1)'
+      '](https://github.com/jrucs/jrucs-contrib/tree/main/$1)'
     );
     return marked.parse(fixedMd, { async: false }) as string;
   }, []);
@@ -27,13 +27,13 @@ export function ContributePage() {
             </div>
           </div>
           <a
-            href="https://github.com/jrucs/alchemy-contrib"
+            href="https://github.com/jrucs/jrucs-contrib"
             target="_blank"
             rel="noreferrer"
             className="btn btn-ghost"
             style={{ fontSize: '0.84rem', padding: '7px 12px' }}
           >
-            alchemy-contrib <ExternalLink size={14} />
+            jrucs-contrib <ExternalLink size={14} />
           </a>
         </div>
       </section>
@@ -84,11 +84,11 @@ export function ContributePage() {
           <ul>
             <li>
               <a
-                href="https://github.com/jrucs/alchemy-contrib"
+                href="https://github.com/jrucs/jrucs-contrib"
                 target="_blank"
                 rel="noreferrer"
               >
-                jrucs/alchemy-contrib
+                jrucs/jrucs-contrib
               </a>{' '}
               — Example YAML, Photoshop, and Illustrator card templates.
             </li>
