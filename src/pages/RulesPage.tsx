@@ -25,10 +25,10 @@ const DOC_TABS: { id: DocTab; label: string; repoUrl: string; markdown: string }
     markdown: docs.camelotRules,
   },
   {
-    id: 'rome',
-    label: 'Rome',
-    repoUrl: 'https://github.com/jrucs/rome',
-    markdown: docs.romeRules,
+    id: 'gods',
+    label: 'Gods',
+    repoUrl: 'https://github.com/jrucs/gods',
+    markdown: docs.godsRules,
   },
   {
     id: 'hellas',
@@ -37,16 +37,16 @@ const DOC_TABS: { id: DocTab; label: string; repoUrl: string; markdown: string }
     markdown: docs.hellasRules,
   },
   {
-    id: 'gods',
-    label: 'Gods',
-    repoUrl: 'https://github.com/jrucs/gods',
-    markdown: docs.godsRules,
-  },
-  {
     id: 'megafauna',
     label: 'Megafauna',
     repoUrl: 'https://github.com/jrucs/megafauna',
     markdown: docs.megafaunaRules,
+  },
+  {
+    id: 'rome',
+    label: 'Rome',
+    repoUrl: 'https://github.com/jrucs/rome',
+    markdown: docs.romeRules,
   },
 ];
 
