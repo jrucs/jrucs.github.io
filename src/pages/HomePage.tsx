@@ -23,6 +23,16 @@ const INSIDE_ALCHEMY_SLUGS = [
   'ghost-dance',
 ];
 
+const SET_COVER_IMAGES: Record<string, string> = {
+  alchemy: '/generated/decks/alchemy-fire.webp',
+  megafauna: '/decks/megafauna.webp?v=5',
+  gods: '/decks/gods.webp?v=2',
+  camelot: '/decks/camelot.webp?v=2',
+  'arabian-nights': '/decks/arabian-nights.webp?v=1',
+  rome: '/decks/rome.webp?v=2',
+  hellas: '/decks/hellas.webp?v=1',
+};
+
 const CARD_VIDEO_LOOPS: Record<string, string> = {
   'steampunk-paladin': '/loops/steampunk-paladin.mp4?v=2',
   'marcus-aurelius-technicus-maximus': '/loops/marcus-aurelius-technicus-maximus.mp4',
@@ -173,52 +183,34 @@ export function HomePage() {
                   aria-hidden={pass === 1 ? 'true' : undefined}
                 >
                   {catalog.sets.map((set) => {
-                    const inner = (
-                      <>
-                        <div className="set-card-header">
-                          <div>
-                            <h3 className="set-card-title">{set.name}</h3>
-                            <div style={{ fontSize: '0.82rem', color: 'var(--text-muted)' }}>
-                              {set.tagline}
-                            </div>
-                          </div>
-                          {set.cardCount > 0 ? (
-                            <span
-                              className="btn btn-primary"
-                              style={{ padding: '7px 12px', fontSize: '0.82rem', flexShrink: 0 }}
-                            >
-                              <Layers size={14} /> Gallery
-                            </span>
-                          ) : (
-                            <span
-                              className="btn btn-outline"
-                              style={{
-                                padding: '7px 12px',
-                                fontSize: '0.82rem',
-                                opacity: 0.65,
-                                flexShrink: 0,
-                              }}
-                            >
-                              Coming Soon
-                            </span>
-                          )}
-                        </div>
-                        <p className="set-card-desc">{set.description}</p>
-                      </>
+                    const coverSrc = SET_COVER_IMAGES[set.id];
+                    if (!coverSrc) return null;
+                    const img = (
+                      <img
+                        src={coverSrc}
+                        alt={`JRUCS ${set.name}`}
+                        loading="eager"
+                        decoding="async"
+                      />
                     );
 
                     return set.cardCount > 0 ? (
                       <Link
                         key={`${pass}-${set.id}`}
                         to={`/sets/${set.id}`}
-                        className="set-card set-card-link"
+                        className="set-cover-tile set-cover-tile-link"
+                        aria-label={`Browse ${set.name} card gallery`}
                         tabIndex={pass === 1 ? -1 : undefined}
                       >
-                        {inner}
+                        {img}
                       </Link>
                     ) : (
-                      <div key={`${pass}-${set.id}`} className="set-card set-card-soon">
-                        {inner}
+                      <div
+                        key={`${pass}-${set.id}`}
+                        className="set-cover-tile set-cover-tile-soon"
+                        aria-label={`${set.name} (Coming Soon)`}
+                      >
+                        {img}
                       </div>
                     );
                   })}
