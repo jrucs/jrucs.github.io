@@ -47,7 +47,7 @@ const PRINTED_DECKS: {
     image: '/generated/decks/alchemy-air.webp',
     description: 'Technology, time manipulation, card draw, and copy/steal tactics.',
     amazonUrl: 'https://www.amazon.com/dp/B0H9TLC6RP',
-    amazonTitle: 'View Alchemy Air on Amazon',
+    amazonTitle: 'Buy Alchemy Air on Amazon',
   },
   {
     id: 'alchemy-fire',
@@ -55,7 +55,7 @@ const PRINTED_DECKS: {
     image: '/generated/decks/alchemy-fire.webp',
     description: 'Entropy, dragons, direct damage, discard, and board destruction.',
     amazonUrl: 'https://www.amazon.com/dp/B0H9VDF7QD',
-    amazonTitle: 'View Alchemy Fire on Amazon',
+    amazonTitle: 'Buy Alchemy Fire on Amazon',
   },
   {
     id: 'alchemy-water',
@@ -63,7 +63,7 @@ const PRINTED_DECKS: {
     image: '/generated/decks/alchemy-water.webp',
     description: 'Defense, counterspells, damage prevention, and unstoppable cetaceans.',
     amazonUrl: 'https://www.amazon.com/dp/B0H9VN7R6S',
-    amazonTitle: 'View Alchemy Water on Amazon',
+    amazonTitle: 'Buy Alchemy Water on Amazon',
   },
 ];
 
@@ -329,7 +329,7 @@ export function HomePage() {
                     rel="noreferrer"
                     className="btn btn-outline deck-card-cta"
                   >
-                    <ShoppingBag size={14} /> View on Amazon
+                    <ShoppingBag size={14} /> Buy on Amazon
                   </a>
                 </div>
               </div>
