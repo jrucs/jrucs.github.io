@@ -46,6 +46,15 @@ export function Footer() {
             <ul>
               <li>
                 <a
+                  href="https://bsky.app/profile/jrucs.com"
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  Bluesky
+                </a>
+              </li>
+              <li>
+                <a
                   href="https://discord.gg/xwg8sKE8MU"
                   target="_blank"
                   rel="noreferrer"
@@ -68,12 +77,35 @@ export function Footer() {
                 </a>
               </li>
               <li>
+                <a href="https://jrucs.itch.io" target="_blank" rel="noreferrer">
+                  itch.io
+                </a>
+              </li>
+              <li>
+                <a
+                  href="https://www.pinterest.com/jrucs/"
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  Pinterest
+                </a>
+              </li>
+              <li>
                 <a
                   href="https://www.reddit.com/r/jrucs/"
                   target="_blank"
                   rel="noreferrer"
                 >
                   Reddit
+                </a>
+              </li>
+              <li>
+                <a
+                  href="https://www.youtube.com/@jrucs"
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  YouTube
                 </a>
               </li>
             </ul>
