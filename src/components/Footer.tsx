@@ -46,6 +46,15 @@ export function Footer() {
             <ul>
               <li>
                 <a
+                  href="https://discord.gg/xwg8sKE8MU"
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  Discord
+                </a>
+              </li>
+              <li>
+                <a
                   href="https://www.facebook.com/groups/jrucs"
                   target="_blank"
                   rel="noreferrer"
