@@ -236,7 +236,7 @@ export function SetGalleryPage() {
                   rel="noreferrer"
                   style={{ color: '#c5b3ff' }}
                 >
-                  GitHub <ExternalLink size={12} style={{ display: 'inline' }} />
+                  Edit on GitHub <ExternalLink size={12} style={{ display: 'inline' }} />
                 </a>
               </p>
             </div>

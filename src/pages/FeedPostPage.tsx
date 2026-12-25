@@ -81,7 +81,7 @@ export function FeedPostPage() {
               className="btn btn-ghost"
               style={{ fontSize: '0.84rem', padding: '7px 12px' }}
             >
-              GitHub <ExternalLink size={14} />
+              Edit on GitHub <ExternalLink size={14} />
             </a>
           </div>
         </div>

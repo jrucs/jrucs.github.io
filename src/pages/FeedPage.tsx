@@ -46,9 +46,9 @@ function FeedPostCard({
           target="_blank"
           rel="noreferrer"
           className="feed-github-link"
-          title="View source on GitHub"
+          title="Edit on GitHub"
         >
-          GitHub <ExternalLink size={12} />
+          Edit on GitHub <ExternalLink size={12} />
         </a>
       </header>
 
@@ -129,7 +129,7 @@ export function FeedPage() {
               className="btn btn-ghost"
               style={{ fontSize: '0.84rem', padding: '7px 12px' }}
             >
-              jrucs-feed <ExternalLink size={14} />
+              Edit on GitHub <ExternalLink size={14} />
             </a>
           </div>
         </div>
