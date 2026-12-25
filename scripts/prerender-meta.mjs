@@ -254,7 +254,7 @@ async function main() {
   writeRouteHtml(
     '/contribute',
     injectMeta(template, {
-      title: 'Create & Print JRUCS Cards',
+      title: 'Create Your Own Cards — JRUCS',
       description:
         'Every JRUCS card starts as a YAML spec and renders to 300+ DPI print-ready PNGs. Learn how to print at home or design your own cards.',
       url: `${SITE_URL}/contribute`,

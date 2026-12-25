@@ -19,7 +19,7 @@ export function ContributePage() {
           <div className="set-identity">
             <div className="set-badge">MAKE</div>
             <div>
-              <h1 className="set-title">Create &amp; Print Your Own Cards</h1>
+              <h1 className="set-title">Create Your Own Cards</h1>
               <p className="set-meta">
                 Open MIT templates · 2.75" × 4.75" Tarot print specs · Fork on GitHub
                 to share your creations
@@ -47,33 +47,29 @@ export function ContributePage() {
             <FileCode2 size={20} color="var(--accent)" />
             <h3>1. Outline in YAML</h3>
             <p>
-              Start with a YAML file outlining the type, cost, rules, and flavor text—for
-              a single card or an entire set.
+              Start with a YAML file outlining the type, cost, rules, and flavor text.
             </p>
           </div>
           <div className="pillar-card">
             <Sparkles size={20} color="var(--accent)" />
-            <h3>2. Build with Antigravity</h3>
+            <h3>2. Build with AI</h3>
             <p>
-              Use Antigravity to draft cards, iterate on set design, and generate art
-              whether you're making one card or a full set.
+              Use AI to render cards, iterate on set design, and generate art whether
+              you're making one card or a full set.
             </p>
           </div>
           <div className="pillar-card">
             <GitFork size={20} color="var(--accent)" />
-            <h3>3. Size &amp; Fork</h3>
+            <h3>3. Format</h3>
             <p>
-              Resize to Tarot card size (2.75" × 4.75") and fork on GitHub under the
+              Resize to Tarot card size (2.75" × 4.75") and post on GitHub under an
               open license so others can explore what you create.
             </p>
           </div>
           <div className="pillar-card">
             <Printer size={20} color="var(--accent)" />
             <h3>4. Print Your Deck</h3>
-            <p>
-              Send your card images to a print shop—Qin and MakePlayingCards have both
-              worked well for printing decks.
-            </p>
+            <p>Send your card images to a print shop.</p>
           </div>
         </div>
 
