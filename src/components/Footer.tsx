@@ -12,7 +12,7 @@ export function Footer() {
                 <Link to="/rules">Rules</Link>
               </li>
               <li>
-                <Link to="/contribute">Create Cards</Link>
+                <Link to="/contribute">Create</Link>
               </li>
               <li>
                 <Link to="/feed">Feed</Link>
