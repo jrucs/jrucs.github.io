@@ -1,6 +1,6 @@
 import { useMemo } from 'react';
 import { marked } from 'marked';
-import { ExternalLink, FileCode2, Image as ImageIcon, Printer, Sparkles } from 'lucide-react';
+import { ExternalLink, FileCode2, GitFork, Printer, Sparkles } from 'lucide-react';
 import { docs } from '../data';
 
 export function ContributePage() {
@@ -45,74 +45,40 @@ export function ContributePage() {
         >
           <div className="pillar-card">
             <FileCode2 size={20} color="var(--accent)" />
-            <h3>1. Draft YAML</h3>
+            <h3>1. Outline in YAML</h3>
             <p>
-              Define the card's name, type, elemental cost, rules text, flavor quote,
-              and art prompt in a clean YAML file.
+              Start with a YAML file outlining the type, cost, rules, and flavor text—for
+              a single card or an entire set.
             </p>
           </div>
           <div className="pillar-card">
             <Sparkles size={20} color="var(--accent)" />
-            <h3>2. Generate Art</h3>
+            <h3>2. Build with Antigravity</h3>
             <p>
-              Turn the prompt into Tarot-proportioned (11:19) card artwork using Gemini
-              or your favorite art tool.
+              Use Antigravity to draft cards, iterate on set design, and generate art
+              whether you're making one card or a full set.
             </p>
           </div>
           <div className="pillar-card">
-            <ImageIcon size={20} color="var(--accent)" />
-            <h3>3. Clean &amp; Size</h3>
+            <GitFork size={20} color="var(--accent)" />
+            <h3>3. Size &amp; Fork</h3>
             <p>
-              Touch up in Photoshop and resize to 2.75" × 4.75" at 500+ DPI for crisp
-              physical printing.
+              Resize to Tarot card size (2.75" × 4.75") and fork on GitHub under the
+              open license so others can explore what you create.
             </p>
           </div>
           <div className="pillar-card">
             <Printer size={20} color="var(--accent)" />
-            <h3>4. Print &amp; Share</h3>
+            <h3>4. Print Your Deck</h3>
             <p>
-              Drop the card front onto the open Illustrator print template, print your
-              deck, and fork on GitHub so others can play.
+              Send your card images to a print shop—Qin and MakePlayingCards have both
+              worked well for printing decks.
             </p>
           </div>
         </div>
 
         <article className="prose-card prose">
           <div dangerouslySetInnerHTML={{ __html: html }} />
-
-          <h2>Helpful Repositories</h2>
-          <ul>
-            <li>
-              <a
-                href="https://github.com/jrucs/jrucs-contrib"
-                target="_blank"
-                rel="noreferrer"
-              >
-                jrucs/jrucs-contrib
-              </a>{' '}
-              — Example YAML, Photoshop, and Illustrator card templates.
-            </li>
-            <li>
-              <a
-                href="https://github.com/jrucs/alchemy-packaging"
-                target="_blank"
-                rel="noreferrer"
-              >
-                jrucs/alchemy-packaging
-              </a>{' '}
-              — Deck box and packaging print files for Air, Fire, and Water.
-            </li>
-            <li>
-              <a
-                href="https://github.com/jrucs/alchemy"
-                target="_blank"
-                rel="noreferrer"
-              >
-                jrucs/alchemy
-              </a>{' '}
-              — Full 300-card Alchemy source repository.
-            </li>
-          </ul>
         </article>
       </div>
     </div>
