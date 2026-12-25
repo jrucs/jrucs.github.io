@@ -9,6 +9,9 @@ export function Footer() {
             <h4>JRUCS</h4>
             <ul>
               <li>
+                <Link to="/sets/alchemy">Gallery</Link>
+              </li>
+              <li>
                 <Link to="/rules">Rules</Link>
               </li>
               <li>
