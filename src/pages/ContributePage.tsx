@@ -21,8 +21,7 @@ export function ContributePage() {
             <div>
               <h1 className="set-title">Create Your Own Cards</h1>
               <p className="set-meta">
-                Open MIT templates · 2.75" × 4.75" Tarot print specs · Fork on GitHub
-                to share your creations
+                Open templates · Post on GitHub to share your creations
               </p>
             </div>
           </div>
