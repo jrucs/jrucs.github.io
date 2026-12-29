@@ -699,7 +699,7 @@ export function PlaytestPage() {
             {battlefield.length === 0 && (
               <div className="playtest-board-empty">
                 <p>
-                  <strong>Battlefield</strong> — Click or double-click any card in your
+                  <strong>Board</strong> — Click or double-click any card in your
                   hand below to play it here.
                 </p>
                 <span>
@@ -808,7 +808,7 @@ export function PlaytestPage() {
                         type="button"
                         className="hand-card-img-btn"
                         onClick={() => playFromHand(inst.uid)}
-                        title={`Play ${inst.card.name} to battlefield`}
+                        title={`Play ${inst.card.name} to board`}
                       >
                         {inst.card.thumbUrl && (
                           <img
