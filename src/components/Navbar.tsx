@@ -5,6 +5,7 @@ import {
   Layers,
   BookOpen,
   Hammer,
+  Play,
   Rss,
   Shuffle,
   Sun,
@@ -117,6 +118,13 @@ export function Navbar({ theme, onToggleTheme }: NavbarProps) {
           >
             <Hammer size={15} />
             <span>Create</span>
+          </NavLink>
+          <NavLink
+            to="/playtest"
+            className={({ isActive }) => `nav-link ${isActive ? 'active' : ''}`}
+          >
+            <Play size={15} />
+            <span>Playtest</span>
           </NavLink>
           <NavLink
             to="/feed"

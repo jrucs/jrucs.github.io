@@ -265,6 +265,19 @@ async function main() {
   );
 
   writeRouteHtml(
+    '/playtest',
+    injectMeta(template, {
+      title: 'JRUCS Playtester & Deckbuilder',
+      description:
+        'Build custom JRUCS decks across all sets and goldfish them in an interactive browser tabletop sandbox with 10-card hands, tap/untap, and YAML export.',
+      url: `${SITE_URL}/playtest`,
+      image: `${SITE_URL}/og/home.jpg`,
+      imageWidth: 1200,
+      imageHeight: 630,
+    })
+  );
+
+  writeRouteHtml(
     '/feed',
     injectMeta(template, {
       title: 'JRUCS Feed',

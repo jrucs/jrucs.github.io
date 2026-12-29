@@ -9,6 +9,7 @@ import { RulesPage } from './pages/RulesPage';
 import { ContributePage } from './pages/ContributePage';
 import { FeedPage } from './pages/FeedPage';
 import { FeedPostPage } from './pages/FeedPostPage';
+import { PlaytestPage } from './pages/PlaytestPage';
 
 function ScrollToTop() {
   const { pathname } = useLocation();
@@ -47,6 +48,7 @@ export function App() {
             <Route path="/contribute" element={<ContributePage />} />
             <Route path="/feed" element={<FeedPage />} />
             <Route path="/feed/:slug" element={<FeedPostPage />} />
+            <Route path="/playtest" element={<PlaytestPage />} />
             <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>
         </main>
